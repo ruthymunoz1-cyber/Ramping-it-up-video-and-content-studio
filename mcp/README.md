@@ -105,6 +105,46 @@ Seedance 2.5 specifically — e.g. "animate this with
 tool default is cheaper (Kling v3 Pro for image→video, Hailuo 2.3 for
 text→video).
 
+## Setup — ChatGPT (read-only — Chief of Staff manuscript access)
+
+This is a **separate, read-only door**, added because ChatGPT's connector UI
+(Plus/Pro Developer Mode) has no field for a bearer token the way Manus
+does — it only offers "OAuth" or "No authentication." Rather than loosen the
+main door, this adds a second one at a different URL path, with its own
+secret baked into the URL, that can only ever do two things: list and read
+the files in `docs/manuscripts/`. It cannot call `generate_image`,
+`generate_video`, or any other billed tool — those are refused outright on
+this path, regardless of the secret.
+
+**1. Set one more environment variable on the same deployed host:**
+
+| Variable | Value |
+|---|---|
+| `MCP_URL_SECRET` | a long random string, **different from `MCP_AUTH_TOKEN`** — generate with `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"`. If unset, this door stays closed (404) and nothing changes about the Manus door. |
+
+**2. In ChatGPT:** Settings → Apps → Advanced settings → Developer mode (enable it if it's off) → Create app/connector →
+
+- **MCP Server URL**: `https://your-deployed-url/mcp/<MCP_URL_SECRET>` (the secret goes directly in the URL path — this is the credential, so treat the full URL like a password)
+- **Authentication**: No authentication
+
+On Plus/Pro this gives read-only tool access (exactly what's exposed here
+anyway). A Business/Enterprise/Edu workspace would also be offered write
+access, but there is nothing to write here — this door only ever exposes
+`list_manuscripts` and `get_manuscript`.
+
+**3. Adding or updating a manuscript:** drop a `.md` file into
+`docs/manuscripts/` and add an entry to `docs/manuscripts/manifest.json`
+(id, title, file, status, updated). No code change needed — the two tools
+read the manifest at request time.
+
+**For actually creating/revising manuscript content from ChatGPT**, the
+better path is **Codex** (included in every ChatGPT plan, Free through
+Enterprise, at no extra cost) connected directly to this GitHub repo.
+Codex reads and writes files and opens a pull request for you to review and
+merge — which gets you real write access, full version history (git), and
+founder approval built in (nothing merges without you), without needing a
+Business/Enterprise upgrade just to unlock write-capable MCP.
+
 ## Notes
 
 - Costs are billed to your fal.ai account; the `animate_image`,
@@ -112,6 +152,6 @@ text→video).
   to quote cost first.
 - Generated URLs are hosted by fal and expire after a few days — download
   anything you want to keep.
-- Keep your `FAL_KEY`, `ELEVEN_KEY`, and `MCP_AUTH_TOKEN` out of git: they
-  live only in your MCP client config or host environment variables, never
-  committed to this repo.
+- Keep your `FAL_KEY`, `ELEVEN_KEY`, `MCP_AUTH_TOKEN`, and `MCP_URL_SECRET`
+  out of git: they live only in your MCP client config or host environment
+  variables, never committed to this repo.

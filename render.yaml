@@ -13,3 +13,5 @@ services:
         sync: false
       - key: ELEVEN_KEY
         sync: false
+      - key: MCP_URL_SECRET
+        sync: false # read-only door for ChatGPT (Plus/Pro Developer Mode) — see mcp/README.md

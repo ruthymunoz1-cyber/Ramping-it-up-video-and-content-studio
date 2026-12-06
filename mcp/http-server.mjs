@@ -23,7 +23,7 @@
  * ============================================================ */
 
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -32,10 +32,107 @@ import { TOOLS, HANDLERS, LOCAL_ONLY_TOOLS, resolveVoiceId, elSpeak, mp3Duration
 
 const PORT = process.env.PORT || 8787;
 const AUTH_TOKEN = process.env.MCP_AUTH_TOKEN || "";
+/* Separate secret for the read-only door (see READ_ONLY section below).
+ * Deliberately NOT the same value as MCP_AUTH_TOKEN: that token grants full
+ * access to every paid generation tool; this one only ever unlocks the two
+ * filesystem-read tools below. Keeping them different means either can be
+ * rotated/revoked without touching the other. */
+const URL_SECRET = process.env.MCP_URL_SECRET || "";
 const MAX_BODY_BYTES = 1_000_000; // 1MB — generous for JSON-RPC tool calls, small enough to block abuse
 const MAX_NARRATION_CHARS = 5000; // keeps the base64 response a sane size over HTTP
 const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || "https://ramping-it-up-mcp.onrender.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const MANUSCRIPTS_ROOT = path.join(__dirname, "..", "docs", "manuscripts");
+
+/* ============================================================
+ * READ-ONLY DOOR — for ChatGPT (Plus/Pro Developer Mode only supports
+ * read-only custom connectors; full write-capable MCP needs a Business/
+ * Enterprise/Edu workspace). Everything below is deliberately incapable of
+ * spending money or touching any paid tool: it only reads static files out
+ * of docs/manuscripts/. It is reached at a *different* URL path
+ * (/mcp/<MCP_URL_SECRET>) than the Manus bearer-token door (/mcp), and it
+ * exposes only list_manuscripts and get_manuscript — never generate_image,
+ * generate_video, etc. Even a tools/call for one of those paid tool names
+ * on this path is refused (see handleReadOnlyRpc).
+ * ============================================================ */
+async function loadManifest() {
+  const raw = await readFile(path.join(MANUSCRIPTS_ROOT, "manifest.json"), "utf8");
+  return JSON.parse(raw);
+}
+
+const READ_ONLY_TOOLS = [
+  {
+    name: "list_manuscripts",
+    description: "List every manuscript/handoff document available (books, workbooks, content-channel handoffs), " +
+      "with a one-line status for each (what's drafted vs. what's still missing). Call this first to see what's " +
+      "available before calling get_manuscript.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "get_manuscript",
+    description: "Retrieve the full text of one manuscript/handoff document by its id (from list_manuscripts). " +
+      "Returns the complete markdown text — drafted content, status, and gap lists.",
+    inputSchema: {
+      type: "object",
+      properties: { id: { type: "string", description: "The document id, from list_manuscripts." } },
+      required: ["id"],
+    },
+  },
+];
+
+async function readOnlyHandler(name, args) {
+  const manifest = await loadManifest();
+  if (name === "list_manuscripts") {
+    return manifest.map(m => `${m.id} — ${m.title}\n  Status: ${m.status}\n  Last updated: ${m.updated}`).join("\n\n");
+  }
+  if (name === "get_manuscript") {
+    const entry = manifest.find(m => m.id === (args || {}).id);
+    if (!entry) return `No manuscript with id "${(args || {}).id}". Call list_manuscripts for valid ids.`;
+    const filePath = path.join(MANUSCRIPTS_ROOT, entry.file);
+    if (!filePath.startsWith(MANUSCRIPTS_ROOT + path.sep)) return "Invalid id.";
+    const text = await readFile(filePath, "utf8");
+    return `# ${entry.title}\nStatus: ${entry.status}\n\n${text}`;
+  }
+  throw new Error(`Unknown read-only tool: ${name}`);
+}
+
+function timingSafeStringEqual(a, b) {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) {
+    // still run a comparison of equal length to avoid a length-based timing leak
+    timingSafeEqual(bufA, bufA);
+    return false;
+  }
+  return timingSafeEqual(bufA, bufB);
+}
+
+async function handleReadOnlyRpc(req) {
+  const { id, method, params } = req;
+  if (method === "initialize") {
+    return { jsonrpc: "2.0", id, result: {
+      protocolVersion: params?.protocolVersion || "2025-03-26",
+      capabilities: { tools: {} },
+      serverInfo: { name: "ramping-it-up-studio-readonly", version: "1.0.0" },
+    }};
+  }
+  if (method === "notifications/initialized") return null;
+  if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: READ_ONLY_TOOLS } };
+  if (method === "tools/call") {
+    const { name, arguments: args } = params;
+    if (!READ_ONLY_TOOLS.some(t => t.name === name)) {
+      return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text: `"${name}" is not available on the read-only connector. Only list_manuscripts and get_manuscript are exposed here.` }], isError: true } };
+    }
+    try {
+      const text = await readOnlyHandler(name, args || {});
+      return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text }] } };
+    } catch (e) {
+      return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text: "Error: " + e.message }], isError: true } };
+    }
+  }
+  if (id != null) return { jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } };
+  return null;
+}
 
 /* Short-lived in-memory hosting for generated narration, so fal.ai's compose
  * tool (mix_audio) has a URL it can fetch — ElevenLabs returns raw bytes,
@@ -248,6 +345,39 @@ const server = createServer(async (req, res) => {
     const contentType = ext === ".mp4" ? "video/mp4" : ext === ".mp3" ? "audio/mpeg" : "application/octet-stream";
     res.writeHead(200, { ...cors, "Content-Type": contentType, "Content-Length": buf.length });
     res.end(buf);
+    return;
+  }
+
+  /* Read-only door for ChatGPT: POST /mcp/<MCP_URL_SECRET>. Wrong secret (or
+   * the feature not configured at all) falls through to the generic 404
+   * below — this never reveals whether the path exists. */
+  if (req.method === "POST" && req.url.startsWith("/mcp/")) {
+    const provided = decodeURIComponent(req.url.slice("/mcp/".length).split("?")[0]);
+    if (!URL_SECRET || !timingSafeStringEqual(provided, URL_SECRET)) {
+      res.writeHead(404, { ...cors, "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "Not found." }));
+      return;
+    }
+    const reqId = randomUUID().slice(0, 8);
+    try {
+      const bodyText = await readBody(req);
+      let body;
+      try { body = JSON.parse(bodyText); } catch { throw new Error("Invalid JSON body."); }
+      const requests = Array.isArray(body) ? body : [body];
+      console.log(`[${reqId}] (read-only) ${requests.map(r => r.method).join(", ")}`);
+      const results = await Promise.all(requests.map(handleReadOnlyRpc));
+      const responses = results.filter(Boolean);
+      // A pure-notification request (e.g. notifications/initialized) yields no
+      // responses at all — reply 202 with an empty body rather than `null`,
+      // which some MCP clients (including ChatGPT) fail to parse as JSON.
+      if (responses.length === 0) { res.writeHead(202, cors); res.end(); return; }
+      res.writeHead(200, { ...cors, "Content-Type": "application/json" });
+      res.end(JSON.stringify(Array.isArray(body) ? responses : responses[0]));
+    } catch (e) {
+      console.error(`[${reqId}] (read-only) error:`, e.message);
+      res.writeHead(400, { ...cors, "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: e.message }));
+    }
     return;
   }
 
