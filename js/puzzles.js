@@ -316,6 +316,39 @@
       <div class="mt row" id="ph-act" style="display:none"><button class="btn sm fixed" id="ph-dl">⬇ PNG</button><button class="btn sm fixed" id="ph-add">➕ Add to book</button></div>
     </div>
 
+    <div class="card"><h3>🎨 Any Subject → Coloring Page (people, objects, places, landscapes)</h3>
+      <p class="muted">Two steps so the page is always clean line art: an image model draws a simple picture, then our own converter turns it into black outlines (the AI is never trusted to do the outlines itself — that was the old failure). Free model = $0; FLUX Schnell ≈ $0.003/page.</p>
+      <label class="f-label">Subject type</label>
+      <select id="ai-kind">
+        <option value="a Black woman with deep brown skin and natural coily hair">Person — Black / melanin-rich (woman)</option>
+        <option value="a Black man with deep brown skin and a neat short fade">Person — Black / melanin-rich (man)</option>
+        <option value="a Black child with deep brown skin and puffy curly hair">Child — Black / melanin-rich</option>
+        <option value="a Latina woman with warm tan skin and long wavy dark hair">Person — Latina</option>
+        <option value="a Latino man with warm tan skin and short dark hair">Person — Latino</option>
+        <option value="a white woman with fair skin and shoulder-length hair">Person — Caucasian (woman)</option>
+        <option value="a white man with fair skin and short hair">Person — Caucasian (man)</option>
+        <option value="an Asian woman with straight black hair">Person — Asian</option>
+        <option value="a smiling elderly grandmother with silver hair">Senior — grandmother</option>
+        <option value="a smiling elderly grandfather">Senior — grandfather</option>
+        <option value="an athlete in action">Athlete</option>
+        <option value="a happy cartoon child">Kid — cartoon child</option>
+        <option value="a cute friendly animal">Animal</option>
+        <option value="an everyday object">Object</option>
+        <option value="a place with buildings">Location / city</option>
+        <option value="a landscape scene">Landscape</option>
+      </select>
+      <label class="f-label">What they're doing / what's in the scene</label>
+      <input type="text" id="ai-scene" placeholder="e.g. watering flowers in a garden · a corner café in Madrid · a lighthouse at sunset">
+      <div class="row mt" style="gap:14px;flex-wrap:wrap">
+        <label>Model <select id="ai-model"><option value="pollinations:flux">FREE — Pollinations Flux</option><option value="fal-ai/flux/schnell">FLUX Schnell (~$0.003, needs fal key)</option></select></label>
+        <label>Detail <input type="range" id="ai-detail" min="40" max="200" value="90"></label>
+        <label>Line thickness <input type="range" id="ai-thick" min="0" max="3" value="2"></label>
+        <button class="btn primary fixed" id="ai-go">🎨 Make coloring page</button>
+      </div>
+      <div class="status" id="ai-status"></div><div id="ai-out" class="mt"></div>
+      <div class="mt row" id="ai-act" style="display:none"><button class="btn sm fixed" id="ai-dl">⬇ PNG</button><button class="btn sm fixed" id="ai-add">➕ Add to book</button></div>
+    </div>
+
     <div class="card"><h3>📖 Book — everything you added</h3>
       <label class="f-label">Book title</label><input type="text" id="bk-title" placeholder="e.g. Brain Boost Activity Book">
       <div id="bk-list" class="mt"></div>
@@ -381,7 +414,27 @@
     };
     q("#ph-file").onchange = doPhoto; q("#ph-detail").onchange = doPhoto; q("#ph-thick").onchange = doPhoto;
 
-    ["ws:wordsearch", "su:sudoku", "mz:maze", "md:mandala", "ph:photo"].forEach(s => { const [p, k] = s.split(":"); wire(p, k); });
+    q("#ai-go").onclick = async () => {
+      const kind = q("#ai-kind").value, scene = q("#ai-scene").value.trim(), model = q("#ai-model").value;
+      const prompt = `${kind}${scene ? ", " + scene : ""}. Simple clear children's-book style flat illustration, well-defined shapes, even soft lighting, plain light background, full subject in frame, no text, no watermark.`;
+      say("ai-status", "info", "Step 1/2 — drawing the picture…");
+      try {
+        let blob;
+        if (model.startsWith("pollinations:")) {
+          blob = (await Providers.freeImage(prompt, { width: 768, height: 1024, model: model.split(":")[1] })).blob;
+        } else {
+          const res = await Providers.falRun(model, { prompt, aspect_ratio: "3:4" }, s => say("ai-status", "info", s));
+          const r = await fetch(Providers.extractMedia(res)); blob = await r.blob();
+        }
+        const img = new Image();
+        await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error("Couldn't read the picture that came back.")); img.src = URL.createObjectURL(blob); });
+        say("ai-status", "info", "Step 2/2 — converting to line art…");
+        const redo = () => finish("ai", "subject", photoToLineArt(img, +q("#ai-detail").value, +q("#ai-thick").value), null, scene || "Coloring page");
+        redo(); q("#ai-detail").onchange = redo; q("#ai-thick").onchange = redo;
+        say("ai-status", "ok", "Done. Move Detail / Line thickness to adjust without paying again.");
+      } catch (e) { say("ai-status", "err", e.message); }
+    };
+    ["ws:wordsearch", "su:sudoku", "mz:maze", "md:mandala", "ph:photo", "ai:subject"].forEach(s => { const [p, k] = s.split(":"); wire(p, k); });
 
     q("#bk-print").onclick = () => {
       if (!book.length) return;
