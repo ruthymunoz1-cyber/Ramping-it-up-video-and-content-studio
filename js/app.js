@@ -395,7 +395,7 @@ function chunkText(text, maxChars = 1800) {
  * still usable as an activity even then). */
 function generateCrossword(entries) {
   const words = entries
-    .map(e => ({ ...e, word: e.word.toUpperCase().replace(/[^A-Z]/g, "") }))
+    .map(e => ({ ...e, word: e.word.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ").replace(/[^A-ZÑ]/g, "") }))
     .filter(e => e.word.length >= 2);
   if (!words.length) return { width: 0, height: 0, grid: {}, placed: [] };
   words.sort((a, b) => b.word.length - a.word.length);
@@ -1510,6 +1510,7 @@ MESA | Spanish word for table"></textarea>
         <div class="mt row">
           <button class="btn primary fixed" id="cw-go">🧩 Generate crossword</button>
           <label class="row fixed" style="align-items:center;gap:8px"><input type="checkbox" id="cw-answers" style="width:auto"> Show answer key</label>
+          <label class="row fixed" style="align-items:center;gap:8px"><input type="checkbox" id="cw-large" style="width:auto"> Large print (bigger squares &amp; clue text)</label>
         </div>
         <div class="status" id="cw-status"></div>
         <div class="mt" style="overflow-x:auto"><canvas id="cw-canvas" style="border-radius:8px"></canvas></div>
@@ -3777,7 +3778,8 @@ const Bind = {
 
   crossword() {
     let current = null;
-    const CELL = 40;
+    let CELL = 40;
+    const LP = () => !!$("#cw-large")?.checked;
 
     const parseEntries = () => $("#cw-words").value.split("\n")
       .map(l => l.trim()).filter(Boolean)
@@ -3788,6 +3790,7 @@ const Bind = {
       .filter(e => e.word);
 
     const drawGrid = (result, showAnswers) => {
+      CELL = LP() ? 64 : 40;
       const canvas = $("#cw-canvas");
       canvas.width = result.width * CELL + 2;
       canvas.height = result.height * CELL + 2;
@@ -3801,11 +3804,11 @@ const Bind = {
           cx.fillStyle = "#fff"; cx.fillRect(x, y, CELL, CELL);
           cx.strokeStyle = "#222"; cx.lineWidth = 1.5; cx.strokeRect(x, y, CELL, CELL);
           if (result.numbering[key]) {
-            cx.fillStyle = "#222"; cx.font = "600 11px Arial";
-            cx.fillText(result.numbering[key], x + 3, y + 13);
+            cx.fillStyle = "#222"; cx.font = `600 ${LP() ? 18 : 11}px Arial`;
+            cx.fillText(result.numbering[key], x + 3, y + (LP() ? 20 : 13));
           }
           if (showAnswers) {
-            cx.fillStyle = "#1c1503"; cx.font = "700 20px Arial";
+            cx.fillStyle = "#1c1503"; cx.font = `700 ${LP() ? 34 : 20}px Arial`;
             cx.textAlign = "center"; cx.textBaseline = "middle";
             cx.fillText(result.grid[key], x + CELL / 2, y + CELL / 2 + 4);
             cx.textAlign = "left"; cx.textBaseline = "alphabetic";
@@ -3817,7 +3820,7 @@ const Bind = {
     const renderClues = (result) => {
       const across = result.placed.filter(p => p.dir === "A").sort((a, b) => a.number - b.number);
       const down = result.placed.filter(p => p.dir === "D").sort((a, b) => a.number - b.number);
-      const list = (arr) => arr.map(p => `<div><b>${p.number}.</b> ${esc(p.clue)} <span class="muted">(${p.word.length})</span></div>`).join("");
+      const list = (arr) => arr.map(p => `<div${LP() ? ' style="font-size:20px;margin:6px 0"' : ""}><b>${p.number}.</b> ${esc(p.clue)} <span class="muted">(${p.word.length})</span></div>`).join("");
       $("#cw-clues").innerHTML = `
         <div class="grid cols-2">
           <div><h3>Across</h3>${list(across)}</div>
@@ -3837,6 +3840,7 @@ const Bind = {
     };
 
     $("#cw-answers").onchange = () => { if (current) drawGrid(current, $("#cw-answers").checked); };
+    $("#cw-large").onchange = () => { if (current) { drawGrid(current, $("#cw-answers").checked); renderClues(current); } };
 
     $("#cw-download").onclick = () => {
       if (!current) return;
@@ -3854,7 +3858,7 @@ const Bind = {
       const imgData = $("#cw-canvas").toDataURL("image/png");
       const w = window.open("", "_blank");
       w.document.write(`<!DOCTYPE html><html><head><title>${esc(title)}</title><style>
-        body{font-family:Georgia,serif;padding:24px;color:#222} h1{font-size:20px}
+        body{font-family:Georgia,serif;padding:24px;color:#222;${LP() ? 'font-size:20px;' : ''}} h1{font-size:20px}
         img{max-width:100%;margin:14px 0} .cols{display:flex;gap:40px} .cols>div{flex:1}
         h3{margin-top:0}</style></head><body>
         <h1>${esc(title)}</h1><img src="${imgData}">

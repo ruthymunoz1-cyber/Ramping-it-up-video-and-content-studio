@@ -11,6 +11,7 @@
   const escH = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const say = (id, kind, msg) => { const el = q("#" + id); if (el) { el.className = `status show ${kind}`; el.textContent = msg; } };
   const rnd = (n) => Math.floor(Math.random() * n);
+  const norm = (w) => String(w).toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ").replace(/[^A-ZÑ]/g, "");
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---- shared book: every page made in this studio can be added, then printed as one book ---- */
@@ -40,7 +41,7 @@
 
   function makeWordSearch(words, size, level) {
     const dirs = level === "easy" ? DIRS_EASY : level === "hard" ? DIRS_HARD : DIRS_MED;
-    const clean = [...new Set(words.map(w => w.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ]/g, "")).filter(w => w.length >= 2 && w.length <= size))]
+    const clean = [...new Set(words.map(w => norm(w)).filter(w => w.length >= 2 && w.length <= size))]
       .sort((a, b) => b.length - a.length);
     const g = Array.from({ length: size }, () => Array(size).fill(""));
     const placed = [], skipped = [];
@@ -249,6 +250,96 @@
     x.putImageData(out, 0, 0); return cv;
   }
 
+
+  /* ================= WORD SCRAMBLE / MISSING LETTERS ================= */
+  function parseWC(text) { // "WORD | clue" per line
+    return text.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [w, ...c] = l.split("|"); return { word: norm(w), clue: c.join("|").trim() }; }).filter(e => e.word.length >= 2);
+  }
+  function scrambleOf(w) { let t, n = 0; do { t = shuffle(w.split("")).join(""); n++; } while (t === w && n < 20 && new Set(w).size > 1); return t; }
+  function drawWordList(items, title, large, mode, showKey) { // mode: scramble | missing
+    const rowH = large ? 84 : 64, perPage = Math.floor((1250 - 140) / rowH);
+    const [cv, x] = newCanvas(SIZE, Math.max(500, 140 + Math.min(items.length, perPage) * rowH + 40));
+    x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 40px Georgia"; x.fillText(title, SIZE / 2, 50);
+    items.slice(0, perPage).forEach((it, i) => {
+      const y = 120 + i * rowH; x.textAlign = "left";
+      x.font = `700 ${large ? 40 : 32}px Arial`; x.fillText(`${i + 1}.`, 40, y);
+      const shown = showKey ? it.word : (mode === "scramble" ? it.scr : it.blank);
+      x.font = `700 ${large ? 46 : 36}px "Courier New",monospace`; x.fillText(shown.split("").join(" "), 120, y);
+      if (!showKey && mode === "scramble") { x.lineWidth = 2; x.beginPath(); x.moveTo(560, y + 20); x.lineTo(960, y + 20); x.stroke(); }
+      if (it.clue) { x.font = `${large ? 24 : 20}px Arial`; x.fillStyle = "#333"; x.fillText(it.clue, 120, y + (large ? 34 : 28)); x.fillStyle = "#000"; }
+    });
+    return cv;
+  }
+  function blanked(w, ratio) { const idx = shuffle([...Array(w.length).keys()]).slice(0, Math.max(1, Math.round(w.length * ratio))); return w.split("").map((c, i) => idx.includes(i) ? "_" : c).join(""); }
+
+  /* ================= CRYPTOGRAM ================= */
+  function makeCrypto(text, hints) {
+    const t = String(text).toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ");
+    const letters = [...new Set(t.replace(/[^A-ZÑ]/g, ""))], alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    let map; do { const sh = shuffle(alpha.slice()); map = {}; alpha.forEach((a, i) => map[a] = sh[i]); } while (alpha.some(a => map[a] === a));
+    map["Ñ"] = "Ñ";
+    const given = new Set(shuffle(letters.slice()).slice(0, hints));
+    return { t, map, given };
+  }
+  function drawCrypto(cr, title, large, showKey) {
+    const cw = large ? 58 : 46, per = Math.floor((SIZE - 80) / cw), lines = [];
+    let line = [];
+    const words = cr.t.split(/\s+/);
+    for (const w of words) { if (line.reduce((n, ww) => n + ww.length + 1, 0) + w.length > per && line.length) { lines.push(line); line = []; } line.push(w); }
+    if (line.length) lines.push(line);
+    const lh = large ? 110 : 90, [cv, x] = newCanvas(SIZE, 140 + lines.length * lh + 40);
+    x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 40px Georgia"; x.fillText(title, SIZE / 2, 50);
+    lines.forEach((ln, r) => { let cx0 = 40; const y = 130 + r * lh;
+      for (const w of ln) { for (const ch of w) {
+        if (/[A-ZÑ]/.test(ch)) { x.font = `700 ${large ? 38 : 30}px Arial`; x.fillText(cr.map[ch], cx0 + cw / 2, y); x.lineWidth = 2; x.beginPath(); x.moveTo(cx0 + 4, y + 36); x.lineTo(cx0 + cw - 4, y + 36); x.stroke();
+          if (showKey || cr.given.has(ch)) { x.font = `700 ${large ? 34 : 28}px Arial`; x.fillStyle = showKey ? "#000" : "#555"; x.fillText(ch, cx0 + cw / 2, y + 66); x.fillStyle = "#000"; } }
+        else { x.font = `700 ${large ? 38 : 30}px Arial`; x.fillText(ch, cx0 + cw / 2, y + 30); }
+        cx0 += cw; } cx0 += cw * 0.6; } });
+    return cv;
+  }
+
+  /* ================= MEMORY MATCH CARDS ================= */
+  const EMOJI = { animals: "🐶🐱🐰🦊🐻🐼🐸🐵🦁🐯🐮🐷🐔🐢🐙🦋".split(/(?:)/u), fruit: "🍎🍌🍇🍓🍊🍉🍒🍍🥝🍋🥕🌽🍅🥑🍞🧀".split(/(?:)/u), vehicles: "🚗🚌🚑🚒🚜🚲✈️🚂⛵🚁🚀🛵🚕🚓🏍️🛶".split(/(?:)/u), nature: "🌸🌻🌳🍄🌈⭐🌙☀️🍀🌵🌷🍁⛄🌊🔥🌺".split(/(?:)/u) };
+  function drawMemory(pairs, theme, title, large) {
+    const pool = (EMOJI[theme] || EMOJI.animals).filter(e => e.trim() && e.codePointAt(0) > 255).slice(0, 16);
+    const pick = shuffle(pool.slice()).slice(0, pairs), cols = pairs <= 6 ? 3 : 4, rows = Math.ceil(pairs / cols);
+    const cw = Math.floor((SIZE - 100) / cols), ch = cw, [cv, x] = newCanvas(SIZE, 150 + rows * ch + 70);
+    x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 40px Georgia"; x.fillText(title, SIZE / 2, 50);
+    x.font = "22px Arial"; x.fillText("Print this page twice (or copy it), cut out the cards, turn them face-down and find the pairs.", SIZE / 2, 95);
+    pick.forEach((em, i) => { const c = i % cols, r = Math.floor(i / cols), px = 50 + c * cw, py = 130 + r * ch;
+      x.setLineDash([10, 8]); x.lineWidth = 3; x.strokeRect(px + 8, py + 8, cw - 16, ch - 16); x.setLineDash([]);
+      x.font = `${Math.floor(cw * (large ? .6 : .5))}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; x.fillText(em, px + cw / 2, py + ch / 2 + 6); });
+    return cv;
+  }
+
+  /* ================= SPOT THE DIFFERENCE (shapes) ================= */
+  function drawShape(x, t, cx, cy, r) {
+    x.beginPath();
+    if (t === 0) x.arc(cx, cy, r, 0, Math.PI * 2);
+    else if (t === 1) x.rect(cx - r, cy - r, r * 2, r * 2);
+    else if (t === 2) { x.moveTo(cx, cy - r); x.lineTo(cx + r, cy + r); x.lineTo(cx - r, cy + r); x.closePath(); }
+    else if (t === 3) { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; x[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); }
+    else { x.moveTo(cx, cy - r); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r); x.lineTo(cx - r, cy); x.closePath(); }
+    x.stroke();
+  }
+  function makeSpot(n, diffs) {
+    const items = []; let guard = 0;
+    while (items.length < n && guard++ < 2000) { const r = 34 + rnd(22), px = 60 + rnd(SIZE - 120), py = 60 + rnd(380); if (items.every(o => Math.hypot(o.x - px, o.y - py) > o.r + r + 14)) items.push({ x: px, y: py, r, t: rnd(5) }); }
+    const b = items.map(o => ({ ...o })), idx = shuffle([...Array(items.length).keys()]).slice(0, diffs), marks = [];
+    idx.forEach((i, k) => { const o = b[i]; marks.push({ x: o.x, y: o.y, r: o.r });
+      if (k % 3 === 0) o.gone = true; else if (k % 3 === 1) o.t = (o.t + 1 + rnd(4)) % 5; else o.r = Math.max(20, o.r * .55); });
+    return { a: items, b, marks };
+  }
+  function drawSpot(sp, title, showKey) {
+    const [cv, x] = newCanvas(SIZE, 1080); x.fillStyle = "#000"; x.textAlign = "center"; x.font = "700 36px Georgia"; x.fillText(title, SIZE / 2, 42);
+    x.font = "22px Arial"; x.fillText(`Find ${sp.marks.length} differences in the bottom picture.`, SIZE / 2, 74);
+    x.lineWidth = 5; x.strokeStyle = "#000";
+    const panel = (items, oy) => { x.strokeRect(20, oy - 20, SIZE - 40, 470); items.forEach(o => !o.gone && drawShape(x, o.t, o.x, oy + o.y, o.r)); };
+    panel(sp.a, 120); panel(sp.b, 600);
+    if (showKey) { x.strokeStyle = "#000"; x.lineWidth = 3; x.setLineDash([8, 6]); sp.marks.forEach(m => { x.beginPath(); x.arc(m.x, 600 + m.y, m.r + 14, 0, Math.PI * 2); x.stroke(); }); x.setLineDash([]); }
+    return cv;
+  }
+
   /* ================= VIEW ================= */
   Views.puzzles = () => `
     <div class="page-head"><div class="page-title">🧠 Puzzle &amp; Coloring Pack</div>
@@ -289,6 +380,50 @@
       </div>
       <div class="status" id="mz-status"></div><div id="mz-out" class="mt"></div>
       <div class="mt row" id="mz-act" style="display:none"><button class="btn sm fixed" id="mz-dl">⬇ PNG</button><button class="btn sm fixed" id="mz-add">➕ Add to book</button></div>
+    </div>
+
+    <div class="card"><h3>🔀 Word Scramble &amp; ✏️ Missing Letters</h3>
+      <label class="f-label">Words — one per line, optional clue: <code class="k">AMIGO | a person you like</code></label>
+      <textarea id="sc-words" style="min-height:110px" placeholder="AMIGO | a person you like&#10;FAMILIA&#10;CASA | where you live"></textarea>
+      <div class="row mt" style="gap:14px;flex-wrap:wrap">
+        <label>Title <input type="text" id="sc-title" style="width:180px" placeholder="Word Scramble"></label>
+        <label>Type <select id="sc-mode"><option value="scramble">Unscramble the letters</option><option value="missing">Fill in the missing letters</option></select></label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="sc-large" style="width:auto" checked> Large print</label>
+        <button class="btn primary fixed" id="sc-go">Make it</button>
+      </div>
+      <div class="status" id="sc-status"></div><div id="sc-out" class="mt"></div>
+      <div class="mt row" id="sc-act" style="display:none"><button class="btn sm fixed" id="sc-dl">⬇ PNG</button><button class="btn sm fixed" id="sc-add">➕ Add to book</button></div>
+    </div>
+
+    <div class="card"><h3>🔐 Cryptogram (secret message)</h3>
+      <label class="f-label">Message, proverb or quote (letters are swapped for other letters; the solver cracks it)</label>
+      <textarea id="cr-text" style="min-height:70px" placeholder="Más vale tarde que nunca."></textarea>
+      <div class="row mt" style="gap:14px;flex-wrap:wrap">
+        <label>Title <input type="text" id="cr-title" style="width:180px" placeholder="Secret Message"></label>
+        <label>Starting hints <select id="cr-hints"><option>0</option><option selected>3</option><option>5</option></select></label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="cr-large" style="width:auto" checked> Large print</label>
+        <button class="btn primary fixed" id="cr-go">🔐 Make cryptogram</button>
+      </div>
+      <div class="status" id="cr-status"></div><div id="cr-out" class="mt"></div>
+      <div class="mt row" id="cr-act" style="display:none"><button class="btn sm fixed" id="cr-dl">⬇ PNG</button><button class="btn sm fixed" id="cr-add">➕ Add to book</button></div>
+    </div>
+
+    <div class="card"><h3>🃏 Memory Match Cards &amp; 👀 Spot the Difference <span class="tag gold">great for kids &amp; seniors</span></h3>
+      <div class="row" style="gap:14px;flex-wrap:wrap">
+        <label>Cards theme <select id="mm-theme"><option value="animals">Animals</option><option value="fruit">Food</option><option value="vehicles">Vehicles</option><option value="nature">Nature</option></select></label>
+        <label>Pairs <select id="mm-pairs"><option>6</option><option selected>8</option><option>12</option></select></label>
+        <button class="btn primary fixed" id="mm-go">🃏 Make cards</button>
+      </div>
+      <div class="status" id="mm-status"></div><div id="mm-out" class="mt"></div>
+      <div class="mt row" id="mm-act" style="display:none"><button class="btn sm fixed" id="mm-dl">⬇ PNG</button><button class="btn sm fixed" id="mm-add">➕ Add to book</button></div>
+      <hr style="margin:18px 0;border:0;border-top:1px solid #444">
+      <div class="row" style="gap:14px;flex-wrap:wrap">
+        <label>Shapes <select id="sd-n"><option value="10">Easy (10)</option><option value="16" selected>Medium (16)</option><option value="24">Hard (24)</option></select></label>
+        <label>Differences <select id="sd-d"><option>4</option><option selected>5</option><option>7</option></select></label>
+        <button class="btn primary fixed" id="sd-go">👀 Make spot-the-difference</button>
+      </div>
+      <div class="status" id="sd-status"></div><div id="sd-out" class="mt"></div>
+      <div class="mt row" id="sd-act" style="display:none"><button class="btn sm fixed" id="sd-dl">⬇ PNG</button><button class="btn sm fixed" id="sd-add">➕ Add to book</button></div>
     </div>
 
     <div class="card"><h3>🌸 Mandala Coloring Pages</h3>
@@ -434,7 +569,23 @@
         say("ai-status", "ok", "Done. Move Detail / Line thickness to adjust without paying again.");
       } catch (e) { say("ai-status", "err", e.message); }
     };
-    ["ws:wordsearch", "su:sudoku", "mz:maze", "md:mandala", "ph:photo", "ai:subject"].forEach(s => { const [p, k] = s.split(":"); wire(p, k); });
+    q("#sc-go").onclick = () => {
+      const items = parseWC(q("#sc-words").value); if (!items.length) return say("sc-status", "err", "Add at least one word.");
+      const mode = q("#sc-mode").value, large = q("#sc-large").checked;
+      items.forEach(it => { it.scr = scrambleOf(it.word); it.blank = blanked(it.word, 0.45); });
+      const title = q("#sc-title").value.trim() || (mode === "scramble" ? "Word Scramble" : "Missing Letters");
+      finish("sc", "wordlist", drawWordList(items, title, large, mode, false), drawWordList(items, title + " — Answers", large, mode, true), title);
+      say("sc-status", "ok", `${items.length} word(s). Cost: $0.00.`);
+    };
+    q("#cr-go").onclick = () => {
+      const t = q("#cr-text").value.trim(); if (t.length < 8) return say("cr-status", "err", "Type a longer message.");
+      const cr = makeCrypto(t, +q("#cr-hints").value), title = q("#cr-title").value.trim() || "Secret Message", large = q("#cr-large").checked;
+      finish("cr", "cryptogram", drawCrypto(cr, title, large, false), drawCrypto(cr, title + " — Answer", large, true), title);
+      say("cr-status", "ok", "Accents are removed from the puzzle text. Cost: $0.00.");
+    };
+    q("#mm-go").onclick = () => { const title = "Memory Match"; finish("mm", "memory", drawMemory(+q("#mm-pairs").value, q("#mm-theme").value, title, true), null, title); say("mm-status", "ok", "Emoji look depends on your device; they print as shown on your screen. Cost: $0.00."); };
+    q("#sd-go").onclick = () => { const sp = makeSpot(+q("#sd-n").value, +q("#sd-d").value), title = "Spot the Difference"; finish("sd", "spot", drawSpot(sp, title, false), drawSpot(sp, title + " — Answers", true), title); say("sd-status", "ok", `${sp.marks.length} differences hidden. Cost: $0.00.`); };
+    ["ws:wordsearch", "su:sudoku", "mz:maze", "md:mandala", "ph:photo", "ai:subject", "sc:wordlist", "cr:cryptogram", "mm:memory", "sd:spot"].forEach(s => { const [p, k] = s.split(":"); wire(p, k); });
 
     q("#bk-print").onclick = () => {
       if (!book.length) return;
