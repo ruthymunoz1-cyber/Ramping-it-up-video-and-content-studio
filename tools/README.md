@@ -14,3 +14,7 @@ ffmpeg silencedetect, measures mouth openness (MediaPipe face landmarker,
 Calibrated against the 16 graded recap clips: reproduces the brief's m7 PASS,
 m6 FAIL, and m4/m5 BORDERLINE. Does not check identity drift or background
 artifacts (still a human check).
+
+## continuity_qa.py
+Checks each clip against the locked room picture and approved character faces (face-recognition embeddings).
+See `docs/continuity-kit/README.md` for setup, thresholds and the calibration run.

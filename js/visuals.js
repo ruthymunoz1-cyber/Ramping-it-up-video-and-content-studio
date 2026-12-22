@@ -97,6 +97,7 @@
         <label>Card type <select id="vc-mode">${Object.entries(MODES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select></label>
         <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-ladder" style="width:auto"> Build the whole memory ladder (all 6 steps)</label>
         <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-ans" style="width:auto" checked> Answer page after quiz pages</label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-l2" style="width:auto"> Target language ONLY (no English anywhere)</label>
         <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-match" style="width:auto"> Add cut-out matching game (pictures + shuffled words)</label>
         <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-sent" style="width:auto"> Add sentence steps (needs columns 4–5)</label>
         <label>Footer <input type="text" id="vc-footer" style="width:220px" placeholder="e.g. RAMP Linguistic Society"></label>
@@ -114,27 +115,27 @@
     const per = () => LAYOUTS[q("#vc-layout").value][0] * LAYOUTS[q("#vc-layout").value][1];
 
     const renderPages = () => {
-      pages = []; const n = per(), base = opts();
-      const steps = q("#vc-ladder").checked ? LADDER : [q("#vc-mode").value];
+      pages = []; const n = per(), base = opts(), l2 = q("#vc-l2").checked, cs = l2 ? cards.map(c => ({ ...c, en: "", sentEn: "" })) : cards;
+      const steps = q("#vc-ladder").checked ? (l2 ? ["wp", "p", "w"] : LADDER) : [l2 && ["wpe","ep","e","we"].includes(q("#vc-mode").value) ? "wp" : q("#vc-mode").value];
       steps.forEach((id, si) => {
         const [label, m] = MODES[id], quiz = !m[2] || !(m[0] && m[1]) && !(m[0] && m[2]) && !(m[1] && m[2]) || id === "p" || id === "w" || id === "e";
         const sub = (q("#vc-ladder").checked ? `Step ${si + 1} of ${steps.length}: ` : "") + label.split(" (")[0];
-        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m, sub }));
-        if (q("#vc-ans").checked && ["p", "w", "e"].includes(id)) for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [1, 1, 1], sub: `Answers — ${label.split(" (")[0]}` }));
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cs, imgs, s0, { ...base, m, sub }));
+        if (q("#vc-ans").checked && ["p", "w", "e"].includes(id)) for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cs, imgs, s0, { ...base, m: l2 ? [1, 0, 1] : [1, 1, 1], sub: `Answers — ${label.split(" (")[0]}` }));
       });
       if (q("#vc-match").checked) {
-        const order = cards.map((_, i) => i), sh = order.slice(); for (let i = sh.length - 1; i > 0; i--) { const j = (i * 7 + 3) % (i + 1); [sh[i], sh[j]] = [sh[j], sh[i]]; }
-        const sc = sh.map(i => cards[i]), si2 = sh.map(i => imgs[i]);
-        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [0, 0, 1], sub: "Matching game: cut out the PICTURE cards" }));
+        const order = cs.map((_, i) => i), sh = order.slice(); for (let i = sh.length - 1; i > 0; i--) { const j = (i * 7 + 3) % (i + 1); [sh[i], sh[j]] = [sh[j], sh[i]]; }
+        const sc = sh.map(i => cs[i]), si2 = sh.map(i => imgs[i]);
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cs, imgs, s0, { ...base, m: [0, 0, 1], sub: "Matching game: cut out the PICTURE cards" }));
         for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(sc, si2, s0, { ...base, m: [1, 0, 0], sub: "Matching game: cut out the WORD cards (shuffled), then match" }));
-        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [1, 0, 1], sub: "Matching game: answers" }));
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cs, imgs, s0, { ...base, m: [1, 0, 1], sub: "Matching game: answers" }));
       }
       if (q("#vc-sent").checked) {
-        const wi = cards.map((c, i) => i).filter(i => cards[i].sent);
-        const sc = wi.map(i => ({ word: cards[i].sent, en: cards[i].sentEn })), si3 = wi.map(i => imgs[i]);
-        const bl = wi.map(i => { const c = cards[i], re = new RegExp(c.word.split("/")[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); return { word: re.test(c.sent) ? c.sent.replace(re, "_____") : c.sent, en: cards[i].sentEn }; });
-        for (let s0 = 0; s0 < sc.length; s0 += n) pages.push(drawPage(sc, si3, s0, { ...base, m: [1, 1, 1], sub: "Sentences: read it and say it aloud" }));
-        for (let s0 = 0; s0 < bl.length; s0 += n) pages.push(drawPage(bl, si3, s0, { ...base, m: [1, 1, 1], sub: "Sentences: fill in the missing word" }));
+        const wi = cs.map((c, i) => i).filter(i => cs[i].sent);
+        const sc = wi.map(i => ({ word: cards[i].sent, en: cs[i].sentEn })), si3 = wi.map(i => imgs[i]);
+        const bl = wi.map(i => { const c = cs[i], re = new RegExp(c.word.split("/")[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); return { word: re.test(c.sent) ? c.sent.replace(re, "_____") : c.sent, en: cs[i].sentEn }; });
+        for (let s0 = 0; s0 < sc.length; s0 += n) pages.push(drawPage(sc, si3, s0, { ...base, m: l2 ? [1, 0, 1] : [1, 1, 1], sub: "Sentences: read it and say it aloud" }));
+        for (let s0 = 0; s0 < bl.length; s0 += n) pages.push(drawPage(bl, si3, s0, { ...base, m: l2 ? [1, 0, 1] : [1, 1, 1], sub: "Sentences: fill in the missing word" }));
       }
       const out = q("#vc-out"); out.innerHTML = "";
       pages.forEach(p => { p.style.cssText = "max-width:100%;height:auto;border:1px solid #444;border-radius:6px;margin-bottom:12px;display:block"; out.appendChild(p); });
@@ -164,7 +165,7 @@
       btn.disabled = false;
       say("vc-status", fails ? "err" : "ok", fails ? `${fails} picture(s) failed — use “New picture” or “My picture” on those cards.` : `Done — ${cards.length} card(s), ${pages.length} page(s).`);
     };
-    ["vc-layout", "vc-title", "vc-footer", "vc-mode", "vc-ladder", "vc-ans", "vc-match", "vc-sent"].forEach(id => q("#" + id).addEventListener("change", () => cards.length && renderPages()));
+    ["vc-layout", "vc-title", "vc-footer", "vc-mode", "vc-ladder", "vc-ans", "vc-match", "vc-sent", "vc-l2"].forEach(id => q("#" + id).addEventListener("change", () => cards.length && renderPages()));
     q("#vc-dl").onclick = () => pages.forEach((p, i) => { const a = document.createElement("a"); a.href = p.toDataURL("image/png"); a.download = `cards-page-${i + 1}.png`; a.click(); });
     q("#vc-print").onclick = () => { const w = window.open("", "_blank"); w.document.write(`<!DOCTYPE html><html><head><title>${escH(opts().title || "Vocabulary cards")}</title><style>@page{margin:.3in}body{margin:0}img{width:100%;display:block;page-break-after:always}</style></head><body>${pages.map(p => `<img src="${p.toDataURL("image/png")}">`).join("")}<script>window.onload=()=>setTimeout(()=>window.print(),600)<\/script></body></html>`); w.document.close(); };
   };
