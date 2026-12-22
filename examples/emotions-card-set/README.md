@@ -1,6 +1,6 @@
-# Emotions card set (sample)
-Pictures generated Dec 22, 2026 on ElevenLabs (gpt-image-2.5-sunburst), ~$0.03 each at launch pricing, one generation per card.
-Words are typed by the studio (Visual Lesson Studio, 3x4 layout, memory ladder on), never by the AI.
-Labels use the slash forms (confundido/a) because the pictures mix genders.
-Known to fix before selling: cards 2, 6, 9 (Latina/o) share a similar warm-tan shade — vary shades;
-card 10 is more photo-realistic than the other nine illustrations.
+# Emotions card set (sample): masculine and feminine pairs
+10 emotions x 2 (-o and -a) = 20 cards, one pair per row, so learners see the ending change with the person.
+"alegre" is the same for both (a built-in teaching point). Last pair is nostálgico/nostálgica.
+Pictures: ElevenLabs gpt-image-2.5-sunburst, Dec 22 2026, ~$0.03-0.07 each, one generation per card.
+People: Black, Indian, white Latino, Latina, white, Korean, mulatto, Japanese, Afro-Latina, Chinese, African American, Middle Eastern, white, Afro-Latina.
+Words are typed by the studio (never by the AI). Pages = 6-step memory ladder with answer pages (36 pages, 2x3 layout).
