@@ -42,7 +42,7 @@
   /* Ladder: easiest → hardest. Quiz steps get an answer page after them. */
   const LADDER = ["wpe", "wp", "ep", "p", "w", "e"];
   const parseLines = (t) => t.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-    const [w, e, p] = l.split("|").map(s => (s || "").trim()); return { word: w, en: e || "", idea: p || "" };
+    const [w, e, p, sn, se] = l.split("|").map(s => (s || "").trim()); return { word: w, en: e || "", idea: p || "", sent: sn || "", sentEn: se || "" };
   }).filter(c => c.word);
 
   function fitText(x, text, maxW, size, weight, family) {
@@ -85,6 +85,7 @@
       <label class="f-label">Page title (optional)</label><input type="text" id="vc-title" placeholder="e.g. Emociones — Emotions">
       <label class="f-label">One card per line: <code class="k">word | English | picture idea (optional)</code></label>
       <textarea id="vc-words" style="min-height:170px" placeholder="confundido | confused | a man scratching his head surrounded by papers&#10;alegre | cheerful | a woman smiling with arms open&#10;molesto | upset | a woman with crossed arms and a frown"></textarea>
+      <div class="hint">Optional columns 4 and 5 give a sentence and its translation, e.g. <code class="k">yo | I | a woman pointing at herself | Yo corro. | I run.</code> — the sentence steps show the picture with the sentence, then the sentence with the word blanked out.</div>
       <div class="hint">Memory ladder: the same pictures are reused for every step — (1) word + picture + English, (2) word + picture, (3) English + picture, (4) picture only, (5) word only, (6) English only — so learners move from seeing it to recalling it. Quiz steps (4–6) get an answer page. Leave the picture idea blank and the English word becomes the picture prompt. Use any language in the first two columns.</div>
       <div class="row mt" style="gap:14px;flex-wrap:wrap">
         <label>Layout <select id="vc-layout"><option value="2x3">2 × 3 (large print)</option><option value="3x3" selected>3 × 3</option><option value="3x4">3 × 4</option></select></label>
@@ -96,6 +97,8 @@
         <label>Card type <select id="vc-mode">${Object.entries(MODES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select></label>
         <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-ladder" style="width:auto"> Build the whole memory ladder (all 6 steps)</label>
         <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-ans" style="width:auto" checked> Answer page after quiz pages</label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-match" style="width:auto"> Add cut-out matching game (pictures + shuffled words)</label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-sent" style="width:auto"> Add sentence steps (needs columns 4–5)</label>
         <label>Footer <input type="text" id="vc-footer" style="width:220px" placeholder="e.g. RAMP Linguistic Society"></label>
         <button class="btn primary fixed" id="vc-go">🖼️ Make cards</button>
       </div>
@@ -119,6 +122,20 @@
         for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m, sub }));
         if (q("#vc-ans").checked && ["p", "w", "e"].includes(id)) for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [1, 1, 1], sub: `Answers — ${label.split(" (")[0]}` }));
       });
+      if (q("#vc-match").checked) {
+        const order = cards.map((_, i) => i), sh = order.slice(); for (let i = sh.length - 1; i > 0; i--) { const j = (i * 7 + 3) % (i + 1); [sh[i], sh[j]] = [sh[j], sh[i]]; }
+        const sc = sh.map(i => cards[i]), si2 = sh.map(i => imgs[i]);
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [0, 0, 1], sub: "Matching game: cut out the PICTURE cards" }));
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(sc, si2, s0, { ...base, m: [1, 0, 0], sub: "Matching game: cut out the WORD cards (shuffled), then match" }));
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [1, 0, 1], sub: "Matching game: answers" }));
+      }
+      if (q("#vc-sent").checked) {
+        const wi = cards.map((c, i) => i).filter(i => cards[i].sent);
+        const sc = wi.map(i => ({ word: cards[i].sent, en: cards[i].sentEn })), si3 = wi.map(i => imgs[i]);
+        const bl = wi.map(i => { const c = cards[i], re = new RegExp(c.word.split("/")[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); return { word: re.test(c.sent) ? c.sent.replace(re, "_____") : c.sent, en: cards[i].sentEn }; });
+        for (let s0 = 0; s0 < sc.length; s0 += n) pages.push(drawPage(sc, si3, s0, { ...base, m: [1, 1, 1], sub: "Sentences: read it and say it aloud" }));
+        for (let s0 = 0; s0 < bl.length; s0 += n) pages.push(drawPage(bl, si3, s0, { ...base, m: [1, 1, 1], sub: "Sentences: fill in the missing word" }));
+      }
       const out = q("#vc-out"); out.innerHTML = "";
       pages.forEach(p => { p.style.cssText = "max-width:100%;height:auto;border:1px solid #444;border-radius:6px;margin-bottom:12px;display:block"; out.appendChild(p); });
       q("#vc-act").style.display = pages.length ? "" : "none";
@@ -147,7 +164,7 @@
       btn.disabled = false;
       say("vc-status", fails ? "err" : "ok", fails ? `${fails} picture(s) failed — use “New picture” or “My picture” on those cards.` : `Done — ${cards.length} card(s), ${pages.length} page(s).`);
     };
-    ["vc-layout", "vc-title", "vc-footer", "vc-mode", "vc-ladder", "vc-ans"].forEach(id => q("#" + id).addEventListener("change", () => cards.length && renderPages()));
+    ["vc-layout", "vc-title", "vc-footer", "vc-mode", "vc-ladder", "vc-ans", "vc-match", "vc-sent"].forEach(id => q("#" + id).addEventListener("change", () => cards.length && renderPages()));
     q("#vc-dl").onclick = () => pages.forEach((p, i) => { const a = document.createElement("a"); a.href = p.toDataURL("image/png"); a.download = `cards-page-${i + 1}.png`; a.click(); });
     q("#vc-print").onclick = () => { const w = window.open("", "_blank"); w.document.write(`<!DOCTYPE html><html><head><title>${escH(opts().title || "Vocabulary cards")}</title><style>@page{margin:.3in}body{margin:0}img{width:100%;display:block;page-break-after:always}</style></head><body>${pages.map(p => `<img src="${p.toDataURL("image/png")}">`).join("")}<script>window.onload=()=>setTimeout(()=>window.print(),600)<\/script></body></html>`); w.document.close(); };
   };
