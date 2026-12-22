@@ -1,0 +1,7 @@
+{
+  "prompt": "A woman restaurant server with a warm friendly expression, wearing a solid black polo shirt, speaking calmly to the camera in a bright casual restaurant. Her mouth stays closed and still during pauses in her speech. Static camera, steady background.",
+  "cond_video": "inputs/m6.jpg",
+  "cond_audio": {
+    "person1": "inputs/m6.wav"
+  }
+}
