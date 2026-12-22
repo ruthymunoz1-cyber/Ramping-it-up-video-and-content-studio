@@ -52,3 +52,9 @@ before launching any book or course that names a method is worth the cost.
    meet the vocabulary again in a new context.
 10. **Book assembly**: compile pages + stories + review quizzes into a KDP-ready PDF; existing Puzzle pack
     pages (crosswords, word searches) become the review section.
+
+## Pronoun Kit (idea from Ruthy, Dec 22 2026)
+Memory-matching cards for pronouns that work in any language: picture shows who the pronoun points at, learner recalls the word.
+Spanish set: yo (person points to self), tú (points at one other person), él (boy), ella (girl), usted (polite, one person), nosotros/as (group including me), ustedes (group in front of me), ellos/ellas (group away from us).
+Same pictures serve every language (only the typed words change). Character sets by audience: kids, adults, elite athletes, or culture-appropriate people for French/Chinese etc.
+Steps: match picture-to-word cards, then picture only, word only, then a sentence step with an action verb ("Yo corro", "Ella canta") using the Core Words verbs.
