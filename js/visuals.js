@@ -29,6 +29,18 @@
     ["a cheerful child", "Child (kids' materials)"],
   ];
 
+  /* Memory-building modes: [show word, show English/L1, show picture] */
+  const MODES = {
+    "wpe": ["Word + picture + English (learn it)", [1, 1, 1]],
+    "wp": ["Word + picture, no English (no translating)", [1, 0, 1]],
+    "ep": ["English + picture (say it in the new language)", [0, 1, 1]],
+    "p": ["Picture only (recall the word)", [0, 0, 1]],
+    "w": ["Word only (recall the meaning)", [1, 0, 0]],
+    "e": ["English only (recall the new word)", [0, 1, 0]],
+    "we": ["Word + English, no picture (check yourself)", [1, 1, 0]],
+  };
+  /* Ladder: easiest → hardest. Quiz steps get an answer page after them. */
+  const LADDER = ["wpe", "wp", "ep", "p", "w", "e"];
   const parseLines = (t) => t.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
     const [w, e, p] = l.split("|").map(s => (s || "").trim()); return { word: w, en: e || "", idea: p || "" };
   }).filter(c => c.word);
@@ -40,23 +52,26 @@
 
   /* Draw one page of cards onto a new canvas */
   function drawPage(cards, imgs, startIdx, opts) {
-    const [cols, rows] = LAYOUTS[opts.layout], W = 1200, pad = 40, head = opts.title ? 120 : 40, foot = opts.footer ? 60 : 30;
-    const cw = (W - pad * (cols + 1)) / cols, ch = cw * (opts.showEn ? 1.18 : 1.1), H = head + rows * (ch + pad) + foot;
+    const [cols, rows] = LAYOUTS[opts.layout], W = 1200, pad = 40, head = opts.title ? 130 : 40, foot = opts.footer ? 60 : 30;
+    const [mW, mE, mP] = opts.m || [1, 1, 1];
+    const cw = (W - pad * (cols + 1)) / cols, ch = cw * (mP ? (mE && mW ? 1.18 : 1.1) : 0.62), H = head + rows * (ch + pad) + foot;
     const cv = document.createElement("canvas"); cv.width = W; cv.height = Math.round(H); const x = cv.getContext("2d");
     x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.textAlign = "center"; x.textBaseline = "middle";
-    if (opts.title) { x.fillStyle = "#1f2a44"; x.font = "700 52px Georgia,serif"; x.fillText(opts.title, W / 2, 64); }
+    if (opts.title) { x.fillStyle = "#1f2a44"; x.font = "700 46px Georgia,serif"; x.fillText(opts.title, W / 2, 58); if (opts.sub) { x.fillStyle = "#6b7280"; x.font = "400 26px Arial"; x.fillText(opts.sub, W / 2, 98); } }
     const F = 'Arial,"Helvetica Neue","Noto Sans",sans-serif';
     for (let i = 0; i < cols * rows; i++) {
       const c = cards[startIdx + i]; if (!c) break;
       const col = i % cols, row = Math.floor(i / cols), px = pad + col * (cw + pad), py = head + row * (ch + pad);
       const pal = PALETTES[(startIdx + i) % PALETTES.length], g = x.createLinearGradient(px, py, px, py + ch);
       g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]); x.fillStyle = g; rr(x, px, py, cw, ch, 22); x.fill();
-      x.fillStyle = "#1f2a44"; const s1 = fitText(x, c.word, cw - 30, 52, 700, F); x.fillText(c.word, px + cw / 2, py + 40);
-      let top = py + 70;
-      if (opts.showEn && c.en) { x.fillStyle = "#3b4663"; fitText(x, c.en, cw - 30, 34, 400, F); x.fillText(c.en, px + cw / 2, py + 40 + s1 * 0.75 + 8); top = py + 40 + s1 * 0.75 + 34; }
-      const im = imgs[startIdx + i], ah = py + ch - top - 16, aw = cw - 32;
-      if (im) { const sc = Math.min(aw / im.width, ah / im.height); const dw = im.width * sc, dh = im.height * sc; x.save(); rr(x, px + (cw - dw) / 2, top + (ah - dh) / 2, dw, dh, 14); x.clip(); x.drawImage(im, px + (cw - dw) / 2, top + (ah - dh) / 2, dw, dh); x.restore(); }
-      else { x.fillStyle = "rgba(0,0,0,.25)"; x.font = `400 26px ${F}`; x.fillText("(picture)", px + cw / 2, top + ah / 2); }
+      let top = py + 16;
+      if (mW) { x.fillStyle = "#1f2a44"; const big = mP ? 52 : 72; const s1 = fitText(x, c.word, cw - 30, big, 700, F); const wy = mP ? py + 40 : py + ch / 2 - (mE ? 30 : 0); x.fillText(c.word, px + cw / 2, wy); top = py + 40 + s1 * 0.75 + 8; if (mE && c.en) { x.fillStyle = "#3b4663"; fitText(x, c.en, cw - 30, mP ? 34 : 44, 400, F); x.fillText(c.en, px + cw / 2, mP ? top + 4 : wy + 64); top += 30; } }
+      else if (mE && c.en) { x.fillStyle = "#1f2a44"; const big = mP ? 46 : 64; fitText(x, c.en, cw - 30, big, 700, F); x.fillText(c.en, px + cw / 2, mP ? py + 40 : py + ch / 2); top = py + 76; }
+      if (mP) {
+        const im = imgs[startIdx + i], ah = py + ch - top - 16, aw = cw - 32;
+        if (im) { const sc = Math.min(aw / im.width, ah / im.height); const dw = im.width * sc, dh = im.height * sc; x.save(); rr(x, px + (cw - dw) / 2, top + (ah - dh) / 2, dw, dh, 14); x.clip(); x.drawImage(im, px + (cw - dw) / 2, top + (ah - dh) / 2, dw, dh); x.restore(); }
+        else { x.fillStyle = "rgba(0,0,0,.25)"; x.font = `400 26px ${F}`; x.fillText("(picture)", px + cw / 2, top + ah / 2); }
+      }
     }
     if (opts.footer) { x.fillStyle = "#6b7280"; x.font = "400 22px Arial"; x.fillText(opts.footer, W / 2, H - 28); }
     return cv;
@@ -70,7 +85,7 @@
       <label class="f-label">Page title (optional)</label><input type="text" id="vc-title" placeholder="e.g. Emociones — Emotions">
       <label class="f-label">One card per line: <code class="k">word | English | picture idea (optional)</code></label>
       <textarea id="vc-words" style="min-height:170px" placeholder="confundido | confused | a man scratching his head surrounded by papers&#10;alegre | cheerful | a woman smiling with arms open&#10;molesto | upset | a woman with crossed arms and a frown"></textarea>
-      <div class="hint">Leave the picture idea blank and the English word becomes the picture prompt. Use any language in the first two columns.</div>
+      <div class="hint">Memory ladder: the same pictures are reused for every step — (1) word + picture + English, (2) word + picture, (3) English + picture, (4) picture only, (5) word only, (6) English only — so learners move from seeing it to recalling it. Quiz steps (4–6) get an answer page. Leave the picture idea blank and the English word becomes the picture prompt. Use any language in the first two columns.</div>
       <div class="row mt" style="gap:14px;flex-wrap:wrap">
         <label>Layout <select id="vc-layout"><option value="2x3">2 × 3 (large print)</option><option value="3x3" selected>3 × 3</option><option value="3x4">3 × 4</option></select></label>
         <label>Who is in the pictures <select id="vc-people">${PEOPLE.map((p, i) => `<option value="${i}">${p[1]}</option>`).join("")}</select></label>
@@ -78,7 +93,9 @@
       </div>
       <div class="row mt" style="gap:14px;flex-wrap:wrap">
         <label>Picture model <select id="vc-model"><option value="pollinations:flux">FREE — Pollinations Flux</option><option value="fal-ai/flux/schnell">FLUX Schnell (~$0.003, fal key)</option></select></label>
-        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-en" style="width:auto" checked> Show English</label>
+        <label>Card type <select id="vc-mode">${Object.entries(MODES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select></label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-ladder" style="width:auto"> Build the whole memory ladder (all 6 steps)</label>
+        <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="vc-ans" style="width:auto" checked> Answer page after quiz pages</label>
         <label>Footer <input type="text" id="vc-footer" style="width:220px" placeholder="e.g. RAMP Linguistic Society"></label>
         <button class="btn primary fixed" id="vc-go">🖼️ Make cards</button>
       </div>
@@ -90,12 +107,18 @@
 
   Bind.visuals = () => {
     let cards = [], imgs = [], pages = [];
-    const opts = () => ({ layout: q("#vc-layout").value, title: q("#vc-title").value.trim(), footer: q("#vc-footer").value.trim(), showEn: q("#vc-en").checked });
+    const opts = () => ({ layout: q("#vc-layout").value, title: q("#vc-title").value.trim(), footer: q("#vc-footer").value.trim() });
     const per = () => LAYOUTS[q("#vc-layout").value][0] * LAYOUTS[q("#vc-layout").value][1];
 
     const renderPages = () => {
-      pages = []; const n = per();
-      for (let s = 0; s < cards.length; s += n) pages.push(drawPage(cards, imgs, s, opts()));
+      pages = []; const n = per(), base = opts();
+      const steps = q("#vc-ladder").checked ? LADDER : [q("#vc-mode").value];
+      steps.forEach((id, si) => {
+        const [label, m] = MODES[id], quiz = !m[2] || !(m[0] && m[1]) && !(m[0] && m[2]) && !(m[1] && m[2]) || id === "p" || id === "w" || id === "e";
+        const sub = (q("#vc-ladder").checked ? `Step ${si + 1} of ${steps.length}: ` : "") + label.split(" (")[0];
+        for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m, sub }));
+        if (q("#vc-ans").checked && ["p", "w", "e"].includes(id)) for (let s0 = 0; s0 < cards.length; s0 += n) pages.push(drawPage(cards, imgs, s0, { ...base, m: [1, 1, 1], sub: `Answers — ${label.split(" (")[0]}` }));
+      });
       const out = q("#vc-out"); out.innerHTML = "";
       pages.forEach(p => { p.style.cssText = "max-width:100%;height:auto;border:1px solid #444;border-radius:6px;margin-bottom:12px;display:block"; out.appendChild(p); });
       q("#vc-act").style.display = pages.length ? "" : "none";
@@ -124,7 +147,7 @@
       btn.disabled = false;
       say("vc-status", fails ? "err" : "ok", fails ? `${fails} picture(s) failed — use “New picture” or “My picture” on those cards.` : `Done — ${cards.length} card(s), ${pages.length} page(s).`);
     };
-    ["vc-layout", "vc-title", "vc-footer", "vc-en"].forEach(id => q("#" + id).addEventListener("change", () => cards.length && renderPages()));
+    ["vc-layout", "vc-title", "vc-footer", "vc-mode", "vc-ladder", "vc-ans"].forEach(id => q("#" + id).addEventListener("change", () => cards.length && renderPages()));
     q("#vc-dl").onclick = () => pages.forEach((p, i) => { const a = document.createElement("a"); a.href = p.toDataURL("image/png"); a.download = `cards-page-${i + 1}.png`; a.click(); });
     q("#vc-print").onclick = () => { const w = window.open("", "_blank"); w.document.write(`<!DOCTYPE html><html><head><title>${escH(opts().title || "Vocabulary cards")}</title><style>@page{margin:.3in}body{margin:0}img{width:100%;display:block;page-break-after:always}</style></head><body>${pages.map(p => `<img src="${p.toDataURL("image/png")}">`).join("")}<script>window.onload=()=>setTimeout(()=>window.print(),600)<\/script></body></html>`); w.document.close(); };
   };
