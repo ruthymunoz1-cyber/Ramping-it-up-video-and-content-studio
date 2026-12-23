@@ -5,7 +5,7 @@
 ## Book details (KDP screen 1)
 - **Language:** Spanish (or English — see note below)
 - **Title:** Colorea y aprende español: Animales
-- **Subtitle:** Color and Learn Spanish: Animals. Large-Print Coloring Book with Word Searches and Easy Crosswords for Adults
+- **Subtitle:** Color and Learn Spanish: Animals. Coloring Book with Word Searches and Easy Crosswords for Adults
 - **Series (optional):** Colorea y aprende español, Volumen 1
 - **Author / imprint:** RAMP Linguistic Society Publishing (a general adult coloring and activity book, so no MEMOIVA name on it; MEMOIVA is reserved for books made for its adult enrichment line)
 - **Description (paste into KDP):**
@@ -18,7 +18,7 @@
 <li>5 word searches that start simple and get a little harder</li>
 <li>5 easy crosswords: picture clues, English clues, and finally Spanish clues</li>
 <li>Brain-teaser pages: unscramble letters, fill in missing letters, match pictures to words, a memory page, and odd-one-out</li>
-<li>Large print. Pages printed on both sides, so use colored pencils or crayons</li>
+<li>Large pictures. Pages printed on both sides, so use colored pencils or crayons</li>
 <li>Answer key and a progress tracker in the back</li>
 </ul>
 <p>Great for adult beginners, returning students, travelers, grandparents learning with grandchildren, and anyone who enjoys a quiet, creative hobby.</p>
@@ -27,7 +27,7 @@
 
 ## Keywords (7 boxes, up to 50 characters each)
 1. spanish coloring book for adults
-2. learn spanish activity book large print
+2. learn spanish activity book for adults
 3. bilingual spanish english coloring and puzzles
 4. animal coloring book with word search crossword
 5. spanish word search for beginners
@@ -40,7 +40,7 @@
 - Check the live category list in KDP; names change.
 
 ## Print settings (KDP screen 2)
-- **ISBN:** click **Get a free KDP ISBN**. Do **not** tick the "low-content book" box (this book has real puzzles and text).
+- **ISBN:** do **not** tick the "low-content book" box (this book has real puzzles and text). A print ISBN is required. KDP's free ISBN works, but then Amazon shows the publisher as "Independently published" (the imprint still appears inside the book). If you want Amazon to show RAMP Linguistic Society Publishing, use an ISBN registered to the imprint instead.
 - **Publishing rights:** I own the copyright and I have the right to publish it.
 - **Print options:** Black & white interior, **white paper**, **8.5 x 11 in**, **Matte** cover, **bleed: "No bleed"** for the interior (the art stays inside the page margins).
 - **Manuscript:** upload `interior.pdf` (82 pages).
@@ -55,3 +55,6 @@
 
 ## English-language version note
 If you would rather list the book for English speakers learning Spanish, set the language to English and use the English half of the subtitle first. The interior is already bilingual.
+
+## Before you press Publish
+Keep it a KDP **draft** until the files pass KDP's previewer and a physical proof copy has been checked (dense areas such as the panda page, fine lines on the selected paper, and show-through with your coloring tools).

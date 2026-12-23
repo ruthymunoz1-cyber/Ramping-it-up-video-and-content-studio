@@ -21,19 +21,19 @@ random.seed(7)
 # ---------- content ----------
 # key: (article+word, English, Spanish sentence, English sentence)
 A = {
- "perro": ("el perro", "the dog", "El perro corre.", "The dog runs."),
- "gato": ("el gato", "the cat", "El gato duerme.", "The cat sleeps."),
- "caballo": ("el caballo", "the horse", "El caballo come.", "The horse eats."),
+ "perro": ("el perro", "the dog", "El perro tiene pelo largo.", "The dog has long fur."),
+ "gato": ("el gato", "the cat", "El gato está sentado.", "The cat is sitting."),
+ "caballo": ("el caballo", "the horse", "El caballo está de pie.", "The horse is standing."),
  "vaca": ("la vaca", "the cow", "La vaca come hierba.", "The cow eats grass."),
- "cerdo": ("el cerdo", "the pig", "El cerdo juega en el barro.", "The pig plays in the mud."),
- "oveja": ("la oveja", "the sheep", "La oveja camina.", "The sheep walks."),
- "gallina": ("la gallina", "the hen", "La gallina cuida a sus pollitos.", "The hen takes care of her chicks."),
+ "cerdo": ("el cerdo", "the pig", "El cerdo está en la granja.", "The pig is on the farm."),
+ "oveja": ("la oveja", "the sheep", "La oveja tiene lana.", "The sheep has wool."),
+ "gallina": ("la gallina", "the hen", "La gallina tiene plumas.", "The hen has feathers."),
  "pato": ("el pato", "the duck", "El pato nada.", "The duck swims."),
- "conejo": ("el conejo", "the rabbit", "El conejo salta.", "The rabbit jumps."),
+ "conejo": ("el conejo", "the rabbit", "El conejo tiene orejas largas.", "The rabbit has long ears."),
  "gallo": ("el gallo", "the rooster", "El gallo canta al amanecer.", "The rooster crows at dawn."),
  "elefante": ("el elefante", "the elephant", "El elefante camina despacio.", "The elephant walks slowly."),
  "jirafa": ("la jirafa", "the giraffe", "La jirafa come hojas.", "The giraffe eats leaves."),
- "león": ("el león", "the lion", "El león descansa.", "The lion rests."),
+ "león": ("el león", "the lion", "El león está sentado.", "The lion is sitting."),
  "tigre": ("el tigre", "the tiger", "El tigre es grande.", "The tiger is big."),
  "mono": ("el mono", "the monkey", "El mono trepa.", "The monkey climbs."),
  "cebra": ("la cebra", "the zebra", "La cebra tiene rayas.", "The zebra has stripes."),
@@ -41,25 +41,25 @@ A = {
  "rinoceronte": ("el rinoceronte", "the rhino", "El rinoceronte es fuerte.", "The rhino is strong."),
  "camello": ("el camello", "the camel", "El camello vive en el desierto.", "The camel lives in the desert."),
  "canguro": ("el canguro", "the kangaroo", "El canguro lleva a su bebé.", "The kangaroo carries its baby."),
- "oso": ("el oso", "the bear", "El oso come miel.", "The bear eats honey."),
+ "oso": ("el oso", "the bear", "El oso camina por el bosque.", "The bear walks through the forest."),
  "lobo": ("el lobo", "the wolf", "El lobo aúlla.", "The wolf howls."),
- "zorro": ("el zorro", "the fox", "El zorro es rápido.", "The fox is fast."),
- "ciervo": ("el ciervo", "the deer", "El ciervo corre por el bosque.", "The deer runs through the forest."),
- "burro": ("el burro", "the donkey", "El burro trabaja.", "The donkey works."),
+ "zorro": ("el zorro", "the fox", "El zorro tiene una cola grande.", "The fox has a big tail."),
+ "ciervo": ("el ciervo", "the deer", "El ciervo tiene astas grandes.", "The deer has big antlers."),
+ "burro": ("el burro", "the donkey", "El burro tiene orejas largas.", "The donkey has long ears."),
  "cabra": ("la cabra", "the goat", "La cabra sube la montaña.", "The goat climbs the mountain."),
  "pavo": ("el pavo", "the turkey", "El pavo abre la cola.", "The turkey opens its tail."),
- "ardilla": ("la ardilla", "the squirrel", "La ardilla come nueces.", "The squirrel eats nuts."),
+ "ardilla": ("la ardilla", "the squirrel", "La ardilla tiene una bellota.", "The squirrel has an acorn."),
  "panda": ("el panda", "the panda", "El panda come bambú.", "The panda eats bamboo."),
- "ratón": ("el ratón", "the mouse", "El ratón come queso.", "The mouse eats cheese."),
- "loro": ("el loro", "the parrot", "El loro habla.", "The parrot talks."),
+ "ratón": ("el ratón", "the mouse", "El ratón está en una rama.", "The mouse is on a branch."),
+ "loro": ("el loro", "the parrot", "El loro tiene plumas de colores.", "The parrot has colorful feathers."),
  "búho": ("el búho", "the owl", "El búho ve de noche.", "The owl sees at night."),
  "águila": ("el águila", "the eagle", "El águila vuela alto.", "The eagle flies high."),
  "flamenco": ("el flamenco", "the flamingo", "El flamenco es rosado.", "The flamingo is pink."),
- "mariposa": ("la mariposa", "the butterfly", "La mariposa vuela.", "The butterfly flies."),
+ "mariposa": ("la mariposa", "the butterfly", "La mariposa tiene alas de colores.", "The butterfly has colorful wings."),
  "abeja": ("la abeja", "the bee", "La abeja hace miel.", "The bee makes honey."),
  "araña": ("la araña", "the spider", "La araña hace una telaraña.", "The spider makes a web."),
  "caracol": ("el caracol", "the snail", "El caracol camina muy despacio.", "The snail walks very slowly."),
- "rana": ("la rana", "the frog", "La rana salta al agua.", "The frog jumps into the water."),
+ "rana": ("la rana", "the frog", "La rana está sobre una hoja.", "The frog is on a leaf."),
  "tortuga": ("la tortuga", "the turtle", "La tortuga lleva su casa.", "The turtle carries its house."),
  "pingüino": ("el pingüino", "the penguin", "El pingüino vive en el hielo.", "The penguin lives on the ice."),
  "pez": ("el pez", "the fish", "El pez vive en el agua.", "The fish lives in the water."),
@@ -68,7 +68,7 @@ A = {
  "tiburón": ("el tiburón", "the shark", "El tiburón nada rápido.", "The shark swims fast."),
  "pulpo": ("el pulpo", "the octopus", "El pulpo tiene ocho brazos.", "The octopus has eight arms."),
  "cangrejo": ("el cangrejo", "the crab", "El cangrejo camina de lado.", "The crab walks sideways."),
- "foca": ("la foca", "the seal", "La foca juega con la pelota.", "The seal plays with the ball."),
+ "foca": ("la foca", "the seal", "La foca descansa en una roca.", "The seal rests on a rock."),
  "cocodrilo": ("el cocodrilo", "the crocodile", "El cocodrilo vive en el río.", "The crocodile lives in the river."),
  "serpiente": ("la serpiente", "the snake", "La serpiente no tiene patas.", "The snake has no legs."),
 }
@@ -266,7 +266,7 @@ def title_page(c):
     for i, k in enumerate(["elefante", "loro", "tortuga"]):
         draw_art(c, k, 70 + i * 165, 250, 150, 200, scale=1)
     ctext(c, "50 dibujos para colorear · sopas de letras · crucigramas fáciles · retos para la mente", W / 2, 200, "DV", 12, (.2, .2, .2))
-    ctext(c, "Letra grande · Español fácil · Para adultos", W / 2, 178, "DVB", 14, (.1, .15, .3))
+    ctext(c, "Dibujos grandes · Español fácil · Para adultos", W / 2, 178, "DVB", 14, (.1, .15, .3))
     logo(c, W / 2, 55, 270)
     c.setFillColorRGB(0, 0, 0)
 
@@ -297,14 +297,14 @@ def howto_page(c):
         c.setFont("DV", 12); c.setFillColorRGB(.35, .35, .35); c.drawString(90, y - 44, en); y -= 95
     c.setFillColorRGB(0, 0, 0)
     c.setFont("DV", 12)
-    tips = ["Los puzzles van de fáciles a un poco más difíciles. Está bien tardar. ¡Disfruta!",
-            "The puzzles go from easy to a little harder. Take your time and enjoy.",
+    tips = ["Los pasatiempos empiezan fáciles y se vuelven un poco más difíciles. Tómate tu tiempo y disfruta.",
+            "The puzzles start easy and get a little harder. Take your time and enjoy.",
             "Escribe sin acentos en las sopas de letras y los crucigramas.",
             "Write without accents in the word searches and crosswords.",
             "Las respuestas están al final del libro."]
     y = 235
     for i, t in enumerate(tips):
-        c.setFillColorRGB(*(.35, .35, .35) if i % 2 else (0, 0, 0)); c.drawString(70, y, t); y -= 22
+        c.setFillColorRGB(*(.35, .35, .35) if i % 2 else (0, 0, 0)); c.setFont("DV", fit(t, "DV", 12, 470)); c.drawString(70, y, t); y -= 22
     c.setFillColorRGB(0, 0, 0)
     footer(c)
 
@@ -330,8 +330,8 @@ def color_page(ci, k):
         outline_text(c, art, W / 2, 738, 52)
         ctext(c, en, W / 2, 712, "DV", 13, (.4, .4, .4))
         draw_art(c, k, 87, 108, 438, 584)
-        ctext(c, ses, W / 2, 78, "DVB", fit(ses, "DVB", 16, 520), (0, 0, 0))
-        ctext(c, sen, W / 2, 58, "DV", 11, (.4, .4, .4))
+        ctext(c, ses, W / 2, 80, "DVB", fit(ses, "DVB", 18, 540), (0, 0, 0))
+        ctext(c, sen, W / 2, 56, "DV", 13, (.35, .35, .35))
         c.setFont("DV", 8); c.setFillColorRGB(.5, .5, .5); c.drawString(36, 20, CH[ci][0]); c.setFillColorRGB(0, 0, 0)
         c.drawCentredString(W / 2, 20, str(page_no[0]))
         TRACK.append(k)
@@ -362,7 +362,7 @@ def wordsearch_page(ci):
     ANS.append(("ws", ci, g, place))
     def f(c):
         ctext(c, f"Sopa de letras · Capítulo {ci + 1}", W / 2, 745, "DVS", 24, (.1, .15, .3))
-        ctext(c, f"Busca las palabras. Direcciones: {WS_TITLE[ci]}.   Find the words.", W / 2, 722, "DV", 11, (.35, .35, .35))
+        ctext(c, f"Busca las palabras. Direcciones: {WS_TITLE[ci]}.   Find the words.", W / 2, 722, "DV", 12, (.35, .35, .35))
         cell = min(36, 500 / n); x0 = (W - cell * n) / 2
         draw_ws(c, g, place, x0, 700, cell, font=int(cell * 0.6))
         y = 700 - cell * n - 28
@@ -392,7 +392,7 @@ def crossword_page(ci):
                "picture only": "Mira el dibujo y escribe la palabra en español.",
                "english only": "Lee la palabra en inglés y escribe la palabra en español.   English clue, Spanish answer.",
                "spanish clue": "Lee la pista en español. ¡Tú puedes!"}[CWMODE[ci]]
-        ctext(c, sub, W / 2, 722, "DV", 10, (.35, .35, .35))
+        ctext(c, sub, W / 2, 722, "DV", fit(sub, "DV", 12, 540), (.35, .35, .35))
         cell = min(32, 500 / max(rows, cols)); gw = cols * cell; x0 = (W - gw) / 2; ytop = 705
         for (r, cc), ch in grid.items():
             x = x0 + cc * cell; y = ytop - (r + 1) * cell
@@ -441,7 +441,7 @@ def brain_page(ci):
     title = BRAIN_TITLES[ci]
     def head(c, sub):
         ctext(c, f"{title} · Capítulo {ci + 1}", W / 2, 745, "DVS", 24, (.1, .15, .3))
-        ctext(c, sub, W / 2, 722, "DV", 10.5, (.35, .35, .35))
+        ctext(c, sub, W / 2, 722, "DV", fit(sub, "DV", 12, 540), (.35, .35, .35))
     if ci == 0:
         pick = ks[:8]; items = [(k, scramble(plain(k), rnd)) for k in pick]
         ANS.append(("txt", ci, title, [f"{i+1}. {plain(k)}" for i, (k, s) in enumerate(items)]))
@@ -496,7 +496,7 @@ def brain_page(ci):
             footer(c, CH[ci][0])
         def recall(c):
             ctext(c, "¿Qué recuerdas? · What do you remember?", W / 2, 745, "DVS", fit("¿Qué recuerdas? · What do you remember?", "DVS", 24, 520), (.1, .15, .3))
-            ctext(c, "Escribe los animales que viste. Hay 8.   Write the animals you saw. There are 8.", W / 2, 722, "DV", 10.5, (.35, .35, .35))
+            ctext(c, "Escribe los animales que viste. Hay 8.   Write the animals you saw. There are 8.", W / 2, 722, "DV", 12, (.35, .35, .35))
             for i in range(8):
                 y = 660 - i * 60
                 c.setFont("DVB", 18); c.drawString(70, y, f"{i+1}."); c.setLineWidth(1); c.line(100, y - 4, 520, y - 4)
@@ -557,7 +557,7 @@ def answer_pages():
 
 def tracker_page(c):
     ctext(c, "Mi registro de animales", W / 2, 745, "DVS", 26, (.1, .15, .3))
-    ctext(c, "Marca cada animal cuando lo colorees.   Check each animal when you color it.", W / 2, 722, "DV", 10.5, (.35, .35, .35))
+    ctext(c, "Marca cada animal cuando lo colorees.   Check each animal when you color it.", W / 2, 722, "DV", 12, (.35, .35, .35))
     allk = sum([c_[2] for c_ in CH], [])
     for i, k in enumerate(allk):
         col, row = i % 2, i // 2; x = 70 + col * 260; y = 690 - row * 25.5
@@ -637,7 +637,7 @@ def build_cover(n_pages, paper_per_page=0.002252):
     c.setFillColorRGB(*navy); c.setStrokeColorRGB(*gold); c.setLineWidth(1.2)
     c.roundRect(frontX + 56, 46, 500, 48, 8, stroke=1, fill=1)
     ctext(c, "50 dibujos para colorear · Sopas de letras · Crucigramas", cx, 76, "DVB", 12.5, cream)
-    ctext(c, "Letra grande · Español fácil · Para adultos", cx, 58, "DV", 11, gold)
+    ctext(c, "Dibujos grandes · Español fácil · Para adultos", cx, 58, "DV", 11, gold)
     # spine (reads top to bottom, allowed over 79 pages)
     if n_pages > 79:
         c.saveState(); c.translate(spineX + spine / 2 + 3.2, total_h - 40); c.rotate(-90)
@@ -651,7 +651,7 @@ def build_cover(n_pages, paper_per_page=0.002252):
              ("Palabras y oraciones sencillas en español, con inglés", "Simple Spanish words and sentences, with English"),
              ("5 sopas de letras y 5 crucigramas", "5 word searches and 5 crosswords that grow in difficulty"),
              ("Retos para la mente: letras desordenadas, memoria y más", "Brain teasers: unscramble, memory and more"),
-             ("Letra grande y páginas impresas por ambos lados", "Large print, printed on both sides")]
+             ("Dibujos grandes en páginas impresas por ambos lados", "Large pictures, printed on both sides")]
     y = 620
     for es, en in items:
         c.setFillColorRGB(*gold); c.circle(backX + 60, y + 4, 3.5, stroke=0, fill=1)
