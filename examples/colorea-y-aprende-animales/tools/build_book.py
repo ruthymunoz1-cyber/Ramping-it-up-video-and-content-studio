@@ -303,8 +303,16 @@ def howto_page(c):
             "Write without accents in the word searches and crosswords.",
             "Las respuestas están al final del libro."]
     y = 235
+    def wrap(t, maxw=470):
+        out, cur = [], ""
+        for wd in t.split():
+            if pdfmetrics.stringWidth((cur + " " + wd).strip(), "DV", 13) > maxw: out.append(cur); cur = wd
+            else: cur = (cur + " " + wd).strip()
+        return out + [cur]
     for i, t in enumerate(tips):
-        c.setFillColorRGB(*(.35, .35, .35) if i % 2 else (0, 0, 0)); c.setFont("DV", fit(t, "DV", 12, 470)); c.drawString(70, y, t); y -= 22
+        c.setFillColorRGB(*(.35, .35, .35) if i % 2 else (0, 0, 0)); c.setFont("DV", 13)
+        for ln in wrap(t): c.drawString(70, y, ln); y -= 19
+        y -= 6
     c.setFillColorRGB(0, 0, 0)
     footer(c)
 
