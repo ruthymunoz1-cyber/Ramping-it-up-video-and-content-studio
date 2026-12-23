@@ -21,12 +21,12 @@ random.seed(7)
 # ---------- content ----------
 # key: (article+word, English, Spanish sentence, English sentence)
 A = {
- "perro": ("el perro", "the dog", "El perro tiene pelo largo.", "The dog has long fur."),
+ "perro": ("el perro", "the dog", "El perro está de pie.", "The dog is standing."),
  "gato": ("el gato", "the cat", "El gato está sentado.", "The cat is sitting."),
  "caballo": ("el caballo", "the horse", "El caballo está de pie.", "The horse is standing."),
  "vaca": ("la vaca", "the cow", "La vaca come hierba.", "The cow eats grass."),
  "cerdo": ("el cerdo", "the pig", "El cerdo está en la granja.", "The pig is on the farm."),
- "oveja": ("la oveja", "the sheep", "La oveja tiene lana.", "The sheep has wool."),
+ "oveja": ("la oveja", "the sheep", "La oveja está en el campo.", "The sheep is in the field."),
  "gallina": ("la gallina", "the hen", "La gallina tiene plumas.", "The hen has feathers."),
  "pato": ("el pato", "the duck", "El pato nada.", "The duck swims."),
  "conejo": ("el conejo", "the rabbit", "El conejo tiene orejas largas.", "The rabbit has long ears."),
