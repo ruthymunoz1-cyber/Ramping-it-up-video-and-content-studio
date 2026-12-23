@@ -7,7 +7,7 @@
 - **Title:** Colorea y aprende español: Animales
 - **Subtitle:** Color and Learn Spanish: Animals. Large-Print Coloring Book with Word Searches and Easy Crosswords for Adults
 - **Series (optional):** Colorea y aprende español, Volumen 1
-- **Author:** RAMP Linguistic Society
+- **Author / imprint:** RAMP Linguistic Society Publishing (a general adult coloring and activity book, so no MEMOIVA name on it; MEMOIVA is reserved for books made for its adult enrichment line)
 - **Description (paste into KDP):**
 
 ```html
@@ -22,7 +22,7 @@
 <li>Answer key and a progress tracker in the back</li>
 </ul>
 <p>Great for adult beginners, returning students, travelers, grandparents learning with grandchildren, and anyone who enjoys a quiet, creative hobby.</p>
-<p>Created by RAMP Linguistic Society, West Palm Beach, Florida.</p>
+<p>Published by RAMP Linguistic Society Publishing, West Palm Beach, Florida.</p>
 ```
 
 ## Keywords (7 boxes, up to 50 characters each)
@@ -44,7 +44,7 @@
 - **Publishing rights:** I own the copyright and I have the right to publish it.
 - **Print options:** Black & white interior, **white paper**, **8.5 x 11 in**, **Matte** cover, **bleed: "No bleed"** for the interior (the art stays inside the page margins).
 - **Manuscript:** upload `interior.pdf` (82 pages).
-- **Cover:** upload `cover.pdf` (made for 82 pages on white paper; spine 0.185 in). If KDP's own cover calculator shows a different size, tell me and I will rebuild it in one minute.
+- **Cover:** upload `cover.pdf` (made for 82 pages on white paper; spine 0.185 in). The contact email is on the copyright page, not the cover. If KDP's own cover calculator shows a different size, tell me and I will rebuild it in one minute.
 - **AI-generated content:** when KDP asks, answer **Yes**: the pictures were AI-generated (words, puzzles and layout were made by us).
 
 ## Price

@@ -7,7 +7,9 @@ Start-to-finish test of the Studio's book system. Everything here is made by cod
 | `interior.pdf` | 82 pages, 8.5 x 11 in, ready to upload to KDP |
 | `cover.pdf` | Full wrap cover (back + spine + front), 17.435 x 11.25 in |
 | `LISTING.md` | Title, description, keywords, categories, KDP settings |
-| `pictures/` | 50 coloring pictures + `cover.jpg` (768 x 1024 each) |
+| `pictures/` | 50 adult-style coloring pictures + elegant `cover.jpg` (768 x 1024 each) |
+| `pictures-kids/` | The original 15 cute pictures and the bright cartoon cover, saved for the children's edition |
+| `branding/` | RAMP Linguistic Society Publishing imprint logos (approved originals) |
 | `tools/build_book.py` | Rebuilds both PDFs: `python3 -I tools/build_book.py` |
 | `cover-specs.json` | Page count, spine width, cover size |
 

@@ -129,15 +129,21 @@ def fit(s, font, size, maxw):
     return size
 
 def outline_text(c, s, x, y, size, maxw=540):
-    size = fit(s, "DVB", size, maxw)
+    size = fit(s, "DVS", size, maxw)
     c.saveState()
-    t = c.beginText(); t.setFont("DVB", size); t.setTextRenderMode(1)
-    w = pdfmetrics.stringWidth(s, "DVB", size)
+    t = c.beginText(); t.setFont("DVS", size); t.setTextRenderMode(1)
+    w = pdfmetrics.stringWidth(s, "DVS", size)
     t.setTextOrigin(x - w / 2, y)
-    c.setLineWidth(1.6); c.setStrokeColorRGB(0, 0, 0); c.setFillColorRGB(1, 1, 1)
+    c.setLineWidth(1.1); c.setStrokeColorRGB(.1, .15, .3); c.setFillColorRGB(1, 1, 1)
     t.textOut(s); c.drawText(t)
     c.restoreState()
     c.setFillColorRGB(0, 0, 0)
+
+LOGO_H = HERE + "/branding/imprint-horizontal.png"
+def logo(c, x, y, w):
+    im = Image.open(LOGO_H); h = w * im.height / im.width
+    c.drawImage(ImageReader(LOGO_H), x - w / 2, y, w, h, mask="auto")
+    return h
 
 page_no = [0]
 def footer(c, label=""):
@@ -261,13 +267,13 @@ def title_page(c):
         draw_art(c, k, 70 + i * 165, 250, 150, 200, scale=1)
     ctext(c, "50 dibujos para colorear · sopas de letras · crucigramas fáciles · retos para la mente", W / 2, 200, "DV", 12, (.2, .2, .2))
     ctext(c, "Letra grande · Español fácil · Para adultos", W / 2, 178, "DVB", 14, (.1, .15, .3))
-    ctext(c, "RAMP Linguistic Society", W / 2, 70, "DVB", 14, (.1, .15, .3))
+    logo(c, W / 2, 55, 270)
     c.setFillColorRGB(0, 0, 0)
 
 def copyright_page(c):
     y = 640
     for line in ["Colorea y aprende español: Animales", "Color and Learn Spanish: Animals", "",
-                 "© 2026 RAMP Linguistic Society LLC. All rights reserved.", "West Palm Beach, Florida, USA",
+                 "Published by RAMP Linguistic Society Publishing", "© 2026 RAMP Linguistic Society LLC. All rights reserved.", "West Palm Beach, Florida, USA",
                  "info@ramplinguistic.com", "",
                  "No part of this book may be reproduced without written permission, except for",
                  "personal use by the original purchaser (coloring and practice).", "",
@@ -613,48 +619,52 @@ def build_cover(n_pages, paper_per_page=0.002252):
     total_w = 2 * 612 + spine + 2 * bleed; total_h = 792 + 2 * bleed
     c = canvas.Canvas(HERE + "/cover.pdf", pagesize=(total_w, total_h))
     c.setTitle("Cover: Colorea y aprende español: Animales")
-    navy = (.1, .15, .3); teal = (0, .55, .55)
+    navy = (.04, .08, .18); gold = (.86, .72, .34); cream = (.96, .93, .86)
     backX = bleed; spineX = backX + 612; frontX = spineX + spine
-    # back + spine backgrounds
-    c.setFillColorRGB(.97, .95, .9); c.rect(0, 0, spineX, total_h, stroke=0, fill=1)
-    c.setFillColorRGB(*navy); c.rect(spineX, 0, spine, total_h, stroke=0, fill=1)
+    # back + spine: deep navy
+    c.setFillColorRGB(*navy); c.rect(0, 0, spineX + spine, total_h, stroke=0, fill=1)
     # front art (full bleed on top/right/bottom)
     im = Image.open(PIC + "cover.jpg").convert("RGB"); buf = io.BytesIO(); im.save(buf, "JPEG", quality=92); buf.seek(0)
     fw = 612 + bleed; fh = fw / 0.75
     c.drawImage(ImageReader(buf), frontX, (total_h - fh) / 2, fw, fh)
     cx = frontX + 306
-    halo(c, "Colorea y aprende", cx, 700, "DVS", 42, navy)
-    halo(c, "español", cx, 648, "DVS", 50, navy)
-    halo(c, "ANIMALES", cx, 596, "DVB", 40, teal)
-    halo(c, "Color and Learn Spanish: Animals", cx, 565, "DV", 15, (.2, .2, .2), w=2)
+    ctext(c, "COLOREA Y APRENDE", cx, 740, "DVS", 32, gold)
+    ctext(c, "ESPAÑOL", cx, 692, "DVS", 52, cream)
+    c.setStrokeColorRGB(*gold); c.setLineWidth(1); c.line(cx - 150, 677, cx + 150, 677)
+    ctext(c, "A N I M A L E S", cx, 654, "DVB", 22, gold)
+    ctext(c, "Color and Learn Spanish: Animals", cx, 636, "DV", 12, cream)
     # bottom banner
-    c.setFillColorRGB(*navy); c.roundRect(frontX + 40, 50, 532, 46, 10, stroke=0, fill=1)
-    ctext(c, "50 dibujos · Sopas de letras · Crucigramas fáciles", cx, 78, "DVB", 14, (1, 1, 1))
-    ctext(c, "Letra grande · Español fácil · Para adultos", cx, 60, "DV", 12, (.85, .95, .95))
+    c.setFillColorRGB(*navy); c.setStrokeColorRGB(*gold); c.setLineWidth(1.2)
+    c.roundRect(frontX + 56, 46, 500, 48, 8, stroke=1, fill=1)
+    ctext(c, "50 dibujos para colorear · Sopas de letras · Crucigramas", cx, 76, "DVB", 12.5, cream)
+    ctext(c, "Letra grande · Español fácil · Para adultos", cx, 58, "DV", 11, gold)
     # spine (reads top to bottom, allowed over 79 pages)
     if n_pages > 79:
         c.saveState(); c.translate(spineX + spine / 2 + 3.2, total_h - 40); c.rotate(-90)
-        c.setFillColorRGB(1, 1, 1); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales")
-        c.setFillColorRGB(.7, .9, .9); c.setFont("DV", 8); c.drawString(330, 0, "RAMP Linguistic Society"); c.restoreState()
+        c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales")
+        c.setFillColorRGB(*cream); c.setFont("DV", 7); c.drawString(350, 0, "RAMP LINGUISTIC SOCIETY PUBLISHING"); c.restoreState()
     # back cover text
     bx = backX + 306
-    ctext(c, "Colorea. Aprende. Juega.", bx, 690, "DVS", 28, navy)
-    ctext(c, "Color. Learn. Play.", bx, 668, "DV", 13, (.35, .35, .35))
-    items = [("50 dibujos de animales para colorear", "50 animal pictures to color"),
+    ctext(c, "Colorea. Aprende. Juega.", bx, 690, "DVS", 28, gold)
+    ctext(c, "Color. Learn. Play.", bx, 668, "DV", 13, cream)
+    items = [("50 dibujos de animales para colorear", "50 detailed animal pictures to color"),
              ("Palabras y oraciones sencillas en español, con inglés", "Simple Spanish words and sentences, with English"),
-             ("5 sopas de letras y 5 crucigramas fáciles", "5 word searches and 5 easy crosswords"),
-             ("Retos para la mente: letras desordenadas, memoria y más", "Brain challenges: unscramble, memory and more"),
+             ("5 sopas de letras y 5 crucigramas", "5 word searches and 5 crosswords that grow in difficulty"),
+             ("Retos para la mente: letras desordenadas, memoria y más", "Brain teasers: unscramble, memory and more"),
              ("Letra grande y páginas impresas por ambos lados", "Large print, printed on both sides")]
     y = 620
     for es, en in items:
-        c.setFillColorRGB(*teal); c.circle(backX + 60, y + 4, 4, stroke=0, fill=1)
-        c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(es, "DVB", 13, 440)); c.drawString(backX + 74, y, es)
-        c.setFont("DV", 10); c.setFillColorRGB(.4, .4, .4); c.drawString(backX + 74, y - 15, en); y -= 48
-    ctext(c, "Un pasatiempo relajante para quienes quieren practicar español a su ritmo.", bx, 372, "DV", 11.5, (.15, .15, .15))
-    ctext(c, "A relaxing hobby for anyone who wants to practice Spanish at their own pace.", bx, 354, "DV", 10, (.4, .4, .4))
-    for i, k in enumerate(["perro", "gato", "elefante", "mariposa", "ballena"]):
-        draw_art(c, k, backX + 52 + i * 106, 200, 96 * .75 * 1.0, 96, scale=1)
-    ctext(c, "RAMP Linguistic Society · info@ramplinguistic.com", bx, 150, "DVB", 11, navy)
+        c.setFillColorRGB(*gold); c.circle(backX + 60, y + 4, 3.5, stroke=0, fill=1)
+        c.setFillColorRGB(*cream); c.setFont("DVB", fit(es, "DVB", 13, 440)); c.drawString(backX + 74, y, es)
+        c.setFont("DV", 10); c.setFillColorRGB(.7, .75, .85); c.drawString(backX + 74, y - 15, en); y -= 48
+    ctext(c, "Un pasatiempo relajante para quienes quieren practicar español a su ritmo.", bx, 372, "DV", 11.5, cream)
+    ctext(c, "A relaxing hobby for anyone who wants to practice Spanish at their own pace.", bx, 354, "DV", 10, (.7, .75, .85))
+    for i, k in enumerate(["elefante", "mariposa", "gato", "ballena", "loro"]):
+        c.setFillColorRGB(*gold); c.rect(backX + 50 + i * 106 - 2, 198, 96 * .75 + 4, 100, stroke=0, fill=1)
+        draw_art(c, k, backX + 50 + i * 106, 200, 96 * .75, 96, scale=1)
+    # imprint plate (the logo has dark lettering, so it sits on a cream plate)
+    c.setFillColorRGB(*cream); c.roundRect(backX + 40, 36, 300, 78, 8, stroke=0, fill=1)
+    logo(c, backX + 40 + 150, 36 + (78 - 280 * 914 / 3200) / 2, 280)
     c.setFillColor((1, 1, 1)); c.rect(backX + 612 - 36 - 144, 36, 144, 86, stroke=0, fill=1)  # barcode area (KDP places the barcode here)
     c.save()
     json.dump({"pages": n_pages, "spine_in": round(spine / 72, 4), "cover_in": [round(total_w / 72, 4), round(total_h / 72, 4)],
