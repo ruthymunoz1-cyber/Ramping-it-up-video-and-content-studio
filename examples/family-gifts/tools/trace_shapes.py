@@ -48,16 +48,27 @@ def car(c):
         import math; a = math.radians(ang); c.line(470 + 48 * math.cos(a), 585 + 48 * math.sin(a), 470 + 62 * math.cos(a), 585 + 62 * math.sin(a))
     c.restoreState()
 
+def _closed(c, a, segs):
+    p = c.beginPath(); p.moveTo(*a)
+    for s in segs: p.curveTo(*s)
+    p.close(); c.drawPath(p, stroke=1, fill=0)
+
 def puppy(c):
-    c.saveState(); _fit(c, 306, 349, .88, 36); _style(c)
-    c.circle(306, 480, 90)                           # head
-    c.ellipse(138, 430, 214, 580); c.ellipse(398, 430, 474, 580)   # ears
-    c.circle(268, 500, 12); c.circle(344, 500, 12)   # eyes
-    c.ellipse(284, 440, 328, 468)                    # nose
-    _curve(c, (306, 440), (306, 425), (290, 415), (272, 420)); _curve(c, (306, 440), (306, 425), (322, 415), (340, 420))   # smile
-    c.ellipse(208, 150, 404, 385)                    # body
-    c.ellipse(218, 118, 278, 200); c.ellipse(334, 118, 394, 200)   # paws
-    _curve(c, (404, 270), (450, 270), (480, 320), (470, 370))      # tail
+    c.saveState(); _fit(c, 306, 345, .9, 36); _style(c)
+    c.circle(306, 500, 80)                                   # head
+    _closed(c, (236, 548), [(165, 560, 150, 440, 200, 410), (238, 420, 252, 470, 248, 505)])      # left ear
+    _closed(c, (376, 548), [(447, 560, 462, 440, 412, 410), (374, 420, 360, 470, 364, 505)])      # right ear
+    c.circle(278, 520, 9); c.circle(334, 520, 9)             # eyes
+    c.ellipse(268, 450, 344, 502)                            # muzzle
+    c.ellipse(292, 482, 320, 500)                            # nose
+    c.line(306, 482, 306, 468); _curve(c, (306, 468), (300, 458), (288, 458), (282, 466)); _curve(c, (306, 468), (312, 458), (324, 458), (330, 466))   # mouth
+    _curve(c, (246, 432), (280, 410), (332, 410), (366, 432)); c.circle(306, 402, 10)   # collar + tag
+    c.ellipse(228, 178, 384, 432)                            # body
+    c.roundRect(260, 150, 36, 200, 18); c.roundRect(316, 150, 36, 200, 18)   # front legs
+    for x0 in (246, 308):
+        c.ellipse(x0, 124, x0 + 58, 170); c.line(x0 + 19, 136, x0 + 19, 152); c.line(x0 + 39, 136, x0 + 39, 152)   # front paws + toes
+    c.ellipse(168, 128, 232, 168); c.ellipse(380, 128, 444, 168)             # hind paws (sitting)
+    _curve(c, (386, 240), (440, 250), (462, 300), (446, 350))                # tail
     c.restoreState()
 
 def princess(c):
