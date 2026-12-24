@@ -207,8 +207,8 @@ PICS = [  # (image, ES title, EN title, ES fact, EN fact, words[(es,en)], color)
  ("castillo", "El castillo de bloques", "The brick castle", "Los castillos tenían muros muy gruesos para defenderse.",
   "Castles had very thick walls to defend themselves.",
   [("el castillo", "castle"), ("el dragón", "dragon"), ("el bloque", "brick, block")], GOLD),
- ("nave", "La nave de bloques", "The brick spaceship", "Los róveres exploran otros mundos, como Marte.",
-  "Rovers explore other worlds, like Mars.",
+ ("nave", "La nave de bloques", "The brick spaceship", "Las naves espaciales usan motores muy potentes.",
+  "Spaceships use very powerful engines.",
   [("la nave espacial", "spaceship"), ("el róver", "rover"), ("el motor", "engine")], GOLD),
  ("geoda2", "La geoda", "The geode", "Una geoda es una roca hueca con cristales por dentro.",
   "A geode is a hollow rock with crystals inside.",
@@ -576,7 +576,7 @@ def p_riddles():
         c.drawImage(picture(RIDPIC[k]), 448, yy - 88, 82, 104)
 
 def p_shipparts():
-    y = header("DESCUBRE", GOLD, "Partes del barco", "Parts of the ship")
+    y = header("RESUELVE", CORAL, "Partes del barco", "Parts of the ship")
     y = instr(y, "Escribe cada palabra junto a su letra.", "Write each word next to its letter.")
     # simple ship
     by = y - 150
@@ -629,10 +629,11 @@ def p_bricks():
 NUMVAL = {"veintitrés": 23, "veinte": 20, "setenta": 70, "quince": 15, "cuatro": 4, "cinco": 5, "ocho": 8, "nueve": 9, "seis": 6, "tres": 3, "doce": 12, "siete": 7}
 def p_math():
     y = header("RESUELVE", CORAL, "Matemáticas en español", "Math in Spanish")
-    nums = "0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez".split(" · ")
-    para(0, y, "  ·  ".join(nums[:6]), "DV", 10.5, 520, center=True, rgb=GRAY)
-    para(0, y - 16, "  ·  ".join(nums[6:]), "DV", 10.5, 520, center=True, rgb=GRAY)
-    y -= 50
+    nums = "0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez · 12 doce · 15 quince · 20 veinte · 23 veintitrés · 70 setenta".split(" · ")
+    para(0, y, "  ·  ".join(nums[:8]), "DV", 10.5, 520, center=True, rgb=GRAY)
+    para(0, y - 16, "  ·  ".join(nums[8:]), "DV", 10.5, 520, center=True, rgb=GRAY)
+    para(0, y - 32, "más = +   ·   menos = −   ·   por = ×   ·   entre = ÷", "DVB", 10.5, 520, center=True, rgb=TEAL)
+    y -= 62
     for k, (q, a) in enumerate(MATH):
         yy = y - 30 - k * 88
         text(96, yy, f"{k + 1}.  {q}  =", "DVB", 21, NAVY)
@@ -665,7 +666,7 @@ def p_match():
         text(x, yk, f"{L}. {nm}", "DVB", 14, NAVY)
 
 def p_teasers():
-    y = header("RESUELVE", CORAL, "Brain Teasers", "Acertijos en inglés")
+    y = header("RESUELVE", CORAL, "Acertijos · Brain Teasers", "Resuelve en inglés · Solve in English")
     for k, (q, a) in enumerate(TEASERS):
         yy = y - 30 - k * 140
         y1 = para(70, yy, f"{k + 1}. {q}", "DVB", 15, 470, lead=20, rgb=NAVY)
@@ -721,14 +722,14 @@ def p_certificate():
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(2); c.rect(50, 50, W - 100, H - 100, fill=0, stroke=1)
     ctext(H - 140, "CERTIFICADO", "DVB", 38, NAVY); ctext(H - 176, "DE EXPLORADOR", "DVB", 30, GOLD)
     ctext(H - 204, "Explorer Certificate", "DV", 16, GRAY)
-    ctext(H - 300, "Se le entrega a / Awarded to", "DV", 14, GRAY)
+    ctext(H - 300, "Este certificado es para / Awarded to", "DV", 14, GRAY)
     ctext(H - 370, NAME, "DVB", 64, CORAL)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(2); c.line(150, H - 384, W - 150, H - 384)
-    para(0, H - 440, "por colorear, descubrir y resolver retos en un viaje por el mundo, el espacio y el mar.", "DV", 16, 400, center=True, lead=24, rgb=NAVY)
-    para(0, H - 500, "for coloring, discovering and solving challenges on a journey around the world, space and sea.", "DV", 12, 400, center=True, lead=18, rgb=GRAY)
+    para(0, H - 440, "por colorear, descubrir y resolver retos en un viaje por el espacio, el mar y el mundo.", "DV", 16, 400, center=True, lead=24, rgb=NAVY)
+    para(0, H - 500, "for coloring, discovering and solving challenges on a journey through space, sea and world.", "DV", 12, 400, center=True, lead=18, rgb=GRAY)
     ctext(200, f"Con mucho cariño, {FROM}", "DVB", 17, NAVY)
     c.setStrokeColorRGB(*NAVY); c.line(190, 192, W - 190, 192)
-    ctext(172, "With lots of love", "DV", 11, GRAY)
+    ctext(172, "With lots of love, your grandmother", "DV", 11, GRAY)
     simple_logo(W / 2, 80, 150)
 
 def p_passport():
@@ -741,7 +742,7 @@ def p_passport():
         text(240, yy, es + " / " + en, "DV", 10.5, GRAY); c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.3); c.line(240, yy - 20, W - 66, yy - 20)
         if v: text(246, yy - 16, v, "DVB", 16, NAVY)
     ctext(H - 430, "SELLOS · STAMPS", "DVB", 12, GRAY)
-    stamps = ["Francia", "Perú", "Egipto", "la India", "China", "Estados Unidos", "Japón", "Mi isla"]
+    stamps = ["Francia", "Perú", "Egipto", "la India", "China", "Estados Unidos", "Japón", "Italia", "Mi isla"]
     for k, s in enumerate(stamps):
         x = 66 + (k % 4) * 128; yy = H - 540 - (k // 4) * 120
         c.setStrokeColorRGB(*CORAL); c.setLineWidth(2.5); c.setDash(5, 4); c.roundRect(x, yy, 116, 100, 10, fill=0, stroke=1); c.setDash()
@@ -804,7 +805,7 @@ ADV = {
    "Dibuja la foto que tomarías en París.", "Draw the photo you would take in Paris.", "box", CORAL),
  "a_cueva": ("Aiden y la geoda", "Aiden and the geode",
    "Aiden explora una cueva con su casco y su linterna. Encuentra una geoda: por fuera parece una roca, pero por dentro brillan los cristales.",
-   "Aiden explores a cave with his helmet and headlamp. He finds a geode: outside it looks like a rock, but inside the crystals sparkle.",
+   "Aiden explores a cave with his helmet and flashlight. He finds a geode: outside it looks like a rock, but inside the crystals sparkle.",
    "Dibuja los cristales de tu geoda.", "Draw the crystals inside your geode.", "box", PURPLE),
  "a_castillo": ("Aiden, el constructor", "Aiden the builder",
    "Aiden construye un castillo enorme con bloques de plástico. Hay un caballero, un dragón y una torre muy alta.",

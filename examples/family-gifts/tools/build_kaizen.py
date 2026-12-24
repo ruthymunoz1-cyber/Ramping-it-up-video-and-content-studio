@@ -221,12 +221,12 @@ def draw_page(es, en):
 
 PORTRAIT = "k_copa"
 def photo_frame():
-    ctext(725, f"¡COLOREA A {NAME.upper()}!", "DVB", 34, RAINBOW[2]); ctext(697, f"Color {NAME} in!", "DV", 20, GRAY)
+    ctext(725, f"¡ESTE ES {NAME.upper()}!", "DVB", 34, RAINBOW[2]); ctext(697, f"This is {NAME}!", "DV", 20, GRAY)
     c.setStrokeColorRGB(*RAINBOW[2]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
     c.roundRect(90, 150, W - 180, 500, 20); c.setDash()
-    sm = cropped(PORTRAIT); ih = 470; iw = ih * sm.size[0] / sm.size[1]
-    if iw > W - 220: iw = W - 220; ih = iw * sm.size[1] / sm.size[0]
-    put(sm, (W - iw) / 2, 150 + (500 - ih) / 2, w=iw, h=ih)
+    sm = img("kaizen_color"); ih = 470; iw = ih * sm.size[0] / sm.size[1]
+    c.saveState(); p = c.beginPath(); p.roundRect((W - iw) / 2, 165, iw, ih, 14); c.clipPath(p, stroke=0)
+    put(sm, (W - iw) / 2, 165, w=iw, h=ih); c.restoreState()
     ctext(92, "Tú eres la estrella del libro.", "DVB", 20, NAVY); ctext(68, "You are the star of the book.", "DV", 14, GRAY)
     end()
 
@@ -244,7 +244,7 @@ def maze_page(f, es, en, seed):
     import random
     random.seed(seed)
     cols, rows = 5, 6; cs = 88; ox, oy = (W - cols * cs) / 2, 130
-    ctext(722, "AYUDA AL VEHÍCULO", "DVB", 34, RAINBOW[5]); ctext(692, "Help the vehicle find the finish", "DV", 19, GRAY)
+    ctext(722, "AYUDA AL VEHÍCULO", "DVB", 34, RAINBOW[5]); ctext(692, "Help the vehicle get to the finish", "DV", 19, GRAY)
     walls_r = [[True] * cols for _ in range(rows)]; walls_d = [[True] * cols for _ in range(rows)]
     seen = {(0, 0)}; stack = [(0, 0)]
     while stack:
@@ -272,7 +272,7 @@ def maze_page(f, es, en, seed):
         for j in range(4):
             c.setFillColorRGB(*((0, 0, 0) if (k + j) % 2 == 0 else (1, 1, 1)))
             c.rect(ox + (cols - 1) * cs + 14 + k * 15, oy + 14 + j * 15, 15, 15, stroke=0, fill=1)
-    ctext(70, "Empieza aquí  →  meta", "DVB", 18, NAVY); ctext(46, "Start here → finish", "DV", 14, GRAY)
+    ctext(70, "Empieza en el dibujo  →  llega a la meta", "DVB", 17, NAVY); ctext(46, "Start at the picture → reach the finish", "DV", 14, GRAY)
     end()
 
 def lights_page():

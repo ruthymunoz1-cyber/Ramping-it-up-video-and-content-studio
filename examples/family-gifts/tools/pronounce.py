@@ -85,7 +85,7 @@ def respell_syl(s, first, last_of_word):
         i += 1
     return out
 
-SPECIAL = {"seis": "SAYSS"}
+SPECIAL = {"seis": "sayss"}
 
 def respell(phrase):
     words = []

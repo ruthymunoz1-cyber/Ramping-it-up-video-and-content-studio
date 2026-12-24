@@ -222,12 +222,12 @@ def draw_page(es, en):
 
 PORTRAIT = "canta"
 def photo_frame():
-    ctext(725, f"¡COLOREA A {NAME.upper()}!", "DVB", 34, RAINBOW[2]); ctext(697, f"Color {NAME} in!", "DV", 20, GRAY)
+    ctext(725, f"¡ESTA ES {NAME.upper()}!", "DVB", 34, RAINBOW[2]); ctext(697, f"This is {NAME}!", "DV", 20, GRAY)
     c.setStrokeColorRGB(*RAINBOW[2]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
     c.roundRect(90, 150, W - 180, 500, 20); c.setDash()
-    sm = cropped(PORTRAIT); ih = 470; iw = ih * sm.size[0] / sm.size[1]
-    if iw > W - 220: iw = W - 220; ih = iw * sm.size[1] / sm.size[0]
-    put(sm, (W - iw) / 2, 150 + (500 - ih) / 2, w=iw, h=ih)
+    sm = img("laila_color"); ih = 470; iw = ih * sm.size[0] / sm.size[1]
+    c.saveState(); p = c.beginPath(); p.roundRect((W - iw) / 2, 165, iw, ih, 14); c.clipPath(p, stroke=0)
+    put(sm, (W - iw) / 2, 165, w=iw, h=ih); c.restoreState()
     ctext(92, "Tú eres la estrella del libro.", "DVB", 20, NAVY); ctext(68, "You are the star of the book.", "DV", 14, GRAY)
     end()
 
