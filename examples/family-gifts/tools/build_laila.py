@@ -54,7 +54,7 @@ def put(im, x, y, w=None, h=None):
 # (file, ES, EN, count on activity page)
 ITEMS = [("gatito", "GATITO", "kitten", 3), ("perrito", "PERRITO", "puppy", 2), ("patito", "PATITO", "duckling", 4),
          ("mariposa", "MARIPOSA", "butterfly", 1), ("flor", "FLOR", "flower", 5), ("sol", "SOL", "sun", 3),
-         ("corazon", "CORAZÓN", "heart", 2), ("manzana", "MANZANA", "apple", 4), ("pez", "PEZ", "fish", 1),
+         ("corazon", "CORAZÓN", "heart", 2), ("manzana", "MANZANA", "apple", 4), ("pez", "PEZ", "fish", 2),
          ("conejo", "CONEJITO", "bunny", 5), ("helado", "HELADO", "ice cream", 3), ("globo", "GLOBO", "balloon", 2),
          ("pastor", "PASTOR ALEMÁN", "German Shepherd", 2), ("muneca", "MUÑECA", "doll", 0), ("princesa", "PRINCESA", "princess", 3),
          ("castillo", "PRINCESA Y CASTILLO", "princess and castle", 2), ("jardin", "PRINCESA Y MARIPOSAS", "princess and butterflies", 4),
@@ -126,9 +126,19 @@ def picture_page(f, es, en):
     ctext(88, es, "DVB", size, NAVY); ctext(52, en, "DV", 26, GRAY)
     end()
 
+COUNTN = {"gatito": ("m", "gatitos", "kittens"), "patito": ("m", "patitos", "ducklings"), "flor": ("f", "flores", "flowers"),
+          "corazon": ("m", "corazones", "hearts"), "pez": ("m", "peces", "fish"), "helado": ("m", "helados", "ice creams"),
+          "pastor": ("m", "pastores alemanes", "German Shepherds"), "princesa": ("f", "princesas", "princesses"),
+          "castillo": ("f", "princesas", "princesses"), "jardin": ("f", "princesas", "princesses"),
+          "baila": ("f", "princesas", "princesses"), "trono": ("f", "princesas", "princesses")}
+
 def count_page(f, es, en, n):
     sm = cropped(f)
-    ctext(722, "¿CUÁNTOS HAY?", "DVB", 38, RAINBOW[4]); ctext(692, "How many are there?", "DV", 20, GRAY)
+    g, pes, pen = COUNTN[f]
+    q = ("¿CUÁNTAS " if g == "f" else "¿CUÁNTOS ") + pes.upper() + " HAY?"
+    qs = 38
+    while pdfmetrics.stringWidth(q, "DVB", qs) > W - 50: qs -= 2
+    ctext(722, q, "DVB", qs, RAINBOW[4]); ctext(692, f"How many {pen} are there?", "DV", 20, GRAY)
     # arrange n pictures in a grid inside a rounded box
     box = (60, 330, W - 120, 330)
     c.setStrokeColorRGB(*TEAL); c.setLineWidth(5); c.roundRect(60, 310, W - 120, 350, 24)
@@ -141,7 +151,15 @@ def count_page(f, es, en, n):
         if iw > 150: iw = 150; ih2 = iw * sm.size[1] / sm.size[0]
         else: ih2 = ih
         put(sm, 60 + fx * (W - 120) - iw / 2, 310 + fy * 350 - ih2 / 2, w=iw, h=ih2)
-    ctext(262, "Encierra el número", "DVB", 22, NAVY); ctext(238, "Circle the number", "DV", 16, GRAY)
+    def blank_line(y, pre, post, size, rgb):
+        wpre = pdfmetrics.stringWidth(pre, "DVB", size); wb = 80; wpost = pdfmetrics.stringWidth(post, "DVB", size)
+        x = (W - (wpre + wb + 10 + wpost)) / 2
+        c.setFont("DVB", size); col(rgb); c.drawString(x, y, pre)
+        c.setStrokeColorRGB(*rgb); c.setLineWidth(2); c.line(x + wpre + 5, y - 3, x + wpre + 5 + wb, y - 3)
+        c.drawString(x + wpre + wb + 10, y, post)
+    blank_line(282, "Hay", pes + ".", 26, NAVY)
+    blank_line(254, "There are", pen + ".", 18, GRAY)
+    ctext(206, "Escribe o encierra el número  ·  Write or circle the number", "DV", 13, GRAY)
     for i in range(1, 6):
         cx = 106 + (i - 1) * 100
         c.setStrokeColorRGB(*RAINBOW[i - 1]); c.setLineWidth(7); c.circle(cx, 130, 42)
