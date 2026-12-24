@@ -285,9 +285,9 @@ D = {
    "Cataleya does modern dance. She leaps and moves a long ribbon as if she were flying.",
    [("la danza", "dance"), ("saltar", "to leap"), ("la cinta", "the ribbon")], PURPLE, "N",
    "Escribe tres palabras que describan tu baile.", "Write three words that describe your dancing.", "lines"),
- "musica": ("Música y teatro", "Music and theater", "Un violín con su arco, la partitura, un micrófono, dos máscaras y unas zapatillas de punta.",
-   "A violin with its bow, sheet music, a microphone, two masks and pointe shoes.",
-   [("la máscara", "the mask"), ("el arco", "the bow"), ("las zapatillas de punta", "the pointe shoes")], PINK, "P"),
+ "musica": ("Música y teatro", "Music and theater", "Un violín con su arco, la partitura, un micrófono y unas zapatillas de punta.",
+   "A violin with its bow, sheet music, a microphone and pointe shoes.",
+   [("la partitura", "the sheet music"), ("el arco", "the bow"), ("las zapatillas de punta", "the pointe shoes")], PINK, "P"),
  "a_amigas": ("Cataleya y sus amigas", "Cataleya and her friends",
    "Cataleya tiene amigas de muchos lugares y culturas. Son diferentes, pero se divierten juntas.",
    "Cataleya has friends from many places and cultures. They are different, but they have fun together.",
@@ -306,9 +306,9 @@ D = {
  "sagrada": ("La Sagrada Familia", "The Sagrada Familia", "La Sagrada Familia tiene torres muy altas. El arquitecto Antoni Gaudí trabajó en ella durante muchos años.",
    "The Sagrada Familia has very tall towers. The architect Antoni Gaudí worked on it for many years.",
    [("la torre", "the tower"), ("alta", "tall"), ("el arquitecto", "the architect")], GOLD, "P"),
- "parque_guell": ("El Parque Güell", "Park Güell", "En el Parque Güell hay un lagarto de mosaicos de colores y muchas palmeras. Gaudí también lo diseñó.",
-   "In Park Güell there is a lizard made of colorful mosaics and many palm trees. Gaudí designed it too.",
-   [("el mosaico", "the mosaic"), ("el lagarto", "the lizard"), ("la palmera", "the palm tree")], GREEN, "P"),
+ "parque_guell": ("El Parque Güell", "Park Güell", "En el Parque Güell hay un banco largo de mosaicos de colores y muchas palmeras. Gaudí también lo diseñó.",
+   "In Park Güell there is a long bench made of colorful mosaics and many palm trees. Gaudí designed it too.",
+   [("el mosaico", "the mosaic"), ("el banco", "the bench"), ("la palmera", "the palm tree")], GREEN, "P"),
  "a_playa": ("Cataleya en la playa", "Cataleya at the beach",
    "Cataleya también visita las playas de la República Dominicana. Lleva una flor de hibisco en el pelo y mira el mar.",
    "Cataleya also visits the beaches of the Dominican Republic. She wears a hibiscus flower in her hair and looks at the sea.",
@@ -597,7 +597,7 @@ def p_lyrics():
 def p_scavenger():
     y = header("DESCUBRE", PURPLE, "Búsqueda del tesoro", "Treasure hunt")
     y = instr(y, "Busca estas cosas en el libro. Marca la casilla cuando las encuentres.", "Find these things in the book. Check the box when you find them.")
-    items = [("una medalla", "a medal", "a_podio"), ("un violín", "a violin", "a_violin"), ("una maleta", "a suitcase", "a_aeropuerto"), ("un lagarto de mosaico", "a mosaic lizard", "parque_guell"),
+    items = [("una medalla", "a medal", "a_podio"), ("un violín", "a violin", "a_violin"), ("una maleta", "a suitcase", "a_aeropuerto"), ("un banco de mosaico", "a mosaic bench", "parque_guell"),
              ("un carro · un coche", "a car", "rd_colonial"), ("una tambora", "a drum", "a_merengue"), ("un micrófono", "a microphone", "a_teatro"), ("una flor de hibisco", "a hibiscus flower", "a_playa")]
     for k, (es, en, pic) in enumerate(items):
         x = 50 + (k % 2) * 262; yy = y - 106 - (k // 2) * 118
