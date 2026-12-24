@@ -433,16 +433,16 @@ def build_cover(n_pages, ppp=0.002252):
     cx = frontX + 306
     # title on the sky area, with a soft navy plate for legibility
     c.setFillColorRGB(*navy); c.setStrokeColorRGB(*gold); c.setLineWidth(1.5)
-    c.roundRect(frontX + 40, 560, 532, 215, 14, stroke=1, fill=1)
-    bb.ctext(c, "COLOREA Y APRENDE", cx, 735, "DVS", 32, gold)
-    bb.ctext(c, "ESPAÑOL", cx, 688, "DVS", 52, cream)
-    c.setStrokeColorRGB(*gold); c.setLineWidth(1); c.line(cx - 150, 672, cx + 150, 672)
-    bb.ctext(c, "A N I M A L E S", cx, 648, "DVB", 22, gold)
-    bb.ctext(c, "Edición para niños · Edades 6 a 8", cx, 612, "DVB", 15, cream)
-    bb.ctext(c, "Color and Learn Spanish: Animals · Kids' Edition", cx, 592, "DV", 11.5, cream)
-    bb.ctext(c, "40 dibujos para colorear · pasatiempos · guía de pronunciación", cx, 572, "DV", 10.5, gold)
+    c.roundRect(frontX + 40, 552, 532, 228, 14, stroke=1, fill=1)
+    bb.ctext(c, "COLOREA Y APRENDE", cx, 740, "DVS", 32, gold)
+    bb.ctext(c, "ESPAÑOL", cx, 672, "DVS", 52, cream)
+    c.setStrokeColorRGB(*gold); c.setLineWidth(1); c.line(cx - 150, 656, cx + 150, 656)
+    bb.ctext(c, "A N I M A L E S", cx, 632, "DVB", 22, gold)
+    bb.ctext(c, "Edición para niños · Edades 6 a 8", cx, 600, "DVB", 15, cream)
+    bb.ctext(c, "Color and Learn Spanish: Animals · Kids' Edition", cx, 581, "DV", 11.5, cream)
+    bb.ctext(c, "40 dibujos para colorear · pasatiempos · guía de pronunciación", cx, 564, "DV", 10.5, gold)
     if n_pages > 79:
-        c.saveState(); c.translate(spineX + spine / 2 + 3.2, th - 40); c.rotate(-90)
+        c.saveState(); c.translate(spineX + spine / 2 - 4, th - 40); c.rotate(-90)
         c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales (niños)")
         c.setFillColorRGB(*cream); c.setFont("DV", 7); c.drawString(350, 0, "RAMP LINGUISTIC SOCIETY PUBLISHING"); c.restoreState()
     bx = backX + 306
