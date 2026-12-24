@@ -142,7 +142,7 @@ def guide_pages(c, begin, finish, ctext, text, W, H, NAVY, GRAY, COLS, pairs, pe
 
 if __name__ == "__main__":
     for w in ["gatito", "perrito", "mariposa", "corazón", "conejito", "helado", "pastor alemán", "muñeca", "castillo", "bailarina",
-              "uno", "cuatro", "siete", "nueve", "diez", "volquete", "bomberos", "camión", "autobús escolar", "patrulla",
+              "uno", "cuatro", "siete", "nueve", "diez", "volteo", "bomberos", "camión", "guagua escolar", "patrulla",
               "semáforo", "estación", "granjero", "policía", "campeón", "tractor", "agua", "queso", "guitarra", "pingüino",
               "geoda", "luna", "cohete", "estrella", "astronauta", "península", "Francia", "Egipto", "castillo", "ciudad", "joya"]:
         print(f"{w:18} {respell(w)}")

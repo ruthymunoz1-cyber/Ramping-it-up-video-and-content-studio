@@ -52,10 +52,10 @@ def put(im, x, y, w=None, h=None):
     c.drawImage(ImageReader(im), x, y, w, h)
 
 # (file, ES, EN, count on activity page)
-ITEMS = [("k_race", "KAIZEN Y SU AUTO DE CARRERAS", "Kaizen and his race car", 3, "c"), ("k_tren", "KAIZEN EN EL TREN", "Kaizen on the train", 0, "t"),
+ITEMS = [("k_race", "KAIZEN Y SU CARRO DE CARRERAS", "Kaizen and his race car", 3, "c"), ("k_tren", "KAIZEN EN EL TREN", "Kaizen on the train", 0, "t"),
          ("tren", "TREN", "train", 0, "m"), ("trencarga", "TREN DE CARGA", "freight train", 4, "c"),
-         ("auto", "AUTO DE CARRERAS", "race car", 0, "t"), ("volquete", "VOLQUETE", "dump truck", 0, "m"),
-         ("bomberos", "CAMIÓN DE BOMBEROS", "fire truck", 2, "c"), ("bus", "AUTOBÚS ESCOLAR", "school bus", 0, "t"),
+         ("auto", "CARRO DE CARRERAS", "race car", 0, "t"), ("volquete", "VOLTEO", "dump truck", 0, "m"),
+         ("bomberos", "CAMIÓN DE BOMBEROS", "fire truck", 2, "c"), ("bus", "GUAGUA ESCOLAR", "school bus", 0, "t"),
          ("patrulla", "PATRULLA", "police car", 0, "m"), ("tractor", "TRACTOR", "tractor", 5, "c"),
          ("semaforo", "SEMÁFORO", "traffic light", 0, "s"), ("bandera", "LA COPA", "the trophy", 0, "m"),
          ("estacion", "ESTACIÓN DE TREN", "train station", 0, "t"), ("k_bombero", "KAIZEN, EL BOMBERO", "Kaizen the firefighter", 0, "m"), ("k_tractor", "KAIZEN, EL GRANJERO", "Kaizen the farmer", 0, "t"),
@@ -88,7 +88,7 @@ def cover():
         t.textOut(ch); c.drawText(t); x += w
     c.restoreState()
     c.setFillColorRGB(1, 1, 1); c.roundRect(110, 38, W - 220, 78, 22, stroke=0, fill=1)
-    ctext(80, "de trenes y autos para colorear", "DVB", 18, NAVY); ctext(54, f"{NAME}'s Trains & Cars Coloring Book", "DV", 17, GRAY)
+    ctext(80, "de trenes y carros para colorear", "DVB", 18, NAVY); ctext(54, f"{NAME}'s Trains & Cars Coloring Book", "DV", 17, GRAY)
     end()
 
 def hello():
@@ -128,7 +128,7 @@ def picture_page(f, es, en):
     ctext(88, es, "DVB", size, NAVY); ctext(52, en, "DV", 26, GRAY)
     end()
 
-COUNTN = {"k_race": ("m", "autos", "cars"), "trencarga": ("m", "trenes", "trains"),
+COUNTN = {"k_race": ("m", "carros", "cars"), "trencarga": ("m", "trenes", "trains"),
           "bomberos": ("m", "camiones de bomberos", "fire trucks"), "tractor": ("m", "tractores", "tractors")}
 
 def count_page(f, es, en, n):
@@ -289,8 +289,8 @@ tp.init(c, end, ctext, W, H, NAVY, GRAY, RAINBOW + [RAINBOW[2]])
 NUMW = [("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
         ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
 
-PRON = [("tren", "train"), ("tren de carga", "freight train"), ("auto", "car"), ("volquete", "dump truck"), ("bombero", "firefighter"),
-        ("camión de bomberos", "fire truck"), ("autobús escolar", "school bus"), ("patrulla", "police car"), ("tractor", "tractor"),
+PRON = [("tren", "train"), ("tren de carga", "freight train"), ("carro", "car"), ("volteo", "dump truck"), ("bombero", "firefighter"),
+        ("camión de bomberos", "fire truck"), ("guagua escolar", "school bus"), ("patrulla", "police car"), ("tractor", "tractor"),
         ("semáforo", "traffic light"), ("copa", "trophy"), ("estación", "station"), ("granjero", "farmer"), ("policía", "police officer"),
         ("campeón", "champion"), ("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
         ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
@@ -313,7 +313,7 @@ pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINB
 while (pages[0] + 6) % 4: draw_page("¡DIBUJA LO QUE QUIERAS!", "Draw whatever you like!")
 colors_page()
 draw_page("¡DIBUJA TU TREN!", "Draw your train!")
-draw_page("¡DIBUJA TU AUTO!", "Draw your car!")
+draw_page("¡DIBUJA TU CARRO!", "Draw your car!")
 photo_frame()
 certificate(); back()
 c.save()
