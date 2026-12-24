@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aiden's personalized bilingual adventure booklet (US Letter, 64 pages, double-sided).
+"""Aiden's personalized bilingual adventure booklet (US Letter, 108 pages, double-sided).
 One theme per page. Spanish first, English beneath."""
 import os, random, sys
 from collections import deque
@@ -16,7 +16,7 @@ PHOTO = HERE + "/aiden/aiden-photo.png"
 OUT = HERE + "/aiden/aiden-booklet.pdf"
 NAME = "Aiden"
 FROM = "Lita"
-SHIP = ""                   # fill in when known
+SHIP = "Explorador del Mar"   # nickname picked for his adventures (change if he wants his real ship name)
 
 for n, f in (("DV", "DejaVuSans"), ("DVB", "DejaVuSans-Bold"), ("DVS", "DejaVuSerif-Bold")):
     pdfmetrics.registerFont(TTFont(n, f"/usr/share/fonts/truetype/dejavu/{f}.ttf"))
@@ -684,17 +684,70 @@ def chapter_opener(n):
         ctext(yy + 18, e, "DVB", 19, NAVY, x=x + 114); ctext(yy - 6, w, "DV", 13, GRAY, x=x + 114)
     number()
 
+# ---- "Tu aventura": cartoon Aiden in the traveling adventures (picture + story page)
+ADV = {
+ "a_aventurero": ("Aiden, el explorador", "Aiden the explorer",
+   "Este eres tú, Aiden: un explorador con mochila, brújula y un mundo entero por descubrir. ¡Vamos a viajar por el espacio, por el mar y por la Tierra!",
+   "This is you, Aiden: an explorer with a backpack, a compass and a whole world to discover. Let's travel through space, across the sea and around the Earth!",
+   "Escribe tres lugares que quieres visitar.", "Write three places you want to visit.", "lines", TEAL),
+ "a_luna": ("El astronauta Aiden", "Astronaut Aiden",
+   "Aiden camina sobre la Luna. Planta una bandera y ve la Tierra a lo lejos. En la Luna hay cráteres, polvo y mucho silencio.",
+   "Aiden walks on the Moon. He plants a flag and sees the Earth far away. On the Moon there are craters, dust and lots of silence.",
+   "Diseña tu propia bandera lunar.", "Design your own moon flag.", "box", NAVY),
+ "a_capitan": ("El capitán Aiden", "Captain Aiden",
+   f"Aiden es el capitán del barco «{SHIP}». Con su catalejo busca islas, delfines y puertos nuevos.",
+   f"Aiden is the captain of the ship \"{SHIP}\". With his telescope he looks for islands, dolphins and new ports.",
+   "¿Qué ves en el horizonte? Dibújalo.", "What do you see on the horizon? Draw it.", "box", TEAL),
+ "a_paris": ("Aiden en París", "Aiden in Paris",
+   "Aiden viaja a Francia. Con su mapa y su cámara visita la Torre Eiffel, una de las torres más famosas del mundo.",
+   "Aiden travels to France. With his map and his camera he visits the Eiffel Tower, one of the most famous towers in the world.",
+   "Dibuja la foto que tomarías en París.", "Draw the photo you would take in Paris.", "box", CORAL),
+ "a_cueva": ("Aiden y la geoda", "Aiden and the geode",
+   "Aiden explora una cueva con su casco y su lámpara. Encuentra una geoda: por fuera parece una roca, pero por dentro brillan los cristales.",
+   "Aiden explores a cave with his helmet and headlamp. He finds a geode: outside it looks like a rock, but inside the crystals sparkle.",
+   "Dibuja los cristales de tu geoda.", "Draw the crystals inside your geode.", "box", PURPLE),
+ "a_castillo": ("Aiden, el constructor", "Aiden the builder",
+   "Aiden construye un castillo enorme con bloques de plástico. Hay un caballero, un dragón y una torre muy alta.",
+   "Aiden builds a huge castle out of plastic bricks. There is a knight, a dragon and a very tall tower.",
+   "Dibuja otra torre para el castillo.", "Draw another tower for the castle.", "box", GREEN),
+}
+
+def adv_unit(name):
+    es, en, fes, fen, pes, pen, kind, rgb = ADV[name]
+    new()
+    c.drawImage(picture(name), 54, 62, 504, 672)
+    ctext(H - 40, es, "DVB", 20, NAVY)
+    number()
+    new()
+    tag("TU AVENTURA", rgb)
+    ctext(H - 120, es, "DVB", 28 if len(es) < 22 else 23, NAVY)
+    ctext(H - 146, en, "DV", 15, GRAY)
+    y = para(0, H - 205, fes, "DV", 16, 440, center=True, lead=24, rgb=NAVY)
+    y = para(0, y - 8, fen, "DV", 12, 440, center=True, rgb=GRAY, lead=17)
+    ctext(y - 34, pes, "DVB", 17, rgb if rgb != GOLD else (.85, .6, 0)); ctext(y - 54, pen, "DV", 12, GRAY)
+    top = y - 80
+    c.setStrokeColorRGB(*rgb); c.setLineWidth(3)
+    if kind == "box":
+        c.setDash(3, 8); c.setLineCap(1); c.roundRect(80, 80, W - 160, top - 80, 18, fill=0, stroke=1); c.setDash()
+    else:
+        c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.5)
+        for k in range(3):
+            yy = top - 50 - k * 70
+            text(80, yy + 6, f"{k + 1}.", "DVB", 18, NAVY); c.line(110, yy, W - 80, yy)
+    number()
+
 # ------------------------------------------------------------------ assemble
 cover(); welcome()
-SEQ = [("O", 1), ("P", "luna2"), ("P", "luna"), ("A", p_moon, p_planets), ("P", "astronauta"), ("P", "cohete"), ("P", "cohete2"), ("A", p_cipher, p_trivia), ("P", "saturno"),
-       ("O", 2), ("P", "crucero"), ("P", "puerto"), ("A", p_shipparts, p_journal), ("P", "ancla"), ("P", "brujula"), ("A", p_scavenger, p_maze),
-       ("O", 3), ("P", "mapa"), ("P", "eiffel"), ("P", "machu"), ("A", p_riddles, p_match), ("P", "piramides"), ("P", "taj"), ("P", "muralla"), ("A", p_wordsearch, p_postcard),
+SEQ = [("N", "a_aventurero"), ("O", 1), ("N", "a_luna"), ("P", "luna2"), ("P", "luna"), ("A", p_moon, p_planets), ("P", "astronauta"), ("P", "cohete"), ("P", "cohete2"), ("A", p_cipher, p_trivia), ("P", "saturno"),
+       ("O", 2), ("N", "a_capitan"), ("P", "crucero"), ("P", "puerto"), ("A", p_shipparts, p_journal), ("P", "ancla"), ("P", "brujula"), ("A", p_scavenger, p_maze),
+       ("O", 3), ("N", "a_paris"), ("P", "mapa"), ("P", "eiffel"), ("P", "machu"), ("A", p_riddles, p_match), ("P", "piramides"), ("P", "taj"), ("P", "muralla"), ("A", p_wordsearch, p_postcard),
        ("P", "libertad"), ("P", "fuji"), ("P", "coliseo"), ("A", p_sudoku, p_unscramble),
-       ("O", 4), ("P", "geoda2"), ("P", "geoda"), ("P", "cueva"), ("A", p_teasers, p_vocab), ("P", "volcan2"), ("P", "volcan"), ("P", "laboratorio"), ("P", "trex"), ("P", "dinosaurio"),
-       ("O", 5), ("P", "castillo"), ("P", "caballero"), ("P", "nave"), ("A", p_bricks, p_math),
+       ("O", 4), ("N", "a_cueva"), ("P", "geoda2"), ("P", "geoda"), ("P", "cueva"), ("A", p_teasers, p_vocab), ("P", "volcan2"), ("P", "volcan"), ("P", "laboratorio"), ("P", "trex"), ("P", "dinosaurio"),
+       ("O", 5), ("N", "a_castillo"), ("P", "castillo"), ("P", "caballero"), ("P", "nave"), ("A", p_bricks, p_math),
        ("A", p_key1, p_key2), ("A", p_certificate, p_passport)]
 for u in SEQ:
     if u[0] == "P": picture_unit(PNUM[u[1]] - 1)
+    elif u[0] == "N": adv_unit(u[1])
     elif u[0] == "O": chapter_opener(u[1])
     else:
         act_page(u[1]); act_page(u[2])

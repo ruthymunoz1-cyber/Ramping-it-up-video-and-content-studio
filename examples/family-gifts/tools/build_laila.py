@@ -57,7 +57,7 @@ ITEMS = [("gatito", "GATITO", "kitten", 3), ("perrito", "PERRITO", "puppy", 2), 
          ("corazon", "CORAZÓN", "heart", 2), ("manzana", "MANZANA", "apple", 4), ("pez", "PEZ", "fish", 1),
          ("conejo", "CONEJITO", "bunny", 5), ("helado", "HELADO", "ice cream", 3), ("globo", "GLOBO", "balloon", 2),
          ("pastor", "PASTOR ALEMÁN", "German Shepherd", 2), ("muneca", "MUÑECA", "doll", 0), ("princesa", "PRINCESA", "princess", 3),
-         ("castillo", "PRINCESA Y CASTILLO", "princess and castle", 2), ("unicornio", "PRINCESA Y UNICORNIO", "princess and unicorn", 4),
+         ("castillo", "PRINCESA Y CASTILLO", "princess and castle", 2), ("jardin", "PRINCESA Y MARIPOSAS", "princess and butterflies", 4),
          ("baila", "PRINCESA BAILARINA", "dancing princess", 3), ("trono", "PRINCESA Y PERRITO", "princess and puppy", 5),
          ("canta", "¡A CANTAR!", "let's sing!", 0), ("laila_perro", "LAILA Y SU PERRO", "Laila and her dog", 0)]
 NUM = {1: ("1", "uno", "one"), 2: ("2", "dos", "two"), 3: ("3", "tres", "three"), 4: ("4", "cuatro", "four"), 5: ("5", "cinco", "five")}
