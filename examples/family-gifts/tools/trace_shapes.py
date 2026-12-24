@@ -1,3 +1,4 @@
+import math
 """Dotted outlines for little ones to trace on the 'draw a ...' pages."""
 DOT = (.2, .2, .28)
 
@@ -72,6 +73,20 @@ def puppy(c):
         c.line(X(262), 126, X(262), 146); c.line(X(276), 126, X(276), 146); c.line(X(290), 126, X(290), 146)   # toes
         c.ellipse(min(X(140), X(214)), 112, max(X(140), X(214)), 152)               # hind paw
     _curve(c, (432, 250), (500, 255), (520, 330), (470, 360))                       # tail, attached to the side of the body
+    c.restoreState()
+
+def flower(c):
+    c.saveState(); _fit(c, 306, 400, .92, 0); _style(c)
+    cx, cy = 306, 470
+    for k in range(6):                                      # six round petals
+        a = math.radians(90 + k * 60)
+        c.circle(cx + 104 * math.cos(a), cy + 104 * math.sin(a), 50)
+    c.circle(cx, cy, 46)                                    # center
+    c.circle(cx - 18, cy + 8, 5); c.circle(cx + 18, cy + 8, 5)   # eyes
+    _curve(c, (cx - 22, cy - 14), (cx - 10, cy - 30), (cx + 10, cy - 30), (cx + 22, cy - 14))   # smile
+    c.line(cx, 318, cx, 120)                                # stem
+    _closed(c, (cx, 230), [(cx + 40, 280, cx + 120, 290, cx + 135, 270), (cx + 120, 215, cx + 50, 200, cx, 230)])    # right leaf
+    _closed(c, (cx, 190), [(cx - 40, 235, cx - 120, 245, cx - 135, 225), (cx - 120, 170, cx - 50, 155, cx, 190)])    # left leaf
     c.restoreState()
 
 def princess(c):

@@ -258,7 +258,7 @@ for i, (f, es, en, n) in enumerate(ITEMS):
     picture_page(f, es, en)
     if (i < 12 and i % 2 == 0) or (i >= 12 and n): count_page(f, es, en, n)
     else: trace_line_page(f, es, en, (i // 2) % 2)
-draw_page("¡DIBUJA UN PERRITO!", "Draw a puppy!", "puppy")
+draw_page("¡DIBUJA UNA FLOR!", "Draw a flower!", "flower")
 draw_page("¡DIBUJA UNA PRINCESA!", "Draw a princess!", "princess")
 tp.numbers_page([1, 2, 3], NUMW[:3], 0); tp.numbers_page([4, 5], NUMW[3:], 3)
 tp.letters_page("LAI", 1, "LAS LETRAS DE LAILA", "The letters in LAILA:  L - A - I - L - A"); tp.alphabet_chart()
