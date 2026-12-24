@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kaizen's personalized bilingual trains-and-cars booklet (US Letter, 36 pages, double-sided).
+"""Kaizen's personalized bilingual trains-and-cars booklet (US Letter, 52 pages, double-sided).
 Age 4: one big thick-line picture per page, one word, simple activities."""
 import os, sys
 from PIL import Image, ImageOps
@@ -264,8 +264,13 @@ def lights_page():
         ctext(y + 62, act, "DVB", 46, NAVY, x=390); ctext(y + 24, f"{col_es.lower()}  =  {en}", "DV", 17, GRAY, x=390)
     end()
 
+import trace_pages as tp
+tp.init(c, end, ctext, W, H, NAVY, GRAY, RAINBOW + [RAINBOW[2]])
+NUMW = [("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
+        ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten")]
+
 # ---- assembly ----
-cover(); hello(); you(); trace_name()
+cover(); hello(); you(); trace_name(); tp.lines_page()
 for i, (f, es, en, n, kind) in enumerate(ITEMS):
     picture_page(f, es, en)
     if kind == "c": count_page(f, es, en, n)
@@ -273,8 +278,13 @@ for i, (f, es, en, n, kind) in enumerate(ITEMS):
     elif kind == "m": maze_page(f, es, en, 40 + i)
     else: lights_page()
 maze_page("auto", "", "", 7)
+for k in range(5): tp.numbers_page([2 * k + 1, 2 * k + 2], NUMW[2 * k:2 * k + 2], k)
+tp.numbers_chart(10)
+for k, grp in enumerate(["ABCD", "EFGH", "IJKL", "MNÑO", "PQRS", "TUVW", "XYZ"]): tp.letters_page(grp, k)
+tp.alphabet_chart()
 colors_page()
 draw_page("¡DIBUJA TU TREN!", "Draw your train!")
+draw_page("¡DIBUJA TU AUTO!", "Draw your car!")
 photo_frame()
 certificate(); back()
 c.save()
