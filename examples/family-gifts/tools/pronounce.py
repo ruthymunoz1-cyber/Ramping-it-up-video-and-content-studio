@@ -99,14 +99,20 @@ def respell(phrase):
         words.append("-".join(parts))
     return " ".join(words)
 
-def guide_pages(c, begin, finish, ctext, text, W, H, NAVY, GRAY, COLS, pairs, per_page=25, row=25):
+def guide_pages(c, begin, finish, ctext, text, W, H, NAVY, GRAY, COLS, pairs, per_page=25, row=25, parent=False):
     """pairs: [(spanish, english)] -> sounds page + word pages. Returns number of pages drawn."""
     n = 0
     def text(x, y, st, f, sz, rgb=None):
         c.setFont(f, sz); c.setFillColorRGB(*(rgb or NAVY)); c.drawString(x, y, st)
     begin()
-    ctext(H - 70, "¿CÓMO SE DICE?", "DVB", 34, COLS[0]); ctext(H - 96, "How to say it!", "DV", 16, GRAY)
-    ctext(H - 130, "Las vocales siempre suenan igual · Vowels always sound the same", "DV", 12, GRAY)
+    if parent:
+        ctext(H - 62, "NOTA PARA MAMÁ Y PAPÁ", "DVB", 30, COLS[0]); ctext(H - 86, "A note for parents: how to say the words", "DV", 15, GRAY)
+        ctext(H - 108, "Los pequeños aprenden escuchando. Lean las palabras en voz alta, despacio, y repítanlas juntos.", "DV", 11, NAVY)
+        ctext(H - 123, "Little ones learn by listening. Read the words aloud slowly and say them together.", "DV", 11, GRAY)
+        ctext(H - 145, "Las vocales siempre suenan igual · Vowels always sound the same", "DV", 11, GRAY)
+    else:
+        ctext(H - 70, "¿CÓMO SE DICE?", "DVB", 34, COLS[0]); ctext(H - 96, "How to say it!", "DV", 16, GRAY)
+        ctext(H - 130, "Las vocales siempre suenan igual · Vowels always sound the same", "DV", 12, GRAY)
     vows = [("A", "ah", "mamá"), ("E", "eh", "peso"), ("I", "ee", "sí"), ("O", "oh", "sol"), ("U", "oo", "luna")]
     for k, (L, snd, ex) in enumerate(vows):
         x = 72 + k * 100
@@ -131,7 +137,8 @@ def guide_pages(c, begin, finish, ctext, text, W, H, NAVY, GRAY, COLS, pairs, pe
     for start in range(0, len(pairs), per_page):
         chunk = pairs[start:start + per_page]
         begin()
-        ctext(H - 70, "¡DILO EN VOZ ALTA!", "DVB", 32, COLS[1]); ctext(H - 96, "Say it out loud!", "DV", 16, GRAY)
+        if parent: ctext(H - 70, "PARA DECIR JUNTOS", "DVB", 32, COLS[1]); ctext(H - 96, "For parents: say it together, slowly, and let your little one repeat", "DV", 13, GRAY)
+        else: ctext(H - 70, "¡DILO EN VOZ ALTA!", "DVB", 32, COLS[1]); ctext(H - 96, "Say it out loud!", "DV", 16, GRAY)
         for k, (es, en) in enumerate(chunk):
             yy = H - 150 - k * row
             c.setFillColorRGB(*COLS[k % len(COLS)]); c.circle(66, yy + 4, 5, stroke=0, fill=1)

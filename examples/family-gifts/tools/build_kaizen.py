@@ -312,7 +312,7 @@ tp.numbers_chart(10)
 for k, grp in enumerate(["ABCD", "EFGH", "IJKL", "MNÑO", "PQRS", "TUVW", "XYZ"]): tp.letters_page(grp, k)
 tp.alphabet_chart()
 import pronounce
-pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINBOW, PRON, per_page=16, row=34)
+pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINBOW, PRON, per_page=16, row=34, parent=True)
 while (pages[0] + 6) % 4: draw_page("¡DIBUJA LO QUE QUIERAS!", "Draw whatever you like!")
 colors_page()
 draw_page("¡DIBUJA TU TREN!", "Draw your train!", "train")
