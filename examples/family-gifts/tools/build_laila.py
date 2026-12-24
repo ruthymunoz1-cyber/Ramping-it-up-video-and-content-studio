@@ -13,7 +13,7 @@ PIC = HERE + "/laila/pics/"
 LOGO = HERE + "/../colorea-y-aprende-animales/branding/imprint-horizontal.png"
 OUT = HERE + "/laila/laila-booklet.pdf"
 NAME = "Laila"
-FROM = "Tu abuela"   # easy to change
+FROM = "Lita"   # what the grandkids call her
 
 for n, f in (("DV", "DejaVuSans"), ("DVB", "DejaVuSans-Bold")):
     pdfmetrics.registerFont(TTFont(n, f"/usr/share/fonts/truetype/dejavu/{f}.ttf"))
@@ -55,7 +55,9 @@ def put(im, x, y, w=None, h=None):
 ITEMS = [("gatito", "GATITO", "kitten", 3), ("perrito", "PERRITO", "puppy", 2), ("patito", "PATITO", "duckling", 4),
          ("mariposa", "MARIPOSA", "butterfly", 1), ("flor", "FLOR", "flower", 5), ("sol", "SOL", "sun", 3),
          ("corazon", "CORAZÓN", "heart", 2), ("manzana", "MANZANA", "apple", 4), ("pez", "PEZ", "fish", 1),
-         ("conejo", "CONEJITO", "bunny", 5), ("helado", "HELADO", "ice cream", 3), ("globo", "GLOBO", "balloon", 2)]
+         ("conejo", "CONEJITO", "bunny", 5), ("helado", "HELADO", "ice cream", 3), ("globo", "GLOBO", "balloon", 2),
+         ("pastor", "PASTOR ALEMÁN", "German Shepherd", 2), ("muneca", "MUÑECA", "doll", 0), ("princesa", "PRINCESA", "princess", 3),
+         ("canta", "¡A CANTAR!", "let's sing!", 0), ("laila_perro", "LAILA Y SU PERRO", "Laila and her dog", 0)]
 NUM = {1: ("1", "uno", "one"), 2: ("2", "dos", "two"), 3: ("3", "tres", "three"), 4: ("4", "cuatro", "four"), 5: ("5", "cinco", "five")}
 
 def frame_border(rgb=TEAL):
@@ -117,7 +119,9 @@ def trace_name():
 
 def picture_page(f, es, en):
     put(img(f), (W - 450) / 2, 150, h=600)
-    ctext(88, es, "DVB", 60, NAVY); ctext(52, en, "DV", 26, GRAY)
+    size = 60
+    while pdfmetrics.stringWidth(es, "DVB", size) > W - 70: size -= 2
+    ctext(88, es, "DVB", size, NAVY); ctext(52, en, "DV", 26, GRAY)
     end()
 
 def count_page(f, es, en, n):
@@ -190,6 +194,12 @@ def certificate():
     ctext(110, f"Con cariño, {FROM}", "DV", 18, NAVY)
     end()
 
+def draw_page(es, en):
+    ctext(725, es, "DVB", 34, RAINBOW[1]); ctext(697, en, "DV", 20, GRAY)
+    c.setStrokeColorRGB(*RAINBOW[1]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
+    c.roundRect(90, 110, W - 180, 540, 20); c.setDash()
+    end()
+
 def photo_frame():
     ctext(725, "¡PEGA TU FOTO AQUÍ!", "DVB", 34, RAINBOW[2]); ctext(697, "Paste your photo here!", "DV", 20, GRAY)
     c.setStrokeColorRGB(*RAINBOW[2]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
@@ -210,8 +220,10 @@ def back():
 cover(); hello(); you(); trace_name()
 for i, (f, es, en, n) in enumerate(ITEMS):
     picture_page(f, es, en)
-    if i % 2 == 0: count_page(f, es, en, n)
+    if (i < 12 and i % 2 == 0) or (i >= 12 and n): count_page(f, es, en, n)
     else: trace_line_page(f, es, en, (i // 2) % 2)
+draw_page("¡DIBUJA UN PERRITO!", "Draw a puppy!")
+draw_page("¡DIBUJA UNA PRINCESA!", "Draw a princess!")
 certificate(); colors_page(); photo_frame(); back()
 c.save()
 n = pages[0]

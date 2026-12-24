@@ -15,7 +15,7 @@ LOGO = HERE + "/../colorea-y-aprende-animales/branding/imprint-horizontal.png"
 PHOTO = HERE + "/aiden/aiden-photo.png"
 OUT = HERE + "/aiden/aiden-booklet.pdf"
 NAME = "Aiden"
-FROM = "Tu abuela"          # easy to change
+FROM = "Lita"
 SHIP = ""                   # fill in when known
 
 for n, f in (("DV", "DejaVuSans"), ("DVB", "DejaVuSans-Bold"), ("DVS", "DejaVuSerif-Bold")):
