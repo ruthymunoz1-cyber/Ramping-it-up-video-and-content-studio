@@ -58,7 +58,8 @@ ITEMS = [("k_race", "KAIZEN Y SU AUTO", "Kaizen and his race car", 3, "c"), ("k_
          ("bomberos", "CAMIÓN DE BOMBEROS", "fire truck", 2, "c"), ("bus", "AUTOBÚS ESCOLAR", "school bus", 0, "t"),
          ("patrulla", "PATRULLA", "police car", 0, "m"), ("tractor", "TRACTOR", "tractor", 5, "c"),
          ("semaforo", "SEMÁFORO", "traffic light", 0, "s"), ("bandera", "LA COPA", "the trophy", 0, "m"),
-         ("estacion", "ESTACIÓN DE TREN", "train station", 0, "t")]
+         ("estacion", "ESTACIÓN DE TREN", "train station", 0, "t"), ("k_bombero", "KAIZEN EL BOMBERO", "Kaizen the firefighter", 0, "m"), ("k_tractor", "KAIZEN EL GRANJERO", "Kaizen the farmer", 0, "t"),
+         ("k_policia", "KAIZEN EL POLICÍA", "Kaizen the police officer", 0, "m"), ("k_copa", "¡KAIZEN, EL CAMPEÓN!", "Kaizen the champion", 0, "t")]
 NUM = {1: ("1", "uno", "one"), 2: ("2", "dos", "two"), 3: ("3", "tres", "three"), 4: ("4", "cuatro", "four"), 5: ("5", "cinco", "five")}
 
 def frame_border(rgb=TEAL):

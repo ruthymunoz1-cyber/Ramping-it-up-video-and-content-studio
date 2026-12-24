@@ -6,7 +6,7 @@ _g = {}
 def init(c, end, ctext, W, H, NAVY, GRAY, COLS):
     _g.update(c=c, end=end, ctext=ctext, W=W, H=H, NAVY=NAVY, GRAY=GRAY, COLS=COLS)
 
-def _dotted_text(x, y, s, size, rgb, dash, lw=2.5, font="DVB"):
+def _dotted_text(x, y, s, size, rgb, dash, lw=3.4, font="DVB"):
     c = _g["c"]
     c.saveState()
     t = c.beginText(x, y); t.setFont(font, size); t.setTextRenderMode(1)
@@ -29,7 +29,7 @@ def numbers_page(nums, words, color_i=0):
         x = 60
         reps = 3 if sw * 3 + gap * 2 <= W - 120 else 2
         for i in range(reps):
-            _dotted_text(x, base, s, size, GRAY if i == 0 else (.62, .62, .62), 5 if i == 0 else 8)
+            _dotted_text(x, base, s, size, (.2, .2, .2) if i == 0 else (.28, .28, .28), 5 if i == 0 else 8)
             x += sw + gap
         # circles to count / color
         r = 15 if num <= 5 else 12
@@ -55,9 +55,9 @@ def letters_page(letters, color_i=0):
         gap = 34
         x = (W - (sum(ws) + gap * (len(ws) - 1))) / 2
         for i, (s, w) in enumerate(zip(items, ws)):
-            _dotted_text(x, base, s, size, GRAY if i < 2 else (.62, .62, .62), 5 if i < 2 else 8)
+            _dotted_text(x, base, s, size, (.2, .2, .2) if i < 2 else (.28, .28, .28), 5 if i < 2 else 8)
             x += w + gap
-        c.setStrokeColorRGB(.85, .85, .85); c.setLineWidth(1); c.setDash(2, 3)
+        c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.4); c.setDash(2, 3)
         c.line(40, base - 14, W - 40, base - 14); c.setDash()
     _g["end"]()
 
