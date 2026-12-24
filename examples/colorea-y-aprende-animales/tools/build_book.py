@@ -42,7 +42,7 @@ A = {
  "camello": ("el camello", "the camel", "El camello vive en el desierto.", "The camel lives in the desert."),
  "canguro": ("el canguro", "the kangaroo", "El canguro lleva a su bebé.", "The kangaroo carries its baby."),
  "oso": ("el oso", "the bear", "El oso camina por el bosque.", "The bear walks through the forest."),
- "lobo": ("el lobo", "the wolf", "El lobo aúlla.", "The wolf howls."),
+ "llama": ("la llama", "the llama", "La llama vive en los Andes.", "The llama lives in the Andes."),
  "zorro": ("el zorro", "the fox", "El zorro tiene una cola grande.", "The fox has a big tail."),
  "ciervo": ("el ciervo", "the deer", "El ciervo tiene astas grandes.", "The deer has big antlers."),
  "burro": ("el burro", "the donkey", "El burro tiene orejas largas.", "The donkey has long ears."),
@@ -52,7 +52,7 @@ A = {
  "panda": ("el panda", "the panda", "El panda come bambú.", "The panda eats bamboo."),
  "ratón": ("el ratón", "the mouse", "El ratón está en una rama.", "The mouse is on a branch."),
  "loro": ("el loro", "the parrot", "El loro tiene plumas de colores.", "The parrot has colorful feathers."),
- "búho": ("el búho", "the owl", "El búho ve de noche.", "The owl sees at night."),
+ "búho": ("el búho", "the owl", "El búho tiene ojos muy grandes.", "The owl has very big eyes."),
  "águila": ("el águila", "the eagle", "El águila vuela alto.", "The eagle flies high."),
  "flamenco": ("el flamenco", "the flamingo", "El flamenco es rosado.", "The flamingo is pink."),
  "mariposa": ("la mariposa", "the butterfly", "La mariposa tiene alas de colores.", "The butterfly has colorful wings."),
@@ -75,7 +75,7 @@ A = {
 CH = [
  ("La granja", "The farm", ["perro", "gato", "caballo", "vaca", "cerdo", "oveja", "gallina", "pato", "conejo", "gallo"]),
  ("La selva y la sabana", "Jungle and savanna", ["elefante", "jirafa", "león", "tigre", "mono", "cebra", "hipopótamo", "rinoceronte", "camello", "canguro"]),
- ("El bosque y la montaña", "Forest and mountain", ["oso", "lobo", "zorro", "ciervo", "burro", "cabra", "pavo", "ardilla", "panda", "ratón"]),
+ ("El bosque y la montaña", "Forest and mountain", ["oso", "llama", "zorro", "ciervo", "burro", "cabra", "pavo", "ardilla", "panda", "ratón"]),
  ("El aire y el jardín", "Sky and garden", ["loro", "búho", "águila", "flamenco", "mariposa", "abeja", "araña", "caracol", "rana", "tortuga"]),
  ("El mar y el río", "Sea and river", ["pingüino", "pez", "delfín", "ballena", "tiburón", "pulpo", "cangrejo", "foca", "cocodrilo", "serpiente"]),
 ]

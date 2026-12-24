@@ -206,7 +206,7 @@ PICS = [  # (image, ES title, EN title, ES fact, EN fact, words[(es,en)], color)
   [("la montaña", "mountain"), ("el lago", "lake"), ("la flor", "flower")], CORAL),
  ("castillo", "El castillo de bloques", "The brick castle", "Los castillos tenían muros muy gruesos para defenderse.",
   "Castles had very thick walls to defend themselves.",
-  [("el castillo", "castle"), ("el dragón", "dragon"), ("el bloque", "brick, block")], GOLD),
+  [("el castillo", "castle"), ("la bandera", "flag"), ("el bloque", "brick, block")], GOLD),
  ("nave", "La nave de bloques", "The brick spaceship", "Las naves espaciales usan motores muy potentes.",
   "Spaceships use very powerful engines.",
   [("la nave espacial", "spaceship"), ("el róver", "rover"), ("el motor", "engine")], GOLD),
@@ -263,7 +263,7 @@ CHAPTERS = {
  4: ("LA TIERRA", "THE EARTH", "Cristales, volcanes y dinosaurios: la ciencia es aventura.", "Crystals, volcanoes and dinosaurs: science is an adventure.",
      [("el volcán", "volcano"), ("el cristal", "crystal"), ("el fósil", "fossil"), ("la cueva", "cave"), ("el científico", "scientist"), ("el experimento", "experiment")], PURPLE),
  5: ("CONSTRUCTORES", "BUILDERS", "Castillos, caballeros y naves hechos con bloques.", "Castles, knights and ships made of bricks.",
-     [("el castillo", "castle"), ("el caballero", "knight"), ("el dragón", "dragon"), ("el bloque", "brick"), ("la nave", "spaceship"), ("la torre", "tower")], GOLD),
+     [("el castillo", "castle"), ("el caballero", "knight"), ("la bandera", "flag"), ("el bloque", "brick"), ("la nave", "spaceship"), ("la torre", "tower")], GOLD),
 }
 
 PNUM = {p[0]: i + 1 for i, p in enumerate(PICS)}
@@ -808,8 +808,8 @@ ADV = {
    "Aiden explores a cave with his helmet and flashlight. He finds a geode: outside it looks like a rock, but inside the crystals sparkle.",
    "Dibuja los cristales de tu geoda.", "Draw the crystals inside your geode.", "box", PURPLE),
  "a_castillo": ("Aiden, el constructor", "Aiden the builder",
-   "Aiden construye un castillo enorme con bloques de plástico. Hay un caballero, un dragón y una torre muy alta.",
-   "Aiden builds a huge castle out of plastic bricks. There is a knight, a dragon and a very tall tower.",
+   "Aiden construye un castillo enorme con bloques de plástico. Hay un caballero, una bandera y una torre muy alta.",
+   "Aiden builds a huge castle out of plastic bricks. There is a knight, a flag and a very tall tower.",
    "Dibuja otra torre para el castillo.", "Draw another tower for the castle.", "box", GREEN),
 }
 
