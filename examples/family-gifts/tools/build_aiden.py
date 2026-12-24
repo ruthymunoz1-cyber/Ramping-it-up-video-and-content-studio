@@ -362,6 +362,7 @@ def picture_unit(i):
 def act_page(fn):
     new(); fn(); number()
 
+WSPIC = {"LUNA": "luna", "MAPA": "mapa", "ANCLA": "ancla", "COHETE": "cohete", "PLANETA": "saturno", "CRISTAL": "geoda"}
 def p_wordsearch():
     y = header("RESUELVE", CORAL, "Sopa de letras", "Word search")
     y = instr(y, "Encuentra las 8 palabras. Van a la derecha, hacia abajo o en diagonal.", "Find the 8 words. They go right, down or diagonally.")
@@ -372,8 +373,11 @@ def p_wordsearch():
             ctext(y0 + (10 - r) * cell + 9, WSG[r][k], "DVB", 18, NAVY, x=x0 + k * cell + cell / 2)
     ty = y0 - 28
     for i, w in enumerate(WS_WORDS):
-        x = 80 + (i % 4) * 128; yy = ty - (i // 4) * 36
-        ctext(yy, w, "DVB", 12, NAVY, x=x + 40); ctext(yy - 13, WS_EN[w], "DV", 9, GRAY, x=x + 40)
+        x = 34 + (i % 4) * 142; yy = ty - (i // 4) * 44
+        ctext(yy, w, "DVB", 12, NAVY, x=x + 86); ctext(yy - 13, WS_EN[w], "DV", 9, GRAY, x=x + 86)
+        if w == "ISLA": icon_island(x + 28, yy - 2, 12)
+        elif w == "BARCO": icon_boat(x + 28, yy - 2, 12)
+        else: c.drawImage(picture(WSPIC[w]), x + 14, yy - 18, 30, 40)
 
 def p_cipher():
     y = header("RESUELVE", CORAL, "Código secreto", "Secret code")
@@ -407,13 +411,82 @@ def p_sudoku():
     for i in range(0, 7, 2): c.line(x0, y0 + i * cell, x0 + 6 * cell, y0 + i * cell)
     for i in (0, 3, 6): c.line(x0 + i * cell, y0, x0 + i * cell, y0 + 6 * cell)
 
+# ---- small picture icons (visual guides)
+import math as _m
+def _fill(r, g, b): c.setFillColorRGB(r, g, b)
+def icon_boat(cx, cy, s=20):
+    c.saveState(); c.setLineWidth(1.4); c.setStrokeColorRGB(*NAVY)
+    _fill(.1, .25, .5); p = c.beginPath(); p.moveTo(cx - s, cy - s * .2); p.lineTo(cx + s, cy - s * .2); p.lineTo(cx + s * .65, cy - s * .7); p.lineTo(cx - s * .65, cy - s * .7); p.close(); c.drawPath(p, fill=1, stroke=1)
+    c.line(cx, cy - s * .2, cx, cy + s * 1.05)
+    _fill(1, 1, 1); p = c.beginPath(); p.moveTo(cx + 2, cy + s); p.lineTo(cx + s * .8, cy - s * .1); p.lineTo(cx + 2, cy - s * .1); p.close(); c.drawPath(p, fill=1, stroke=1)
+    _fill(*CORAL); p = c.beginPath(); p.moveTo(cx - 2, cy + s * .8); p.lineTo(cx - s * .6, cy - s * .1); p.lineTo(cx - 2, cy - s * .1); p.close(); c.drawPath(p, fill=1, stroke=1)
+    c.setStrokeColorRGB(.3, .5, .8); c.setLineWidth(1.6)
+    for k in (-1, 0, 1): c.line(cx + k * s * .8 - 6, cy - s * .95, cx + k * s * .8 + 6, cy - s * .95)
+    c.restoreState()
+def icon_palm(cx, cy, s=20):
+    c.saveState(); c.setStrokeColorRGB(.45, .28, .1); c.setLineWidth(3); c.line(cx, cy - s * .6, cx + 2, cy + s * .5)
+    c.setStrokeColorRGB(.1, .5, .2); c.setLineWidth(3)
+    for dx, dy in ((-s * .8, -s * .2), (s * .8, -s * .2), (-s * .5, s * .3), (s * .5, s * .3), (0, s * .45)): c.line(cx + 2, cy + s * .5, cx + 2 + dx, cy + s * .5 + dy)
+    c.restoreState()
+def icon_island(cx, cy, s=20):
+    c.saveState(); _fill(.95, .85, .55); c.setStrokeColorRGB(.7, .55, .25); c.setLineWidth(1.2)
+    p = c.beginPath(); p.moveTo(cx - s, cy - s * .6); p.curveTo(cx - s * .6, cy - s * .1, cx + s * .6, cy - s * .1, cx + s, cy - s * .6); p.close(); c.drawPath(p, fill=1, stroke=1)
+    c.restoreState(); icon_palm(cx, cy + s * .1, s * .8)
+    c.saveState(); c.setStrokeColorRGB(.3, .5, .8); c.setLineWidth(1.6)
+    for k in (-1, 0, 1): c.line(cx + k * s * .9 - 6, cy - s * .8, cx + k * s * .9 + 6, cy - s * .8)
+    c.restoreState()
+def icon_gull(cx, cy, s=20):
+    c.saveState(); c.setStrokeColorRGB(*NAVY); c.setLineWidth(2.6); c.setLineCap(1)
+    p = c.beginPath(); p.moveTo(cx - s, cy); p.curveTo(cx - s * .6, cy + s * .7, cx - s * .1, cy + s * .5, cx, cy); p.curveTo(cx + s * .1, cy + s * .5, cx + s * .6, cy + s * .7, cx + s, cy); c.drawPath(p, fill=0, stroke=1); c.restoreState()
+def icon_sunset(cx, cy, s=20):
+    c.saveState(); _fill(1, .6, .2); c.circle(cx, cy - s * .1, s * .7, fill=1, stroke=0)
+    _fill(1, 1, 1); c.rect(cx - s, cy - s * .9, s * 2, s * .8, fill=1, stroke=0)
+    c.setStrokeColorRGB(.3, .5, .8); c.setLineWidth(1.8)
+    for k in range(3): c.line(cx - s + k * s * .7, cy - s * .2 - k * 5, cx - s * .4 + k * s * .7, cy - s * .2 - k * 5)
+    c.restoreState()
+def icon_flag(cx, cy, s=20):
+    c.saveState(); c.setStrokeColorRGB(.3, .3, .3); c.setLineWidth(2.2); c.line(cx - s * .6, cy - s, cx - s * .6, cy + s)
+    _fill(*CORAL); p = c.beginPath(); p.moveTo(cx - s * .6, cy + s); p.lineTo(cx + s * .9, cy + s * .55); p.lineTo(cx - s * .6, cy + s * .1); p.close(); c.drawPath(p, fill=1, stroke=0); c.restoreState()
+def icon_dolphin(cx, cy, s=20):
+    c.saveState(); _fill(.35, .6, .85); c.setStrokeColorRGB(*NAVY); c.setLineWidth(1.4)
+    p = c.beginPath(); p.moveTo(cx - s, cy - s * .4); p.curveTo(cx - s * .6, cy + s * .8, cx + s * .5, cy + s * .8, cx + s, cy + s * .1)
+    p.curveTo(cx + s * .5, cy + s * .2, cx + s * .1, cy - s * .2, cx - s * .2, cy - s * .5); p.curveTo(cx - s * .5, cy - s * .7, cx - s * .8, cy - s * .7, cx - s, cy - s * .4); p.close(); c.drawPath(p, fill=1, stroke=1)
+    _fill(*NAVY); c.circle(cx + s * .35, cy + s * .35, 1.8, fill=1, stroke=0); c.restoreState()
+def icon_star(cx, cy, s=20):
+    c.saveState(); _fill(.98, .8, .1); c.setStrokeColorRGB(.8, .6, 0); c.setLineWidth(1.5); p = c.beginPath()
+    for k in range(10):
+        r = s if k % 2 == 0 else s * .45; a = _m.pi / 2 + k * _m.pi / 5
+        (p.moveTo if k == 0 else p.lineTo)(cx + r * _m.cos(a), cy + r * _m.sin(a))
+    p.close(); c.drawPath(p, fill=1, stroke=1); c.restoreState()
+SCAV_ICON = {"una gaviota": icon_gull, "una isla": icon_island, "un atardecer": icon_sunset, "una bandera": icon_flag,
+             "un delfín": icon_dolphin, "una palmera": icon_palm, "una estrella": icon_star}
+
+
 def p_maze():
     y = header("RESUELVE", CORAL, "El laberinto", "The maze")
     y = instr(y, "Lleva el barco hasta la isla.", "Guide the ship to the island.")
-    cell = 28; x0 = (W - MAZE_C * cell) / 2; y0 = y - MAZE_R * cell - 22
+    cell = 28; x0 = (W - MAZE_C * cell) / 2; y0 = y - MAZE_R * cell - 56
     draw_maze(MAZE, MAZE_C, MAZE_R, x0, y0, cell)
-    ctext(y0 + MAZE_R * cell + 6, "BARCO", "DVB", 10, TEAL, x=x0 + cell / 2)
-    ctext(y0 - 14, "ISLA", "DVB", 10, GREEN, x=x0 + (MAZE_C - 1) * cell + cell / 2)
+    top = y0 + MAZE_R * cell
+    icon_boat(x0 + cell / 2, top + 26, 17)
+    text(x0 + cell / 2 + 26, top + 22, "SALIDA · el barco", "DVB", 11, TEAL); text(x0 + cell / 2 + 26, top + 9, "START · the ship", "DV", 9, GRAY)
+    ex = x0 + (MAZE_C - 1) * cell + cell / 2
+    icon_island(ex, y0 - 24, 17)
+    c.setFont("DVB", 11); c.setFillColorRGB(*GREEN); c.drawRightString(ex - 26, y0 - 22, "META · la isla")
+    c.setFont("DV", 9); c.setFillColorRGB(*GRAY); c.drawRightString(ex - 26, y0 - 35, "FINISH · the island")
+    c.setStrokeColorRGB(*TEAL); c.setLineWidth(2.2); c.line(x0 + cell / 2, top + 2, x0 + cell / 2, top - 8)
+
+def p_scavenger():
+    y = header("DESCUBRE", GOLD, "Búsqueda del tesoro", "Scavenger hunt")
+    y = instr(y, "Marca lo que veas durante el viaje.", "Check what you spot during the trip.")
+    items = [("una gaviota", "a seagull"), ("un ancla", "an anchor"), ("una isla", "an island"), ("un atardecer", "a sunset"),
+             ("una bandera", "a flag"), ("un delfín", "a dolphin"), ("una palmera", "a palm tree"), ("una estrella", "a star")]
+    for k, (es, en) in enumerate(items):
+        yy = y - 36 - k * 66
+        c.setStrokeColorRGB(*GOLD); c.setLineWidth(3); c.roundRect(96, yy - 12, 34, 34, 8, fill=0, stroke=1)
+        text(150, yy + 4, es, "DVB", 20, NAVY); text(150, yy - 14, en, "DV", 11, GRAY)
+        if es == "un ancla": c.drawImage(picture("ancla"), 440, yy - 22, 42, 56)
+        else: SCAV_ICON[es](461, yy + 6, 20)
 
 def p_unscramble():
     y = header("RESUELVE", CORAL, "Letras revueltas", "Scrambled letters")
@@ -422,7 +495,9 @@ def p_unscramble():
         yy = y - 36 - i * 86
         ctext(yy, " ".join(s), "DVB", 30, NAVY); ctext(yy - 22, en, "DV", 12, GRAY)
         c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.5); c.line(150, yy - 44, W - 150, yy - 44)
+        c.drawImage(picture(UNSPIC[i]), W - 138, yy - 48, 48, 64)
 
+UNSPIC = ["eiffel", "machu", "piramides", "muralla", "fuji", "taj"]
 PLCOL = {"Mercurio": (.62, .6, .58), "Venus": (.95, .78, .35), "la Tierra": (.2, .5, .85), "Marte": (.85, .35, .2),
          "Júpiter": (.85, .65, .45), "Saturno": (.9, .8, .55), "Urano": (.55, .85, .9), "Neptuno": (.2, .3, .8)}
 def draw_planet(cx, cy, r, name):
@@ -532,25 +607,26 @@ def p_journal():
         c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.5); c.line(80, yy - 36, W - 80, yy - 36)
         if v: text(90, yy - 30, v, "DV", 15, NAVY)
 
-def p_scavenger():
-    y = header("DESCUBRE", GOLD, "Búsqueda del tesoro", "Scavenger hunt")
-    y = instr(y, "Marca lo que veas durante el viaje.", "Check what you spot during the trip.")
-    items = [("una gaviota", "a seagull"), ("un ancla", "an anchor"), ("una isla", "an island"), ("un atardecer", "a sunset"),
-             ("una bandera", "a flag"), ("un delfín", "a dolphin"), ("una palmera", "a palm tree"), ("una estrella", "a star")]
-    for k, (es, en) in enumerate(items):
-        yy = y - 36 - k * 66
-        c.setStrokeColorRGB(*GOLD); c.setLineWidth(3); c.roundRect(96, yy - 12, 34, 34, 8, fill=0, stroke=1)
-        text(150, yy + 4, es, "DVB", 20, NAVY); text(150, yy - 14, en, "DV", 11, GRAY)
-
 def p_bricks():
     y = header("COLOREA", TEAL, "Diseña con bloques", "Design with bricks")
     y = instr(y, "Rellena los círculos con colores para construir tu nave o castillo.", "Color in the studs to build your own spaceship or castle.")
-    cols, rows, d = 14, 14, 34; x0 = (W - cols * d) / 2; y0 = y - rows * d - 6
+    BC = {"R": (.9, .2, .2), "W": (.95, .95, .95), "B": (.2, .45, .85), "Y": (.98, .8, .1), "G": (.6, .6, .65)}
+    ROCKET = ["...R...", "..RWR..", "..RWR..", ".RRBRR.", ".RRRRR.", "RR.Y.RR", "...Y..."]
+    CASTLE = ["G.G.G.G.G", "GGGGGGGGG", "GGGBBBGGG", "GGBBBBBGG", "GGBBYBBGG", "GGBBYBBGG", "GGGGGGGGG"]
+    for ox, pat, es, en in ((130, ROCKET, "Ejemplo: la nave", "Example: spaceship"), (340, CASTLE, "Ejemplo: el castillo", "Example: castle")):
+        for r, row in enumerate(pat):
+            for q, ch in enumerate(row):
+                if ch != ".":
+                    c.setFillColorRGB(*BC[ch]); c.setStrokeColorRGB(.3, .3, .3); c.setLineWidth(.8); c.circle(ox + q * 14, y - 14 - r * 14, 5.5, fill=1, stroke=1)
+        text(ox - 4, y - 14 - 7 * 14 - 8, es, "DVB", 10, NAVY); text(ox - 4, y - 14 - 7 * 14 - 20, en, "DV", 9, GRAY)
+    y -= 14 + 7 * 14 + 28
+    cols, rows, d = 14, 10, 34; x0 = (W - cols * d) / 2; y0 = y - rows * d - 6
     c.setStrokeColorRGB(.55, .55, .55); c.setLineWidth(1.4)
     for r in range(rows):
         for k in range(cols): c.circle(x0 + k * d + d / 2, y0 + r * d + d / 2, 12, fill=0, stroke=1)
     ctext(y0 - 18, "Mi creación se llama: ______________________", "DV", 13, NAVY)
 
+NUMVAL = {"veintitrés": 23, "veinte": 20, "setenta": 70, "quince": 15, "cuatro": 4, "cinco": 5, "ocho": 8, "nueve": 9, "seis": 6, "tres": 3, "doce": 12, "siete": 7}
 def p_math():
     y = header("RESUELVE", CORAL, "Matemáticas en español", "Math in Spanish")
     nums = "0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez".split(" · ")
@@ -560,6 +636,9 @@ def p_math():
     for k, (q, a) in enumerate(MATH):
         yy = y - 30 - k * 88
         text(96, yy, f"{k + 1}.  {q}  =", "DVB", 21, NAVY)
+        dq = q
+        for wd, nv in NUMVAL.items(): dq = dq.replace(wd, str(nv))
+        text(124, yy - 24, dq + "  =  ?", "DV", 12, GRAY)
         c.setStrokeColorRGB(*CORAL); c.setLineWidth(2.5); c.line(400, yy - 4, 500, yy - 4)
 
 def p_postcard():
