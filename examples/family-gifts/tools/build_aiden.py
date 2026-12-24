@@ -423,6 +423,25 @@ def p_unscramble():
         ctext(yy, " ".join(s), "DVB", 30, NAVY); ctext(yy - 22, en, "DV", 12, GRAY)
         c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.5); c.line(150, yy - 44, W - 150, yy - 44)
 
+PLCOL = {"Mercurio": (.62, .6, .58), "Venus": (.95, .78, .35), "la Tierra": (.2, .5, .85), "Marte": (.85, .35, .2),
+         "Júpiter": (.85, .65, .45), "Saturno": (.9, .8, .55), "Urano": (.55, .85, .9), "Neptuno": (.2, .3, .8)}
+def draw_planet(cx, cy, r, name):
+    col = PLCOL[name]
+    c.saveState()
+    if name == "Saturno":
+        c.setStrokeColorRGB(.7, .55, .3); c.setLineWidth(3); c.ellipse(cx - r * 1.9, cy - r * .5, cx + r * 1.9, cy + r * .5, fill=0, stroke=1)
+    c.setFillColorRGB(*col); c.setStrokeColorRGB(.15, .2, .35); c.setLineWidth(1.5); c.circle(cx, cy, r, fill=1, stroke=1)
+    if name == "la Tierra":
+        c.setFillColorRGB(.3, .7, .35); c.circle(cx - r * .3, cy + r * .25, r * .35, fill=1, stroke=0); c.circle(cx + r * .35, cy - r * .3, r * .28, fill=1, stroke=0)
+    if name in ("Júpiter", "Saturno"):
+        c.setStrokeColorRGB(.7, .45, .3); c.setLineWidth(2)
+        for dy in (-.4, 0, .4): c.line(cx - r * .9, cy + dy * r, cx + r * .9, cy + dy * r)
+    if name == "Marte":
+        c.setFillColorRGB(.7, .25, .15); c.circle(cx + r * .2, cy + r * .2, r * .2, fill=1, stroke=0)
+    if name == "Saturno":
+        c.setStrokeColorRGB(.7, .55, .3); c.setLineWidth(3); c.arc(cx - r * 1.9, cy - r * .5, cx + r * 1.9, cy + r * .5, 180, 180)
+    c.restoreState()
+
 def p_planets():
     y = header("RESUELVE", CORAL, "Los planetas", "The planets")
     y = instr(y, "El Sol está en el centro. Numera los planetas del 1 (más cerca) al 8 (más lejos).",
@@ -431,6 +450,7 @@ def p_planets():
         yy = y - 34 - k * 62
         c.setFillColorRGB(.96, .96, .96); c.roundRect(120, yy - 14, W - 240, 46, 12, fill=1, stroke=0)
         ctext(yy + 4, PLANETS[idx], "DVB", 22, NAVY, x=W / 2 + 20)
+        draw_planet(W - 190, yy + 9, 15, PLANETS[idx])
         c.setStrokeColorRGB(*CORAL); c.setLineWidth(2.5); c.roundRect(136, yy - 8, 34, 34, 6, fill=0, stroke=1)
 
 def draw_moon(cx, cy, r, phase):
@@ -465,6 +485,7 @@ def p_trivia():
             c.setStrokeColorRGB(*CORAL); c.setLineWidth(2.5); c.circle(cx, yy - 8, 19, fill=0, stroke=1)
             ctext(yy - 14, L, "DVB", 16, CORAL, x=cx)
 
+RIDPIC = ["piramides", "eiffel", "machu", "fuji"]
 def p_riddles():
     y = header("RESUELVE", CORAL, "¿Qué país soy?", "Which country am I?")
     y = instr(y, "Lee la pista y escribe el país.", "Read the clue and write the country.")
@@ -472,10 +493,12 @@ def p_riddles():
     ctext(y - 28, "   ·   ".join(r[2] for r in RIDDLES), "DVB", 15, TEAL)
     y -= 60
     for k, (es, en, ans) in enumerate(RIDDLES):
-        yy = y - 16 - k * 140
-        y1 = para(70, yy, f"{k + 1}. {es}", "DVB", 14, 470, lead=19, rgb=NAVY)
-        y1 = para(88, y1 - 2, en, "DV", 11, 450, lead=14, rgb=GRAY)
-        c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.5); c.line(120, y1 - 24, W - 120, y1 - 24)
+        yy = y - 16 - k * 126
+        y1 = para(70, yy, f"{k + 1}. {es}", "DVB", 14, 340, lead=19, rgb=NAVY)
+        y1 = para(88, y1 - 2, en, "DV", 11, 320, lead=14, rgb=GRAY)
+        c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.5); c.line(100, y1 - 24, 400, y1 - 24)
+        c.setStrokeColorRGB(*TEAL); c.setLineWidth(2); c.roundRect(446, yy - 90, 86, 108, 8, fill=0, stroke=1)
+        c.drawImage(picture(RIDPIC[k]), 448, yy - 88, 82, 104)
 
 def p_shipparts():
     y = header("DESCUBRE", GOLD, "Partes del barco", "Parts of the ship")
@@ -547,14 +570,16 @@ def p_postcard():
     for k in range(4):
         c.setStrokeColorRGB(.7, .7, .7); c.setLineWidth(1.2); c.line(80, y - 430 - k * 40, W - 80, y - 430 - k * 40)
 
+MATPIC = ["eiffel", "machu", "taj", "muralla", "libertad", "fuji"]
 def p_match():
     y = header("RESUELVE", CORAL, "¿En qué país está?", "Which country is it in?")
     y = instr(y, "Escribe la letra del país.", "Write the letter of the country.")
     for k, (es, en, ans) in enumerate(MATCH):
-        yy = y - 34 - k * 54
+        yy = y - 34 - k * 60
         text(70, yy, es, "DVB", 16, NAVY)
+        c.drawImage(picture(MATPIC[k]), 320, yy - 22, 44, 58)
         c.setStrokeColorRGB(*CORAL); c.setLineWidth(2.5); c.roundRect(400, yy - 10, 40, 36, 6, fill=0, stroke=1)
-    yy = y - 34 - 6 * 54 - 10
+    yy = y - 34 - 6 * 60 - 10
     c.setFillColorRGB(.95, .95, .95); c.roundRect(66, yy - 84, W - 132, 110, 14, fill=1, stroke=0)
     for k, (L, nm) in enumerate(MATCH_BANK):
         x = 100 + (k % 3) * 160; yk = yy - (k // 3) * 46
@@ -631,8 +656,7 @@ def p_passport():
     tag("EXPLORA", TEAL)
     ctext(H - 110, "Pasaporte de explorador", "DVB", 26, NAVY); ctext(H - 132, "Explorer passport", "DV", 14, GRAY)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(3); c.rect(66, H - 380, 150, 176, fill=0, stroke=1)
-    c.drawImage(picture("a_capitan"), 68 + (146 - 129) / 2, H - 378, 129, 172)
-    ctext(H - 394, "Coloréate · Color yourself", "DV", 9, GRAY, x=141)
+    c.drawImage(picture("a_pasaporte"), 68 + (146 - 129) / 2, H - 378, 129, 172)
     for k, (es, en, v) in enumerate([("Nombre", "Name", NAME), ("País favorito", "Favorite country", ""), ("Mi sueño", "My dream", "")]):
         yy = H - 232 - k * 52
         text(240, yy, es + " / " + en, "DV", 10.5, GRAY); c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.3); c.line(240, yy - 20, W - 66, yy - 20)
