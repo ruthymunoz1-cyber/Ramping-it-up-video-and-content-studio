@@ -135,8 +135,8 @@ def guide_pages(c, begin, finish, ctext, text, W, H, NAVY, GRAY, COLS, pairs, pe
         for k, (es, en) in enumerate(chunk):
             yy = H - 150 - k * row
             c.setFillColorRGB(*COLS[k % len(COLS)]); c.circle(66, yy + 4, 5, stroke=0, fill=1)
-            text(82, yy, es, "DVB", 14, NAVY); text(290, yy, respell(es), "DVB", 12, COLS[k % len(COLS)])
-            text(508, yy, en, "DV", 9.5, GRAY)
+            text(82, yy, es, "DVB", 14, NAVY); rs = respell(es); text(290, yy, rs, "DVB", 12 if len(rs) < 26 else 10.5, COLS[k % len(COLS)])
+            text(515, yy, en, "DV", 9.5, GRAY)
         finish(); n += 1
     return n
 

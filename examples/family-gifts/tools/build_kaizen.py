@@ -54,8 +54,8 @@ def put(im, x, y, w=None, h=None):
 # (file, ES, EN, count on activity page)
 ITEMS = [("k_race", "KAIZEN Y SU CARRO DE CARRERAS", "Kaizen and his race car", 3, "c"), ("k_tren", "KAIZEN EN EL TREN", "Kaizen on the train", 0, "t"),
          ("tren", "TREN", "train", 0, "m"), ("trencarga", "TREN DE CARGA", "freight train", 4, "c"),
-         ("auto", "CARRO DE CARRERAS", "race car", 0, "t"), ("volquete", "VOLTEO", "dump truck", 0, "m"),
-         ("bomberos", "CAMIÓN DE BOMBEROS", "fire truck", 2, "c"), ("bus", "GUAGUA ESCOLAR", "school bus", 0, "t"),
+         ("auto", "CARRO (AUTO) DE CARRERAS", "race car", 0, "t"), ("volquete", "VOLTEO (VOLQUETE)", "dump truck", 0, "m"),
+         ("bomberos", "CAMIÓN DE BOMBEROS", "fire truck", 2, "c"), ("bus", "GUAGUA (AUTOBÚS) ESCOLAR", "school bus", 0, "t"),
          ("patrulla", "PATRULLA", "police car", 0, "m"), ("tractor", "TRACTOR", "tractor", 5, "c"),
          ("semaforo", "SEMÁFORO", "traffic light", 0, "s"), ("bandera", "LA COPA", "the trophy", 0, "m"),
          ("estacion", "ESTACIÓN DE TREN", "train station", 0, "t"), ("k_bombero", "KAIZEN, EL BOMBERO", "Kaizen the firefighter", 0, "m"), ("k_tractor", "KAIZEN, EL GRANJERO", "Kaizen the farmer", 0, "t"),
@@ -289,8 +289,8 @@ tp.init(c, end, ctext, W, H, NAVY, GRAY, RAINBOW + [RAINBOW[2]])
 NUMW = [("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
         ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
 
-PRON = [("tren", "train"), ("tren de carga", "freight train"), ("carro", "car"), ("volteo", "dump truck"), ("bombero", "firefighter"),
-        ("camión de bomberos", "fire truck"), ("guagua escolar", "school bus"), ("patrulla", "police car"), ("tractor", "tractor"),
+PRON = [("tren", "train"), ("tren de carga", "freight train"), ("carro", "car"), ("auto", "car"), ("volteo", "dump truck"), ("volquete", "dump truck"), ("bombero", "firefighter"),
+        ("camión de bomberos", "fire truck"), ("guagua escolar", "school bus"), ("autobús escolar", "school bus"), ("patrulla", "police car"), ("tractor", "tractor"),
         ("semáforo", "traffic light"), ("copa", "trophy"), ("estación", "station"), ("granjero", "farmer"), ("policía", "police officer"),
         ("campeón", "champion"), ("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
         ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
