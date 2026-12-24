@@ -59,7 +59,7 @@ ITEMS = [("gatito", "GATITO", "kitten", 3), ("perrito", "PERRITO", "puppy", 2), 
          ("pastor", "PASTOR ALEMÁN", "German Shepherd", 2), ("muneca", "MUÑECA", "doll", 0), ("princesa", "PRINCESA", "princess", 3),
          ("castillo", "PRINCESA Y CASTILLO", "princess and castle", 2), ("jardin", "PRINCESA Y MARIPOSAS", "princess and butterflies", 4),
          ("baila", "PRINCESA BAILARINA", "dancing princess", 3), ("trono", "PRINCESA Y PERRITO", "princess and puppy", 5),
-         ("canta", "¡A CANTAR!", "let's sing!", 0), ("laila_perro", "LAILA Y SU PERRO", "Laila and her dog", 0)]
+         ("canta", "¡A CANTAR!", "Let's sing!", 0), ("laila_perro", "LAILA Y SU PERRO", "Laila and her dog", 0)]
 NUM = {1: ("1", "uno", "one"), 2: ("2", "dos", "two"), 3: ("3", "tres", "three"), 4: ("4", "cuatro", "four"), 5: ("5", "cinco", "five")}
 
 def frame_border(rgb=TEAL):
@@ -159,7 +159,7 @@ def count_page(f, es, en, n):
         c.drawString(x + wpre + wb + 10, y, post)
     blank_line(282, "Hay", pes + ".", 26, NAVY)
     blank_line(254, "There are", pen + ".", 18, GRAY)
-    ctext(206, "Escribe o encierra el número  ·  Write or circle the number", "DV", 13, GRAY)
+    ctext(206, "Escribe el número o enciérralo  ·  Write it or circle it", "DV", 13, GRAY)
     for i in range(1, 6):
         cx = 106 + (i - 1) * 100
         c.setStrokeColorRGB(*RAINBOW[i - 1]); c.setLineWidth(7); c.circle(cx, 130, 42)
@@ -220,11 +220,15 @@ def draw_page(es, en):
     c.roundRect(90, 110, W - 180, 540, 20); c.setDash()
     end()
 
+PORTRAIT = "canta"
 def photo_frame():
-    ctext(725, "¡PEGA TU FOTO AQUÍ!", "DVB", 34, RAINBOW[2]); ctext(697, "Paste your photo here!", "DV", 20, GRAY)
+    ctext(725, f"¡COLOREA A {NAME.upper()}!", "DVB", 34, RAINBOW[2]); ctext(697, f"Color {NAME} in!", "DV", 20, GRAY)
     c.setStrokeColorRGB(*RAINBOW[2]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
     c.roundRect(90, 150, W - 180, 500, 20); c.setDash()
-    ctext(92, "O dibuja algo bonito.", "DVB", 20, NAVY); ctext(68, "Or draw something nice.", "DV", 14, GRAY)
+    sm = cropped(PORTRAIT); ih = 470; iw = ih * sm.size[0] / sm.size[1]
+    if iw > W - 220: iw = W - 220; ih = iw * sm.size[1] / sm.size[0]
+    put(sm, (W - iw) / 2, 150 + (500 - ih) / 2, w=iw, h=ih)
+    ctext(92, "Tú eres la estrella del libro.", "DVB", 20, NAVY); ctext(68, "You are the star of the book.", "DV", 14, GRAY)
     end()
 
 def back():
@@ -238,7 +242,12 @@ def back():
 
 import trace_pages as tp
 tp.init(c, end, ctext, W, H, NAVY, GRAY, RAINBOW + [RAINBOW[0]])
-NUMW = [("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five")]
+NUMW = [("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
+
+PRON = [("gatito", "kitten"), ("perrito", "puppy"), ("patito", "duckling"), ("mariposa", "butterfly"), ("flor", "flower"), ("sol", "sun"),
+        ("corazón", "heart"), ("manzana", "apple"), ("pez", "fish"), ("conejito", "bunny"), ("helado", "ice cream"), ("globo", "balloon"),
+        ("pastor alemán", "German Shepherd"), ("muñeca", "doll"), ("princesa", "princess"), ("castillo", "castle"), ("bailarina", "dancer"),
+        ("trono", "throne"), ("cantar", "to sing"), ("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
 
 # ---- assembly ----
 cover(); hello(); you(); trace_name()
@@ -250,6 +259,9 @@ draw_page("¡DIBUJA UN PERRITO!", "Draw a puppy!")
 draw_page("¡DIBUJA UNA PRINCESA!", "Draw a princess!")
 tp.numbers_page([1, 2, 3], NUMW[:3], 0); tp.numbers_page([4, 5], NUMW[3:], 3)
 tp.letters_page("LAI", 1); tp.alphabet_chart()
+import pronounce
+pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINBOW, PRON, per_page=16, row=34)
+while (pages[0] + 4) % 4: draw_page("¡DIBUJA LO QUE QUIERAS!", "Draw whatever you like!")
 certificate(); colors_page(); photo_frame(); back()
 c.save()
 n = pages[0]

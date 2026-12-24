@@ -52,14 +52,14 @@ def put(im, x, y, w=None, h=None):
     c.drawImage(ImageReader(im), x, y, w, h)
 
 # (file, ES, EN, count on activity page)
-ITEMS = [("k_race", "KAIZEN Y SU AUTO", "Kaizen and his race car", 3, "c"), ("k_tren", "KAIZEN EN EL TREN", "Kaizen on the train", 0, "t"),
+ITEMS = [("k_race", "KAIZEN Y SU AUTO DE CARRERAS", "Kaizen and his race car", 3, "c"), ("k_tren", "KAIZEN EN EL TREN", "Kaizen on the train", 0, "t"),
          ("tren", "TREN", "train", 0, "m"), ("trencarga", "TREN DE CARGA", "freight train", 4, "c"),
          ("auto", "AUTO DE CARRERAS", "race car", 0, "t"), ("volquete", "VOLQUETE", "dump truck", 0, "m"),
          ("bomberos", "CAMIÓN DE BOMBEROS", "fire truck", 2, "c"), ("bus", "AUTOBÚS ESCOLAR", "school bus", 0, "t"),
          ("patrulla", "PATRULLA", "police car", 0, "m"), ("tractor", "TRACTOR", "tractor", 5, "c"),
          ("semaforo", "SEMÁFORO", "traffic light", 0, "s"), ("bandera", "LA COPA", "the trophy", 0, "m"),
-         ("estacion", "ESTACIÓN DE TREN", "train station", 0, "t"), ("k_bombero", "KAIZEN EL BOMBERO", "Kaizen the firefighter", 0, "m"), ("k_tractor", "KAIZEN EL GRANJERO", "Kaizen the farmer", 0, "t"),
-         ("k_policia", "KAIZEN EL POLICÍA", "Kaizen the police officer", 0, "m"), ("k_copa", "¡KAIZEN, EL CAMPEÓN!", "Kaizen the champion", 0, "t")]
+         ("estacion", "ESTACIÓN DE TREN", "train station", 0, "t"), ("k_bombero", "KAIZEN, EL BOMBERO", "Kaizen the firefighter", 0, "m"), ("k_tractor", "KAIZEN, EL GRANJERO", "Kaizen the farmer", 0, "t"),
+         ("k_policia", "KAIZEN, EL POLICÍA", "Kaizen the police officer", 0, "m"), ("k_copa", "¡KAIZEN, EL CAMPEÓN!", "Kaizen the champion", 0, "t")]
 NUM = {1: ("1", "uno", "one"), 2: ("2", "dos", "two"), 3: ("3", "tres", "three"), 4: ("4", "cuatro", "four"), 5: ("5", "cinco", "five")}
 
 def frame_border(rgb=TEAL):
@@ -88,7 +88,7 @@ def cover():
         t.textOut(ch); c.drawText(t); x += w
     c.restoreState()
     c.setFillColorRGB(1, 1, 1); c.roundRect(110, 38, W - 220, 78, 22, stroke=0, fill=1)
-    ctext(80, "de trenes y autos", "DVB", 26, NAVY); ctext(54, f"{NAME}'s Trains & Cars Coloring Book", "DV", 17, GRAY)
+    ctext(80, "de trenes y autos para colorear", "DVB", 18, NAVY); ctext(54, f"{NAME}'s Trains & Cars Coloring Book", "DV", 17, GRAY)
     end()
 
 def hello():
@@ -158,7 +158,7 @@ def count_page(f, es, en, n):
         c.drawString(x + wpre + wb + 10, y, post)
     blank_line(282, "Hay", pes + ".", 26, NAVY)
     blank_line(254, "There are", pen + ".", 18, GRAY)
-    ctext(206, "Escribe o encierra el número  ·  Write or circle the number", "DV", 13, GRAY)
+    ctext(206, "Escribe el número o enciérralo  ·  Write it or circle it", "DV", 13, GRAY)
     for i in range(1, 6):
         cx = 106 + (i - 1) * 100
         c.setStrokeColorRGB(*RAINBOW[i - 1]); c.setLineWidth(7); c.circle(cx, 130, 42)
@@ -219,11 +219,15 @@ def draw_page(es, en):
     c.roundRect(90, 110, W - 180, 540, 20); c.setDash()
     end()
 
+PORTRAIT = "k_copa"
 def photo_frame():
-    ctext(725, "¡PEGA TU FOTO AQUÍ!", "DVB", 34, RAINBOW[2]); ctext(697, "Paste your photo here!", "DV", 20, GRAY)
+    ctext(725, f"¡COLOREA A {NAME.upper()}!", "DVB", 34, RAINBOW[2]); ctext(697, f"Color {NAME} in!", "DV", 20, GRAY)
     c.setStrokeColorRGB(*RAINBOW[2]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
     c.roundRect(90, 150, W - 180, 500, 20); c.setDash()
-    ctext(92, "O dibuja algo bonito.", "DVB", 20, NAVY); ctext(68, "Or draw something nice.", "DV", 14, GRAY)
+    sm = cropped(PORTRAIT); ih = 470; iw = ih * sm.size[0] / sm.size[1]
+    if iw > W - 220: iw = W - 220; ih = iw * sm.size[1] / sm.size[0]
+    put(sm, (W - iw) / 2, 150 + (500 - ih) / 2, w=iw, h=ih)
+    ctext(92, "Tú eres la estrella del libro.", "DVB", 20, NAVY); ctext(68, "You are the star of the book.", "DV", 14, GRAY)
     end()
 
 def back():
@@ -273,7 +277,7 @@ def maze_page(f, es, en, seed):
 
 def lights_page():
     ctext(722, "LOS COLORES DEL SEMÁFORO", "DVB", 28, RAINBOW[5]); ctext(694, "Traffic light colors", "DV", 19, GRAY)
-    rows_ = [("ROJO", "ALTO", "red: stop", (.93, .2, .2)), ("AMARILLO", "CUIDADO", "yellow: careful", (.98, .82, .1)), ("VERDE", "SIGUE", "green: go", (.2, .7, .3))]
+    rows_ = [("ROJO", "ALTO", "red: stop", (.93, .2, .2)), ("AMARILLO", "CUIDADO", "yellow: careful", (.98, .82, .1)), ("VERDE", "AVANZA", "green: go", (.2, .7, .3))]
     for i, (col_es, act, en, rgb) in enumerate(rows_):
         y = 520 - i * 200
         c.setFillColorRGB(*rgb); c.circle(130, y + 50, 62, stroke=0, fill=1)
@@ -283,7 +287,13 @@ def lights_page():
 import trace_pages as tp
 tp.init(c, end, ctext, W, H, NAVY, GRAY, RAINBOW + [RAINBOW[2]])
 NUMW = [("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
-        ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten")]
+        ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
+
+PRON = [("tren", "train"), ("tren de carga", "freight train"), ("auto", "car"), ("volquete", "dump truck"), ("bombero", "firefighter"),
+        ("camión de bomberos", "fire truck"), ("autobús escolar", "school bus"), ("patrulla", "police car"), ("tractor", "tractor"),
+        ("semáforo", "traffic light"), ("copa", "trophy"), ("estación", "station"), ("granjero", "farmer"), ("policía", "police officer"),
+        ("campeón", "champion"), ("uno", "one"), ("dos", "two"), ("tres", "three"), ("cuatro", "four"), ("cinco", "five"),
+        ("seis", "six"), ("siete", "seven"), ("ocho", "eight"), ("nueve", "nine"), ("diez", "ten"), ("rojo", "red"), ("azul", "blue"), ("amarillo", "yellow"), ("verde", "green"), ("rosado", "pink"), ("morado", "purple")]
 
 # ---- assembly ----
 cover(); hello(); you(); trace_name(); tp.lines_page()
@@ -298,6 +308,9 @@ for k in range(5): tp.numbers_page([2 * k + 1, 2 * k + 2], NUMW[2 * k:2 * k + 2]
 tp.numbers_chart(10)
 for k, grp in enumerate(["ABCD", "EFGH", "IJKL", "MNÑO", "PQRS", "TUVW", "XYZ"]): tp.letters_page(grp, k)
 tp.alphabet_chart()
+import pronounce
+pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINBOW, PRON, per_page=16, row=34)
+while (pages[0] + 6) % 4: draw_page("¡DIBUJA LO QUE QUIERAS!", "Draw whatever you like!")
 colors_page()
 draw_page("¡DIBUJA TU TREN!", "Draw your train!")
 draw_page("¡DIBUJA TU AUTO!", "Draw your car!")

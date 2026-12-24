@@ -164,7 +164,7 @@ def scramble(w, seed):
 PICS = [  # (image, ES title, EN title, ES fact, EN fact, words[(es,en)], color)
  ("luna2", "La Luna", "The Moon", "La Luna está a unos 384 000 kilómetros de la Tierra.",
   "The Moon is about 384,000 km (238,900 miles) from Earth.",
-  [("la luna", "moon"), ("el cráter", "crater"), ("la bandera", "flag")], NAVY),
+  [("la Luna", "moon"), ("el cráter", "crater"), ("la bandera", "flag")], NAVY),
  ("astronauta", "El astronauta", "The astronaut", "En órbita, los astronautas flotan dentro de su nave.",
   "In orbit, astronauts float inside their spacecraft.",
   [("el astronauta", "astronaut"), ("la estrella", "star"), ("flotar", "to float")], NAVY),
@@ -216,7 +216,7 @@ PICS = [  # (image, ES title, EN title, ES fact, EN fact, words[(es,en)], color)
  ("volcan2", "El volcán", "The volcano", "Cuando un volcán hace erupción, la roca derretida sale como lava.",
   "When a volcano erupts, melted rock comes out as lava.",
   [("el volcán", "volcano"), ("la lava", "lava"), ("la erupción", "eruption")], PURPLE),
- ("trex", "El T. rex", "The T. rex", "El tiranosaurio rex vivió hace unos 68 a 66 millones de años.",
+ ("trex", "El T. rex", "The T. rex", "El tiranosaurio rex vivió hace entre 66 y 68 millones de años.",
   "Tyrannosaurus rex lived about 68 to 66 million years ago.",
   [("el dinosaurio", "dinosaur"), ("el diente", "tooth"), ("el fósil", "fossil")], PURPLE),
  ("luna", "La Luna de cerca", "The Moon up close", "En 1969, los primeros astronautas caminaron sobre la Luna.",
@@ -231,8 +231,8 @@ PICS = [  # (image, ES title, EN title, ES fact, EN fact, words[(es,en)], color)
  ("mapa", "El mapa del mundo", "The world map", "El océano Pacífico es el océano más grande del mundo.",
   "The Pacific Ocean is the largest ocean in the world.",
   [("el mapa", "map"), ("el océano", "ocean"), ("el continente", "continent")], CORAL),
- ("coliseo", "El Coliseo · Italia", "The Colosseum · Italy", "El Coliseo de Roma, en Italia, se inauguró en el año 80.",
-  "The Colosseum in Rome, Italy, opened in the year 80.",
+ ("coliseo", "El Coliseo · Italia", "The Colosseum · Italy", "El Coliseo de Roma, en Italia, se inauguró en el año 80 d. C.",
+  "The Colosseum in Rome, Italy, opened in AD 80.",
   [("el coliseo", "colosseum"), ("el casco", "helmet"), ("el escudo", "shield")], CORAL),
  ("geoda", "La geoda por dentro", "Inside the geode", "Los cristales de una geoda pueden tardar miles de años en crecer.",
   "The crystals in a geode can take thousands of years to grow.",
@@ -255,7 +255,7 @@ PICS = [  # (image, ES title, EN title, ES fact, EN fact, words[(es,en)], color)
 ]
 CHAPTERS = {
  1: ("ESPACIO", "SPACE", "La Luna, los planetas y los cohetes te esperan.", "The Moon, the planets and the rockets are waiting for you.",
-     [("la luna", "moon"), ("el planeta", "planet"), ("la estrella", "star"), ("el cohete", "rocket"), ("el astronauta", "astronaut"), ("el espacio", "space")], NAVY),
+     [("la Luna", "moon"), ("el planeta", "planet"), ("la estrella", "star"), ("el cohete", "rocket"), ("el astronauta", "astronaut"), ("el espacio", "space")], NAVY),
  2: ("EL MAR", "THE SEA", "Sube al barco y navega por el Caribe.", "Climb aboard and sail the Caribbean.",
      [("el barco", "ship"), ("el puerto", "port"), ("el ancla", "anchor"), ("la isla", "island"), ("la brújula", "compass"), ("el capitán", "captain")], TEAL),
  3: ("EL MUNDO", "THE WORLD", "Viaja a países y lugares famosos.", "Travel to famous countries and places.",
@@ -274,13 +274,13 @@ WS_EN = {"LUNA": "moon", "MAPA": "map", "BARCO": "ship", "ISLA": "island", "ANCL
 WSG, WSP = wordsearch(WS_WORDS, 11, 7)
 PLANETS = ["Mercurio", "Venus", "la Tierra", "Marte", "Júpiter", "Saturno", "Urano", "Neptuno"]
 PL_SHUF = [5, 2, 7, 0, 4, 6, 1, 3]            # indexes shown in this order
-UNS = [("FRANCIA", "France"), ("PERU", "Peru"), ("EGIPTO", "Egypt"), ("CHINA", "China"), ("JAPON", "Japan"), ("INDIA", "India")]
+UNS = [("FRANCIA", "France"), ("PERÚ", "Peru"), ("EGIPTO", "Egypt"), ("CHINA", "China"), ("JAPÓN", "Japan"), ("INDIA", "India")]
 UNS_SH = [scramble(w, i + 3) for i, (w, _) in enumerate(UNS)]
 SUD_P, SUD_S = sudoku6(11)
 MAZE_C, MAZE_R = 14, 17
 MAZE, MAZE_PATH = make_maze(MAZE_C, MAZE_R, 5)
 TRIVIA = [("La Luna es más grande que la Tierra.", "The Moon is bigger than Earth.", False),
-          ("Un volcán puede expulsar lava.", "A volcano can erupt lava.", True),
+          ("Un volcán puede expulsar lava.", "A volcano can shoot out lava.", True),
           ("Saturno tiene anillos.", "Saturn has rings.", True),
           ("Un crucero es un tipo de avión.", "A cruise ship is a type of airplane.", False),
           ("Machu Picchu está en Perú.", "Machu Picchu is in Peru.", True),
@@ -334,7 +334,7 @@ def welcome():
         c.setFillColorRGB(*rgb); c.circle(x, y - 70, 38, fill=1, stroke=0)
         ctext(y - 76, lab[0], "DVB", 34, (1, 1, 1), x=x)
         ctext(y - 130, lab, "DVB", 14, NAVY, x=x); ctext(y - 147, en, "DV", 11, GRAY, x=x)
-    ctext(150, f"Con mucho cariño, {FROM.lower()}.", "DVB", 17, CORAL)
+    ctext(150, f"Con mucho cariño, {FROM}.", "DVB", 17, CORAL)
     ctext(128, "With lots of love, your grandmother.", "DV", 12, GRAY)
 
 def picture_unit(i):
@@ -512,7 +512,7 @@ def p_journal():
 def p_scavenger():
     y = header("DESCUBRE", GOLD, "Búsqueda del tesoro", "Scavenger hunt")
     y = instr(y, "Marca lo que veas durante el viaje.", "Check what you spot during the trip.")
-    items = [("una gaviota", "a seagull"), ("el ancla", "an anchor"), ("una isla", "an island"), ("un atardecer", "a sunset"),
+    items = [("una gaviota", "a seagull"), ("un ancla", "an anchor"), ("una isla", "an island"), ("un atardecer", "a sunset"),
              ("una bandera", "a flag"), ("un delfín", "a dolphin"), ("una palmera", "a palm tree"), ("una estrella", "a star")]
     for k, (es, en) in enumerate(items):
         yy = y - 36 - k * 66
@@ -522,7 +522,7 @@ def p_scavenger():
 def p_bricks():
     y = header("COLOREA", TEAL, "Diseña con bloques", "Design with bricks")
     y = instr(y, "Rellena los círculos con colores para construir tu nave o castillo.", "Color in the studs to build your own spaceship or castle.")
-    cols, rows, d = 14, 18, 34; x0 = (W - cols * d) / 2; y0 = y - rows * d - 6
+    cols, rows, d = 14, 14, 34; x0 = (W - cols * d) / 2; y0 = y - rows * d - 6
     c.setStrokeColorRGB(.55, .55, .55); c.setLineWidth(1.4)
     for r in range(rows):
         for k in range(cols): c.circle(x0 + k * d + d / 2, y0 + r * d + d / 2, 12, fill=0, stroke=1)
@@ -616,13 +616,13 @@ def p_certificate():
     c.setStrokeColorRGB(*GOLD); c.setLineWidth(8); c.rect(36, 36, W - 72, H - 72, fill=0, stroke=1)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(2); c.rect(50, 50, W - 100, H - 100, fill=0, stroke=1)
     ctext(H - 140, "CERTIFICADO", "DVB", 38, NAVY); ctext(H - 176, "DE EXPLORADOR", "DVB", 30, GOLD)
-    ctext(H - 204, "Certificate of Exploration", "DV", 16, GRAY)
+    ctext(H - 204, "Explorer Certificate", "DV", 16, GRAY)
     ctext(H - 300, "Se le entrega a / Awarded to", "DV", 14, GRAY)
     ctext(H - 370, NAME, "DVB", 64, CORAL)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(2); c.line(150, H - 384, W - 150, H - 384)
-    para(0, H - 440, "por colorear, descubrir y resolver aventuras por el mundo, el espacio y el mar.", "DV", 16, 400, center=True, lead=24, rgb=NAVY)
-    para(0, H - 500, "for coloring, discovering and solving adventures around the world, space and sea.", "DV", 12, 400, center=True, lead=18, rgb=GRAY)
-    ctext(200, f"Con mucho cariño, {FROM.lower()}", "DVB", 17, NAVY)
+    para(0, H - 440, "por colorear, descubrir y resolver retos en un viaje por el mundo, el espacio y el mar.", "DV", 16, 400, center=True, lead=24, rgb=NAVY)
+    para(0, H - 500, "for coloring, discovering and solving challenges on a journey around the world, space and sea.", "DV", 12, 400, center=True, lead=18, rgb=GRAY)
+    ctext(200, f"Con mucho cariño, {FROM}", "DVB", 17, NAVY)
     c.setStrokeColorRGB(*NAVY); c.line(190, 192, W - 190, 192)
     ctext(172, "With lots of love", "DV", 11, GRAY)
     simple_logo(W / 2, 80, 150)
@@ -630,12 +630,9 @@ def p_certificate():
 def p_passport():
     tag("EXPLORA", TEAL)
     ctext(H - 110, "Pasaporte de explorador", "DVB", 26, NAVY); ctext(H - 132, "Explorer passport", "DV", 14, GRAY)
-    # photo
-    ph = Image.open(PHOTO).convert("RGBA"); ph = ph.crop((60, 90, 740, 800))
-    bg = Image.new("RGBA", ph.size, (0, 196, 196, 255)); bg.alpha_composite(ph); bg = bg.convert("RGB")
-    tmp = HERE + "/aiden/_passport.jpg"; bg.save(tmp, quality=90)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(3); c.rect(66, H - 380, 150, 176, fill=0, stroke=1)
-    c.drawImage(ImageReader(tmp), 68, H - 378, 146, 172)
+    c.drawImage(picture("a_capitan"), 68 + (146 - 129) / 2, H - 378, 129, 172)
+    ctext(H - 394, "Coloréate · Color yourself", "DV", 9, GRAY, x=141)
     for k, (es, en, v) in enumerate([("Nombre", "Name", NAME), ("País favorito", "Favorite country", ""), ("Mi sueño", "My dream", "")]):
         yy = H - 232 - k * 52
         text(240, yy, es + " / " + en, "DV", 10.5, GRAY); c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.3); c.line(240, yy - 20, W - 66, yy - 20)
@@ -657,7 +654,7 @@ def back():
     c.setFillColorRGB(*NAVY); c.rect(0, 0, W, H, fill=1, stroke=0)
     ctext(H - 150, f"Las aventuras de {NAME}", "DVB", 26, (1, 1, 1))
     ctext(H - 178, f"{NAME}'s Adventures", "DV", 16, GOLD)
-    para(0, H - 250, "Un libro hecho a mano, solo para ti.", "DV", 15, 380, center=True, rgb=(1, 1, 1))
+    para(0, H - 250, "Un libro hecho con amor, solo para ti.", "DV", 15, 380, center=True, rgb=(1, 1, 1))
     para(0, H - 274, "A book made with love, just for you.", "DV", 12, 380, center=True, rgb=(.8, .85, .9))
     c.setFillColorRGB(1, 1, 1); c.roundRect(W / 2 - 150, 150, 300, 110, 18, fill=1, stroke=0)
     simple_logo(W / 2, 170, 250)
@@ -703,7 +700,7 @@ ADV = {
    "Aiden travels to France. With his map and his camera he visits the Eiffel Tower, one of the most famous towers in the world.",
    "Dibuja la foto que tomarías en París.", "Draw the photo you would take in Paris.", "box", CORAL),
  "a_cueva": ("Aiden y la geoda", "Aiden and the geode",
-   "Aiden explora una cueva con su casco y su lámpara. Encuentra una geoda: por fuera parece una roca, pero por dentro brillan los cristales.",
+   "Aiden explora una cueva con su casco y su linterna. Encuentra una geoda: por fuera parece una roca, pero por dentro brillan los cristales.",
    "Aiden explores a cave with his helmet and headlamp. He finds a geode: outside it looks like a rock, but inside the crystals sparkle.",
    "Dibuja los cristales de tu geoda.", "Draw the crystals inside your geode.", "box", PURPLE),
  "a_castillo": ("Aiden, el constructor", "Aiden the builder",
@@ -744,11 +741,21 @@ SEQ = [("N", "a_aventurero"), ("O", 1), ("N", "a_luna"), ("P", "luna2"), ("P", "
        ("P", "libertad"), ("P", "fuji"), ("P", "coliseo"), ("A", p_sudoku, p_unscramble),
        ("O", 4), ("N", "a_cueva"), ("P", "geoda2"), ("P", "geoda"), ("P", "cueva"), ("A", p_teasers, p_vocab), ("P", "volcan2"), ("P", "volcan"), ("P", "laboratorio"), ("P", "trex"), ("P", "dinosaurio"),
        ("O", 5), ("N", "a_castillo"), ("P", "castillo"), ("P", "caballero"), ("P", "nave"), ("A", p_bricks, p_math),
-       ("A", p_key1, p_key2), ("A", p_certificate, p_passport)]
+       ("A", p_key1, p_key2), ("G",), ("A", p_certificate, p_passport)]
 for u in SEQ:
     if u[0] == "P": picture_unit(PNUM[u[1]] - 1)
     elif u[0] == "N": adv_unit(u[1])
     elif u[0] == "O": chapter_opener(u[1])
+    elif u[0] == "G":
+        import pronounce
+        seen = []; 
+        for p in PICS:
+            for es, en in p[5]:
+                if es not in [x[0] for x in seen]: seen.append((es, en))
+        pronounce.guide_pages(c, new, number, ctext, None, W, H, NAVY, GRAY, [TEAL, CORAL, GOLD, NAVY, GREEN, PURPLE], seen)
+        while (pg[0] + 4) % 4:
+            new(); tag("MIS IDEAS", TEAL); ctext(H - 110, "Mis dibujos", "DVB", 30, NAVY); ctext(H - 134, "My drawings", "DV", 15, GRAY)
+            c.setStrokeColorRGB(*TEAL); c.setLineWidth(3); c.setDash(3, 8); c.setLineCap(1); c.roundRect(70, 80, W - 140, H - 260, 18, fill=0, stroke=1); c.setDash(); number()
     else:
         act_page(u[1]); act_page(u[2])
 new(); notes(); number()
