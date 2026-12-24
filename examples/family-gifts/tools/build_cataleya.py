@@ -216,7 +216,7 @@ import pronounce
 LOGO_W = LOGO
 SW = {"rojo": (.9, .15, .15), "rosado · rosa": (.95, .45, .7), "morado": (.55, .3, .75), "azul": (.2, .45, .9), "verde": (.2, .7, .35),
       "amarillo": (1, .85, .2), "naranja": (1, .55, .1), "negro": (.1, .1, .1), "blanco": (1, 1, 1)}
-SW_EN = {"rojo": "red", "rosado · rosa": "pink (RD · España)", "morado": "purple", "azul": "blue", "verde": "green",
+SW_EN = {"rojo": "red", "rosado · rosa": "pink (also: rosa)", "morado": "purple", "azul": "blue", "verde": "green",
          "amarillo": "yellow", "naranja": "orange", "negro": "black", "blanco": "white"}
 
 # name: (ES title, EN title, ES text, EN text, words, color, kind, prompt ES, prompt EN, prompt kind)
@@ -257,7 +257,7 @@ D = {
    "Cataleya wins the race! She steps onto the podium, gets a medal and everybody claps.",
    [("el podio", "the podium"), ("la medalla", "the medal"), ("ganar", "to win")], GOLD, "N",
    "Dibuja tu propia medalla.", "Design your own medal.", "box"),
- "pista": ("El equipo de atletismo", "Track gear", "En la pista hay vallas, un cronómetro, medallas y trofeos.",
+ "pista": ("El material de atletismo", "Track gear", "En la pista hay vallas, un cronómetro, medallas y trofeos.",
    "On the track there are hurdles, a stopwatch, medals and trophies.",
    [("la valla", "the hurdle"), ("el cronómetro", "the stopwatch"), ("el trofeo", "the trophy")], TEAL, "P"),
  "a_relevo": ("La carrera de relevos", "The relay race",
@@ -281,21 +281,21 @@ D = {
    [("el escenario", "the stage"), ("el micrófono", "the microphone"), ("el público", "the audience")], CORAL, "N",
    "Dibuja las luces y el telón de tu función.", "Draw the lights and curtain for your show.", "box"),
  "a_danza": ("La danza moderna", "Modern dance",
-   "Cataleya baila danza moderna. Salta y mueve una cinta larga como si volara.",
-   "Cataleya dances modern dance. She leaps and moves a long ribbon as if she were flying.",
+   "Cataleya hace danza moderna. Salta y mueve una cinta larga como si volara.",
+   "Cataleya does modern dance. She leaps and moves a long ribbon as if she were flying.",
    [("la danza", "dance"), ("saltar", "to leap"), ("la cinta", "the ribbon")], PURPLE, "N",
-   "Escribe tres palabras que describen tu baile.", "Write three words that describe your dancing.", "lines"),
+   "Escribe tres palabras que describan tu baile.", "Write three words that describe your dancing.", "lines"),
  "musica": ("Música y teatro", "Music and theater", "Un violín con su arco, la partitura, un micrófono, dos máscaras y unas zapatillas de punta.",
    "A violin with its bow, sheet music, a microphone, two masks and pointe shoes.",
    [("la máscara", "the mask"), ("el arco", "the bow"), ("las zapatillas de punta", "the pointe shoes")], PINK, "P"),
  "a_amigas": ("Cataleya y sus amigas", "Cataleya and her friends",
-   "Cataleya tiene amigas de muchos lugares y de muchos colores. Son diferentes, pero se divierten juntas.",
-   "Cataleya has friends from many places and many colors. They are different, but they have fun together.",
+   "Cataleya tiene amigas de muchos lugares y culturas. Son diferentes, pero se divierten juntas.",
+   "Cataleya has friends from many places and cultures. They are different, but they have fun together.",
    [("la amiga", "the friend"), ("juntas", "together"), ("sonreír", "to smile")], PINK, "N",
    "Escribe una cosa que te gusta de tus amigas.", "Write one thing you like about your friends.", "lines"),
  "a_aeropuerto": ("Rumbo a Barcelona", "Off to Barcelona",
    "Las amigas van al aeropuerto con sus maletas y sus pasaportes. ¡Vamos de viaje!",
-   "The friends go to the airport with their suitcases and passports. Let's go on a trip!",
+   "The friends go to the airport with their suitcases and passports. We're going on a trip!",
    [("el aeropuerto", "the airport"), ("la maleta", "the suitcase"), ("el pasaporte", "the passport")], TEAL, "N",
    "¿Qué llevas tú en tu maleta? Dibújalo.", "What do you pack in your suitcase? Draw it.", "box"),
  "a_barcelona": ("Cataleya en Barcelona", "Cataleya in Barcelona",
@@ -303,8 +303,8 @@ D = {
    "Cataleya takes a selfie in front of the Sagrada Familia, a very famous church in Barcelona.",
    [("la selfi", "the selfie"), ("la iglesia", "the church"), ("famosa", "famous")], GOLD, "N",
    "Dibuja la foto que tú tomarías.", "Draw the photo you would take.", "box"),
- "sagrada": ("La Sagrada Familia", "The Sagrada Familia", "La Sagrada Familia tiene torres muy altas. El arquitecto Antoni Gaudí empezó a construirla hace más de cien años.",
-   "The Sagrada Familia has very tall towers. The architect Antoni Gaudí began building it more than a hundred years ago.",
+ "sagrada": ("La Sagrada Familia", "The Sagrada Familia", "La Sagrada Familia tiene torres muy altas. El arquitecto Antoni Gaudí trabajó en ella durante muchos años.",
+   "The Sagrada Familia has very tall towers. The architect Antoni Gaudí worked on it for many years.",
    [("la torre", "the tower"), ("alta", "tall"), ("el arquitecto", "the architect")], GOLD, "P"),
  "parque_guell": ("El Parque Güell", "Park Güell", "En el Parque Güell hay un lagarto de mosaicos de colores y muchas palmeras. Gaudí también lo diseñó.",
    "In Park Güell there is a lizard made of colorful mosaics and many palm trees. Gaudí designed it too.",
@@ -312,14 +312,14 @@ D = {
  "a_playa": ("Cataleya en la playa", "Cataleya at the beach",
    "Cataleya también visita las playas de la República Dominicana. Lleva una flor de hibisco en el pelo y mira el mar.",
    "Cataleya also visits the beaches of the Dominican Republic. She wears a hibiscus flower in her hair and looks at the sea.",
-   [("la playa", "the beach"), ("la concha", "the seashell"), ("el mar", "the sea")], TEAL, "N",
+   [("la playa", "the beach"), ("la caracola", "the seashell"), ("el mar", "the sea")], TEAL, "N",
    "Dibuja lo que ves en el mar.", "Draw what you see in the sea.", "box"),
  "rd_colonial": ("La Zona Colonial", "The Colonial Zone", "En Santo Domingo, la Zona Colonial tiene calles de piedra, balcones con flores y una iglesia antigua. ¡Y un carro pequeño!",
    "In Santo Domingo, the Colonial Zone has stone streets, balconies with flowers and an old church. And a little car!",
    [("la calle", "the street"), ("el balcón", "the balcony"), ("el carro", "the car", "el coche")], CORAL, "P"),
  "a_merengue": ("Cataleya baila merengue", "Cataleya dances merengue",
-   "El merengue es un baile típico de la República Dominicana. Suena con la tambora y la güira.",
-   "Merengue is a traditional dance of the Dominican Republic. It sounds with the tambora drum and the güira scraper.",
+   "El merengue es un baile típico de la República Dominicana. Se toca con la tambora y la güira.",
+   "Merengue is a traditional dance of the Dominican Republic. It is played with the tambora drum and the güira scraper.",
    [("el merengue", "merengue"), ("la tambora", "the drum"), ("la güira", "the metal scraper")], PINK, "N",
    "Escribe el nombre de un baile que te gusta.", "Write the name of a dance you like.", "lines"),
  "comidas": ("Comidas de dos mundos", "Foods from two worlds", "En España comen paella y tapas. En la República Dominicana comen mangú, mangos y coco.",
@@ -328,7 +328,7 @@ D = {
 }
 CH = {
  1: ("Moda y belleza", "Fashion and beauty", "Cataleya es muy elegante. Le encantan el rosado y el morado.", "Cataleya is very stylish. She loves pink and purple.",
-     [("la moda", "fashion"), ("el estilo", "style"), ("elegante", "stylish"), ("rosado · rosa", "pink (RD · España)"), ("morado", "purple"), ("el color", "color")], PINK),
+     [("la moda", "fashion"), ("el estilo", "style"), ("elegante", "elegant"), ("rosado · rosa", "pink (also: rosa)"), ("morado", "purple"), ("el color", "color")], PINK),
  2: ("Atletismo", "Track and field", "Cataleya corre en el equipo de atletismo. ¡Preparados, listos, ya!", "Cataleya runs on the track team. Ready, set, go!",
      [("correr", "to run"), ("la pista", "the track"), ("la carrera", "the race"), ("el equipo", "the team"), ("rápido", "fast"), ("ganar", "to win")], TEAL),
  3: ("Las artes", "The arts", "Cataleya toca, canta y baila. Es una artista.", "Cataleya plays, sings and dances. She is an artist.",
@@ -471,9 +471,9 @@ def p_story():
     new()
     tag("LA HISTORIA", PURPLE)
     ctext(H - 110, "Tu historia", "DVB", 30, NAVY); ctext(H - 134, "Your story", "DV", 15, GRAY)
-    y = para(0, H - 190, "Cataleya corre rápido, toca el violín, canta, baila y diseña ropa. Tiene amigas de muchos lugares y muchos colores. En este libro viaja con ellas a Barcelona y a la República Dominicana, los lugares de su familia.",
+    y = para(0, H - 190, "Cataleya corre rápido, toca el violín, canta, baila y diseña ropa. Tiene amigas de muchos lugares y culturas. En este libro viaja con ellas a Barcelona y a la República Dominicana, los países de su familia.",
              "DV", 15, 450, center=True, lead=23, rgb=NAVY)
-    y = para(0, y - 6, "Cataleya runs fast, plays the violin, sings, dances and designs clothes. She has friends from many places and many colors. In this book she travels with them to Barcelona and the Dominican Republic, her family's places.",
+    y = para(0, y - 6, "Cataleya runs fast, plays the violin, sings, dances and designs clothes. She has friends from many places and cultures. In this book she travels with them to Barcelona and the Dominican Republic, the countries her family is from.",
              "DV", 11.5, 450, center=True, lead=16, rgb=GRAY)
     y -= 36
     for es, en, rgb in [("En España dicen «coche», «móvil» y «vosotras».", "In Spain they say “coche”, “móvil” and “vosotras”.", PURPLE),
@@ -501,13 +501,13 @@ def p_wordsearch():
 
 def p_colors():
     y = header("DESCUBRE", PINK, "Los colores", "The colors")
-    y = instr(y, "Mira cada color y aprende su nombre. Luego diseña tu look.", "Look at each color and learn its name. Then design your look.")
+    y = instr(y, "Mira cada color y aprende su nombre. Luego diseña tu estilo.", "Look at each color and learn its name. Then design your style.")
     for k, (nm, rgb) in enumerate(SW.items()):
         x = 60 + (k % 3) * 168; yy = y - 56 - (k // 3) * 92
         c.setFillColorRGB(*rgb); c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1); c.roundRect(x, yy, 150, 56, 12, fill=1, stroke=1)
         ctext(yy - 16, nm, "DVB", 14, NAVY, x=x + 75); ctext(yy - 30, SW_EN[nm], "DV", 10, GRAY, x=x + 75)
     top = y - 56 - 2 * 92 - 60
-    ctext(top, "MI LOOK · MY LOOK", "DVB", 13, PINK)
+    ctext(top, "MI ESTILO · MY STYLE", "DVB", 13, PINK)
     c.setStrokeColorRGB(*PINK); c.setLineWidth(3); c.setDash(3, 8); c.setLineCap(1); c.roundRect(70, 70, W - 140, top - 90, 18, fill=0, stroke=1); c.setDash()
 
 MAZE_C = MAZE_R = 16
@@ -542,8 +542,8 @@ def p_math():
         y = y2 - 30
 
 RIDQ = [("Tengo cuatro cuerdas y un arco. Con mis notas suena la música.", "I have four strings and a bow. My notes make music.", "el violín"),
-        ("Estoy en la pista. Los corredores me saltan.", "I am on the track. Runners jump over me.", "la valla"),
-        ("Me pones en los ojos cuando hay mucho sol.", "You put me on your eyes when it is very sunny.", "los lentes / las gafas de sol"),
+        ("Estoy en la pista. Los corredores saltan sobre mí.", "I am on the track. Runners jump over me.", "la valla"),
+        ("Nos pones en los ojos cuando hay mucho sol.", "You wear us over your eyes when it is very sunny.", "los lentes / las gafas de sol"),
         ("Soy una fruta dulce y amarilla. Tengo una semilla grande y crezco en un árbol tropical.", "I am a sweet yellow fruit. I have a big seed and I grow on a tropical tree.", "el mango")]
 def p_riddles():
     y = header("RESUELVE", CORAL, "¿Qué soy?", "What am I?")
@@ -646,7 +646,7 @@ def p_teasers():
 
 CAT = [("Hola", "OH-lah", "hola", "hello"), ("Bon dia", "bohn DEE-ah", "buenos días", "good morning"), ("Bona nit", "BOH-nah neet", "buenas noches", "good night"),
        ("Adéu", "ah-DEH-oo", "adiós", "goodbye"), ("Si us plau", "see oos plow", "por favor", "please"), ("Gràcies", "GRAH-see-ahs", "gracias", "thank you"),
-       ("Perdó", "pehr-DOH", "perdón", "sorry / excuse me"), ("On és el lavabo?", "ohn ehs ehl lah-VAH-boo", "¿Dónde está el lavabo?", "Where is the bathroom?"),
+       ("Perdó", "pehr-DOH", "perdón", "sorry / excuse me"), ("On és el lavabo?", "ohn ehs ehl lah-VAH-boo", "¿Dónde está el baño?", "Where is the bathroom?"),
        ("Quant costa?", "kwahnt KOHS-tah", "¿Cuánto cuesta?", "How much is it?"), ("Ajuda!", "ah-ZHOO-dah", "¡Ayuda!", "Help!")]
 def p_catalan1():
     y = header("SUPERVIVENCIA", TEAL, "Kit de supervivencia", "Survival kit: Catalan", 28)
@@ -672,7 +672,7 @@ def p_catalan2():
     yy = y - 50 - 6 * 62 - 16
     c.setFillColorRGB(*GOLD); c.roundRect(60, yy - 70, W - 120, 84, 14, fill=1, stroke=0)
     ctext(yy - 8, "MISIÓN: di «Bon dia» a alguien hoy.", "DVB", 14, NAVY); ctext(yy - 26, "MISSION: say “Bon dia” to someone today.", "DV", 11, NAVY)
-    ctext(yy - 48, "¡Las agentes secretas siempre saludan con una sonrisa!", "DV", 10.5, NAVY)
+    ctext(yy - 48, "¡Las agentes secretas siempre saludan con una sonrisa!", "DV", 10.5, NAVY); ctext(yy - 62, "Secret agents always greet with a smile!", "DV", 9.5, NAVY)
 
 DOS = [("el carro", "el coche", "car"), ("la guagua", "el autobús", "bus"), ("el celular", "el móvil", "cell phone"), ("la computadora", "el ordenador", "computer"),
        ("los tenis", "las zapatillas", "sneakers"), ("el jugo", "el zumo", "juice"), ("rosado", "rosa", "pink"), ("la cartera", "el bolso", "handbag"),
@@ -691,16 +691,17 @@ def p_dos1():
 def p_dos2():
     y = header("DESCUBRE", PURPLE, "Ustedes y vosotras", "“You all” in two worlds", 26)
     y = instr(y, "Para hablar con varias personas, en España dicen «vosotros» o «vosotras». En la República Dominicana dicen «ustedes».", "To talk to several people, Spain says “vosotros/vosotras”. The Dominican Republic says “ustedes”.")
-    rows = [("RD", "¿Ustedes quieren ir a la playa?", PINK), ("ES", "¿Vosotras queréis ir a la playa?", PURPLE), ("RD", "Ustedes hablan muy bien.", PINK), ("ES", "Vosotras habláis muy bien.", PURPLE)]
-    for k, (t, s, rgb) in enumerate(rows):
+    rows = [("RD", "¿Ustedes quieren ir a la playa?", "Do you all want to go to the beach?", PINK), ("ES", "¿Vosotras queréis ir a la playa?", "Do you all want to go to the beach?", PURPLE),
+            ("RD", "Ustedes hablan muy bien.", "You all speak very well.", PINK), ("ES", "Vosotras habláis muy bien.", "You all speak very well.", PURPLE)]
+    for k, (t, s, en, rgb) in enumerate(rows):
         yy = y - 40 - k * 50
-        c.setFillColorRGB(*rgb); c.roundRect(60, yy - 12, 44, 32, 8, fill=1, stroke=0); ctext(yy, t, "DVB", 12, (1, 1, 1), x=82); text(120, yy, s, "DVB", 13.5, NAVY)
+        c.setFillColorRGB(*rgb); c.roundRect(60, yy - 12, 44, 32, 8, fill=1, stroke=0); ctext(yy, t, "DVB", 12, (1, 1, 1), x=82); text(120, yy + 3, s, "DVB", 13.5, NAVY); text(120, yy - 10, en, "DV", 9.5, GRAY)
     y2 = y - 40 - 4 * 50 - 20
     c.setFillColorRGB(.96, .96, .96); c.roundRect(60, y2 - 150, W - 120, 168, 14, fill=1, stroke=0)
-    ctext(y2 - 12, "En España, la z y la c (con e, i) suenan «th»", "DVB", 13, PURPLE); ctext(y2 - 28, "In Spain, z and c (before e, i) sound like English “th”", "DV", 10.5, GRAY)
+    ctext(y2 - 12, "En gran parte de España, la z y la c (con e, i) suenan «th»", "DVB", 13, PURPLE); ctext(y2 - 28, "In most of Spain, z and c (before e, i) sound like English “th”", "DV", 10.5, GRAY)
     for k, (w, rd, es) in enumerate([("gracias", "GRAH-syahs", "GRAH-thyahs"), ("zapatillas", "sah-pah-TEE-yahs", "thah-pah-TEE-yahs"), ("cinco", "SEEN-koh", "THEEN-koh"), ("danza", "DAHN-sah", "DAHN-thah")]):
         yy = y2 - 56 - k * 26
-        text(90, yy, w, "DVB", 13, NAVY); text(210, yy, "RD: " + rd, "DV", 11.5, PINK); text(390, yy, "España: " + es, "DV", 11.5, PURPLE)
+        text(90, yy, w, "DVB", 13, NAVY); text(200, yy, "RD: " + rd, "DV", 11, PINK); text(365, yy, "España: " + es, "DV", 11, PURPLE)
     ctext(y2 - 190, "¡Elige tu favorita y dila en voz alta!", "DVB", 13, NAVY); ctext(y2 - 207, "Pick your favorite way and say it out loud!", "DV", 10.5, GRAY)
 
 def p_postcard():
@@ -786,12 +787,13 @@ def keys():
 SPAIN = {"el coche": "ehl KOH-cheh", "el bolso": "ehl BOHL-soh", "las gafas de sol": "lahs GAH-fahs deh sohl", "los pendientes": "lohs pehn-dee-EHN-tehs",
          "el pintalabios": "ehl peen-tah-LAH-byohs", "la coleta": "lah koh-LEH-tah", "las zapatillas": "lahs thah-pah-TEE-yahs", "las zapatillas de punta": "lahs thah-pah-TEE-yahs deh POON-tah",
          "la danza": "lah DAHN-thah", "la cinta": "lah THEEN-tah", "el escenario": "ehl ehs-theh-NAH-ryoh", "la ciudad": "lah thyoo-DAHD", "el carro": None}
+RESP = {"el mosaico": "ehl moh-SAH-ee-koh", "el ballet": "ehl bah-LEH", "la caracola": "lah kah-rah-KOH-lah"}
 def guide_rows():
     seen = set(); rows = []
     def add(es, en, es2=None):
         if es in seen: return
         seen.add(es)
-        rd = pronounce.respell(es)
+        rd = RESP.get(es) or pronounce.respell(es)
         if es2:
             rows.append((es, rd, en, "RD")); rows.append((es2, SPAIN.get(es2) or pronounce.respell(es2), en, "ES"))
         elif es in SPAIN and SPAIN[es]:

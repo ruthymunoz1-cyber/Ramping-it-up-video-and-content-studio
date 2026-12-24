@@ -213,10 +213,13 @@ def certificate():
     ctext(110, f"Con cariño, {FROM}", "DV", 18, NAVY)
     end()
 
-def draw_page(es, en):
+def draw_page(es, en, shape=None):
     ctext(725, es, "DVB", 34, RAINBOW[1]); ctext(697, en, "DV", 20, GRAY)
-    c.setStrokeColorRGB(*RAINBOW[1]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
-    c.roundRect(90, 110, W - 180, 540, 20); c.setDash()
+    c.saveState(); c.setStrokeColorRGB(*RAINBOW[1]); c.setLineWidth(10); c.setDash(3, 14); c.setLineCap(1)
+    c.roundRect(90, 110, W - 180, 540, 20); c.restoreState()
+    if shape:
+        import trace_shapes; getattr(trace_shapes, shape)(c)
+        ctext(80, "¡Sigue los puntos con tu lápiz!", "DVB", 18, NAVY); ctext(58, "Trace the dots with your pencil!", "DV", 13, GRAY)
     end()
 
 PORTRAIT = "k_copa"
@@ -312,8 +315,8 @@ import pronounce
 pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINBOW, PRON, per_page=16, row=34)
 while (pages[0] + 6) % 4: draw_page("¡DIBUJA LO QUE QUIERAS!", "Draw whatever you like!")
 colors_page()
-draw_page("¡DIBUJA TU TREN!", "Draw your train!")
-draw_page("¡DIBUJA TU CARRO!", "Draw your car!")
+draw_page("¡DIBUJA TU TREN!", "Draw your train!", "train")
+draw_page("¡DIBUJA TU CARRO!", "Draw your car!", "car")
 photo_frame()
 certificate(); back()
 c.save()
