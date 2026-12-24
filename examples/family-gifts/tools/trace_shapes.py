@@ -63,14 +63,15 @@ def puppy(c):
     c.ellipse(282, 462, 330, 494)                            # nose
     _curve(c, (262, 448), (275, 405), (337, 405), (350, 448))   # big smile
     _closed(c, (292, 425), [(292, 390, 320, 390, 320, 425)])    # tongue
-    p = c.beginPath(); p.moveTo(254, 412); p.curveTo(240, 350, 246, 250, 238, 168); c.drawPath(p, stroke=1, fill=0)   # body left
-    p = c.beginPath(); p.moveTo(358, 412); p.curveTo(372, 350, 366, 250, 374, 168); c.drawPath(p, stroke=1, fill=0)   # body right
-    c.line(306, 330, 306, 170)                                                      # between the front legs
-    for x0 in (234, 312):
-        c.ellipse(x0, 116, x0 + 68, 170); c.line(x0 + 23, 126, x0 + 23, 146); c.line(x0 + 45, 126, x0 + 45, 146)   # front paws
-    c.ellipse(162, 130, 244, 250); c.ellipse(368, 130, 450, 250)                    # round haunches
-    c.ellipse(150, 116, 226, 156); c.ellipse(386, 116, 462, 156)                    # hind paws
-    _curve(c, (176, 250), (120, 250), (110, 330), (150, 360))                # curly tail (left)
+    for sx in (1, -1):                                                              # one side, then its mirror image
+        X = lambda x: 306 + sx * (x - 306)
+        p = c.beginPath(); p.moveTo(X(254), 412); p.curveTo(X(215), 350, X(150), 260, X(160), 190); c.drawPath(p, stroke=1, fill=0)   # body + round haunch
+        p = c.beginPath(); p.moveTo(X(160), 190); p.curveTo(X(165), 150, X(190), 140, X(205), 150); c.drawPath(p, stroke=1, fill=0)
+        c.line(X(276), 330, X(276), 165)                                            # front leg
+        c.ellipse(min(X(248), X(300)), 116, max(X(248), X(300)), 170)               # front paw
+        c.line(X(262), 126, X(262), 146); c.line(X(276), 126, X(276), 146); c.line(X(290), 126, X(290), 146)   # toes
+        c.ellipse(min(X(140), X(214)), 112, max(X(140), X(214)), 152)               # hind paw
+    _curve(c, (432, 250), (500, 255), (520, 330), (470, 360))                       # tail, attached to the side of the body
     c.restoreState()
 
 def princess(c):

@@ -42,17 +42,17 @@ def numbers_page(nums, words, color_i=0):
         ctext(cy - 34, f"{es.upper()}  ·  {en}", "DVB", 16, NAVY, x=W / 2)
     _g["end"]()
 
-def letters_page(letters, color_i=0):
+def letters_page(letters, color_i=0, title="SIGUE LAS LETRAS", sub="Trace the letters"):
     c, W, ctext, NAVY, GRAY, COLS = (_g[k] for k in ("c", "W", "ctext", "NAVY", "GRAY", "COLS"))
-    ctext(728, "SIGUE LAS LETRAS", "DVB", 30, COLS[color_i % len(COLS)]); ctext(702, "Trace the letters", "DV", 18, GRAY)
+    ctext(728, title, "DVB", 30, COLS[color_i % len(COLS)]); ctext(702, sub, "DV", 18, GRAY)
     n = len(letters); slot = 640 / n
     for k, L in enumerate(letters):
         base = 680 - k * slot - slot * 0.62
-        size = 95 if n >= 4 else 120
+        size = 95 if n >= 4 else 104
         up, lo = L.upper(), L.lower()
         items = [up, lo, up, lo, up] if n <= 3 else [up, lo, up, lo]
         ws = [pdfmetrics.stringWidth(s, "DVB", size) for s in items]
-        gap = 34
+        gap = 26
         x = (W - (sum(ws) + gap * (len(ws) - 1))) / 2
         for i, (s, w) in enumerate(zip(items, ws)):
             _dotted_text(x, base, s, size, (.2, .2, .2) if i < 2 else (.28, .28, .28), 5 if i < 2 else 8)

@@ -261,7 +261,7 @@ for i, (f, es, en, n) in enumerate(ITEMS):
 draw_page("¡DIBUJA UN PERRITO!", "Draw a puppy!", "puppy")
 draw_page("¡DIBUJA UNA PRINCESA!", "Draw a princess!", "princess")
 tp.numbers_page([1, 2, 3], NUMW[:3], 0); tp.numbers_page([4, 5], NUMW[3:], 3)
-tp.letters_page("LAI", 1); tp.alphabet_chart()
+tp.letters_page("LAI", 1, "LAS LETRAS DE LAILA", "The letters in LAILA:  L - A - I - L - A"); tp.alphabet_chart()
 import pronounce
 pronounce.guide_pages(c, lambda: None, end, ctext, None, W, H, NAVY, GRAY, RAINBOW, PRON, per_page=16, row=34)
 while (pages[0] + 4) % 4: draw_page("¡DIBUJA LO QUE QUIERAS!", "Draw whatever you like!")
