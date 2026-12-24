@@ -90,14 +90,17 @@ def flower(c):
     c.restoreState()
 
 def dog(c):
-    c.saveState(); _fit(c, 300, 340, .82, 20); _style(c)
+    c.saveState(); _fit(c, 300, 340, .8, 10); _style(c)
     c.ellipse(130, 280, 390, 410)                                   # body
-    c.circle(400, 450, 58)                                          # head (overlaps the body, so it has a neck)
+    c.line(374, 452, 334, 402); c.line(452, 442, 394, 372)          # neck, joining the head to the body
+    c.saveState(); c.translate(12, 40)                              # head sits up on the neck
+    c.circle(400, 450, 58)                                          # head
     c.ellipse(432, 396, 522, 450)                                   # snout
     c.circle(514, 427, 9)                                           # nose
     c.circle(415, 468, 7)                                           # eye
     _curve(c, (452, 403), (467, 391), (492, 391), (507, 403))       # smile
-    _closed(c, (372, 495), [(335, 485, 328, 420, 362, 400), (392, 410, 405, 460, 372, 495)])   # floppy ear
+    _closed(c, (376, 500), [(310, 498, 292, 392, 346, 362), (396, 392, 416, 462, 376, 500)])   # big flappy ear
+    c.restoreState()
     for x, y0 in ((160, 302), (215, 286), (300, 286), (352, 299)):
         c.line(x, y0, x, 190); c.line(x + 32, y0, x + 32, 190)      # legs (two lines each)
         c.ellipse(x - 8, 160, x + 40, 194)                          # paws
