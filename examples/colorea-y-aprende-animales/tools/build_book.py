@@ -294,25 +294,27 @@ def howto_page(c):
     for t, en, es in steps:
         c.setFont("DVB", 20); c.setFillColorRGB(0, .5, .5); c.drawString(70, y, t)
         c.setFont("DV", 14); c.setFillColorRGB(0, 0, 0); c.drawString(90, y - 24, es)
-        c.setFont("DV", 12); c.setFillColorRGB(.35, .35, .35); c.drawString(90, y - 44, en); y -= 95
+        c.setFont("DV", 12); c.setFillColorRGB(.35, .35, .35); c.drawString(90, y - 44, en); y -= 78
     c.setFillColorRGB(0, 0, 0)
     c.setFont("DV", 12)
     tips = ["Los pasatiempos empiezan fáciles y se vuelven un poco más difíciles. Tómate tu tiempo y disfruta.",
             "The puzzles start easy and get a little harder. Take your time and enjoy.",
             "Escribe sin acentos en las sopas de letras y los crucigramas; la ñ se escribe como n.",
             "Write without accents in the word searches and crosswords; ñ is written as n.",
+            "Recomendamos lápices de colores o crayones: las páginas se imprimen por ambos lados y los marcadores pueden traspasar el papel.",
+            "We recommend colored pencils or crayons: pages are printed on both sides, and markers can show through.",
             "Las respuestas están al final del libro."]
-    y = 235
-    def wrap(t, maxw=470):
+    y = 318
+    def wrap(t, maxw=480):
         out, cur = [], ""
         for wd in t.split():
-            if pdfmetrics.stringWidth((cur + " " + wd).strip(), "DV", 13) > maxw: out.append(cur); cur = wd
+            if pdfmetrics.stringWidth((cur + " " + wd).strip(), "DV", 11.5) > maxw: out.append(cur); cur = wd
             else: cur = (cur + " " + wd).strip()
         return out + [cur]
     for i, t in enumerate(tips):
-        c.setFillColorRGB(*(.35, .35, .35) if i % 2 else (0, 0, 0)); c.setFont("DV", 13)
-        for ln in wrap(t): c.drawString(70, y, ln); y -= 19
-        y -= 6
+        c.setFillColorRGB(*(.35, .35, .35) if i % 2 else (0, 0, 0)); c.setFont("DV", 11.5)
+        for ln in wrap(t): c.drawString(70, y, ln); y -= 16
+        y -= 5
     c.setFillColorRGB(0, 0, 0)
     footer(c)
 
@@ -668,7 +670,7 @@ def build_cover(n_pages, paper_per_page=0.002252):
              ("Palabras y oraciones sencillas en español, con inglés", "Simple Spanish words and sentences, with English"),
              ("5 sopas de letras y 5 crucigramas", "5 word searches and 5 crosswords that grow in difficulty"),
              ("Pasatiempos: letras desordenadas, memoria y más", "Puzzles: unscramble, memory and more"),
-             ("Dibujos grandes y páginas impresas por ambos lados", "Large illustrations, printed on both sides")]
+             ("Dibujos grandes, impresos por ambos lados: ideales para lápices y crayones", "Large illustrations printed on both sides: best with colored pencils or crayons")]
     y = 620
     for es, en in items:
         c.setFillColorRGB(*gold); c.circle(backX + 60, y + 4, 3.5, stroke=0, fill=1)

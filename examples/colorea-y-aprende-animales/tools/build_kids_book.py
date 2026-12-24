@@ -447,6 +447,14 @@ def build_cover(n_pages, ppp=0.002252):
     bb.ctext(c, "Edición para niños · Edades 6 a 8", cx, 600, "DVB", 15, cream)
     bb.ctext(c, "Color and Learn Spanish: Animals · Kids' Edition", cx, 581, "DV", 11.5, cream)
     bb.ctext(c, "40 dibujos para colorear · juegos · guía de pronunciación", cx, 564, "DV", 10.5, gold)
+    # marker-safe seal (pictures on one side, blank back)
+    sx, sy = frontX + 612 - 80, 96
+    c.setFillColorRGB(*gold); c.circle(sx, sy, 62, stroke=0, fill=1)
+    c.setStrokeColorRGB(*navy); c.setLineWidth(1.6); c.circle(sx, sy, 56, stroke=1, fill=0)
+    bb.ctext(c, "MARKER-SAFE", sx, sy + 14, "DVB", 10.5, navy)
+    bb.ctext(c, "Seguro para", sx, sy - 2, "DV", 8.5, navy)
+    bb.ctext(c, "marcadores", sx, sy - 12, "DV", 8.5, navy)
+    bb.ctext(c, "back page blank", sx, sy - 28, "DV", 7.5, navy)
     if n_pages > 79:
         c.saveState(); c.translate(spineX + spine / 2 - 4, th - 40); c.rotate(-90)
         c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales (niños)")
