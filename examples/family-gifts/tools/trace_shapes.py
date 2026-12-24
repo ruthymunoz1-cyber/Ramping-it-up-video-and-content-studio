@@ -54,21 +54,23 @@ def _closed(c, a, segs):
     p.close(); c.drawPath(p, stroke=1, fill=0)
 
 def puppy(c):
-    c.saveState(); _fit(c, 306, 345, .9, 36); _style(c)
-    c.circle(306, 500, 80)                                   # head
-    _closed(c, (236, 548), [(165, 560, 150, 440, 200, 410), (238, 420, 252, 470, 248, 505)])      # left ear
-    _closed(c, (376, 548), [(447, 560, 462, 440, 412, 410), (374, 420, 360, 470, 364, 505)])      # right ear
-    c.circle(278, 520, 9); c.circle(334, 520, 9)             # eyes
-    c.ellipse(268, 450, 344, 502)                            # muzzle
-    c.ellipse(292, 482, 320, 500)                            # nose
-    c.line(306, 482, 306, 468); _curve(c, (306, 468), (300, 458), (288, 458), (282, 466)); _curve(c, (306, 468), (312, 458), (324, 458), (330, 466))   # mouth
-    _curve(c, (246, 432), (280, 410), (332, 410), (366, 432)); c.circle(306, 402, 10)   # collar + tag
-    c.ellipse(228, 178, 384, 432)                            # body
-    c.roundRect(260, 150, 36, 200, 18); c.roundRect(316, 150, 36, 200, 18)   # front legs
-    for x0 in (246, 308):
-        c.ellipse(x0, 124, x0 + 58, 170); c.line(x0 + 19, 136, x0 + 19, 152); c.line(x0 + 39, 136, x0 + 39, 152)   # front paws + toes
-    c.ellipse(168, 128, 232, 168); c.ellipse(380, 128, 444, 168)             # hind paws (sitting)
-    _curve(c, (386, 240), (440, 250), (462, 300), (446, 350))                # tail
+    c.saveState(); _fit(c, 306, 350, .9, 30); _style(c)
+    c.circle(306, 490, 95)                                   # big round head
+    _closed(c, (232, 560), [(150, 590, 128, 470, 168, 392), (205, 400, 232, 450, 236, 505)])      # left floppy ear
+    _closed(c, (380, 560), [(462, 590, 484, 470, 444, 392), (407, 400, 380, 450, 376, 505)])      # right floppy ear
+    c.circle(268, 510, 13); c.circle(344, 510, 13)           # big eyes
+    c.circle(271, 514, 4); c.circle(347, 514, 4)             # sparkles
+    c.ellipse(282, 462, 330, 494)                            # nose
+    _curve(c, (262, 448), (275, 405), (337, 405), (350, 448))   # big smile
+    _closed(c, (292, 425), [(292, 390, 320, 390, 320, 425)])    # tongue
+    p = c.beginPath(); p.moveTo(254, 412); p.curveTo(240, 350, 246, 250, 238, 168); c.drawPath(p, stroke=1, fill=0)   # body left
+    p = c.beginPath(); p.moveTo(358, 412); p.curveTo(372, 350, 366, 250, 374, 168); c.drawPath(p, stroke=1, fill=0)   # body right
+    c.line(306, 330, 306, 170)                                                      # between the front legs
+    for x0 in (234, 312):
+        c.ellipse(x0, 116, x0 + 68, 170); c.line(x0 + 23, 126, x0 + 23, 146); c.line(x0 + 45, 126, x0 + 45, 146)   # front paws
+    c.ellipse(162, 130, 244, 250); c.ellipse(368, 130, 450, 250)                    # round haunches
+    c.ellipse(150, 116, 226, 156); c.ellipse(386, 116, 462, 156)                    # hind paws
+    _curve(c, (176, 250), (120, 250), (110, 330), (150, 360))                # curly tail (left)
     c.restoreState()
 
 def princess(c):
