@@ -270,9 +270,9 @@ D = {
    "Cataleya plays the violin. She reads the sheet music and the music sounds beautiful.",
    [("el violín", "the violin"), ("la partitura", "the sheet music"), ("la nota", "the note")], PURPLE, "N",
    "Escribe el título de tu canción favorita.", "Write the title of your favorite song.", "lines"),
- "a_ballet": ("Cataleya baila ballet", "Cataleya dances ballet",
-   "Cataleya baila ballet en clase. Se apoya en la barra y mueve los brazos con gracia.",
-   "Cataleya dances ballet in class. She rests on the barre and moves her arms gracefully.",
+ "a_ballet": ("Cataleya y el ballet", "Cataleya and ballet",
+   "Cuando era más pequeña, Cataleya bailaba ballet en clase. Se apoyaba en la barra y movía los brazos con gracia.",
+   "When she was younger, Cataleya danced ballet in class. She rested on the barre and moved her arms gracefully.",
    [("el ballet", "ballet"), ("el tutú", "the tutu"), ("la barra", "the barre")], PINK, "N",
    "Dibuja otra bailarina en el espejo.", "Draw another dancer in the mirror.", "box"),
  "a_teatro": ("Cataleya canta en el teatro", "Cataleya sings at the theater",
@@ -281,8 +281,8 @@ D = {
    [("el escenario", "the stage"), ("el micrófono", "the microphone"), ("el público", "the audience")], CORAL, "N",
    "Dibuja las luces y el telón de tu función.", "Draw the lights and curtain for your show.", "box"),
  "a_danza": ("La danza moderna", "Modern dance",
-   "Cataleya hace danza moderna. Salta y mueve una cinta larga como si volara.",
-   "Cataleya does modern dance. She leaps and moves a long ribbon as if she were flying.",
+   "Cataleya también bailaba danza moderna. Saltaba y movía una cinta larga como si volara.",
+   "Cataleya also did modern dance. She leaped and moved a long ribbon as if she were flying.",
    [("la danza", "dance"), ("saltar", "to leap"), ("la cinta", "the ribbon")], PURPLE, "N",
    "Escribe tres palabras que describan tu baile.", "Write three words that describe your dancing.", "lines"),
  "musica": ("Música y teatro", "Music and theater", "Un violín con su arco, la partitura, un micrófono, dos máscaras y unas zapatillas de punta.",
@@ -331,7 +331,7 @@ CH = {
      [("la moda", "fashion"), ("el estilo", "style"), ("elegante", "elegant"), ("rosado · rosa", "pink (also: rosa)"), ("morado", "purple"), ("el color", "color")], PINK),
  2: ("Atletismo", "Track and field", "Cataleya corre en el equipo de atletismo. ¡Preparados, listos, ya!", "Cataleya runs on the track team. Ready, set, go!",
      [("correr", "to run"), ("la pista", "the track"), ("la carrera", "the race"), ("el equipo", "the team"), ("rápido", "fast"), ("ganar", "to win")], TEAL),
- 3: ("Las artes", "The arts", "Cataleya toca, canta y baila. Es una artista.", "Cataleya plays, sings and dances. She is an artist.",
+ 3: ("Las artes", "The arts", "Cataleya toca, canta y actúa. También bailaba ballet y danza moderna.", "Cataleya plays, sings and acts. She also danced ballet and modern dance.",
      [("tocar", "to play an instrument"), ("cantar", "to sing"), ("bailar", "to dance"), ("el teatro", "the theater"), ("la música", "music"), ("el arte", "art")], PURPLE),
  4: ("Viajera del mundo", "World traveler", "Cataleya y sus amigas viajan a España y a la República Dominicana.", "Cataleya and her friends travel to Spain and the Dominican Republic.",
      [("viajar", "to travel"), ("el viaje", "the trip"), ("el mapa", "the map"), ("el mundo", "the world"), ("el país", "the country"), ("la ciudad", "the city")], GOLD),
@@ -471,9 +471,9 @@ def p_story():
     new()
     tag("LA HISTORIA", PURPLE)
     ctext(H - 110, "Tu historia", "DVB", 30, NAVY); ctext(H - 134, "Your story", "DV", 15, GRAY)
-    y = para(0, H - 190, "Cataleya corre rápido, toca el violín, canta, baila y diseña ropa. Tiene amigas de muchos lugares y culturas. En este libro viaja con ellas a Barcelona y a la República Dominicana, los países de su familia.",
+    y = para(0, H - 190, "Cataleya corre rápido, toca el violín, canta, actúa y diseña ropa. Tiene amigas de muchos lugares y culturas. En este libro viaja con ellas a Barcelona y a la República Dominicana, los países de su familia.",
              "DV", 15, 450, center=True, lead=23, rgb=NAVY)
-    y = para(0, y - 6, "Cataleya runs fast, plays the violin, sings, dances and designs clothes. She has friends from many places and cultures. In this book she travels with them to Barcelona and the Dominican Republic, the countries her family is from.",
+    y = para(0, y - 6, "Cataleya runs fast, plays the violin, sings, acts and designs clothes. She has friends from many places and cultures. In this book she travels with them to Barcelona and the Dominican Republic, the countries her family is from.",
              "DV", 11.5, 450, center=True, lead=16, rgb=GRAY)
     y -= 36
     for es, en, rgb in [("En España dicen «coche», «móvil» y «vosotras».", "In Spain they say “coche”, “móvil” and “vosotras”.", PURPLE),
