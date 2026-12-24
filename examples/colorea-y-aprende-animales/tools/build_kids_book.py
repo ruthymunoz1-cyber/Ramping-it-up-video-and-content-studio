@@ -44,17 +44,17 @@ K = {
  "delfín": ("el delfín", "dolphin", "El delfín salta en el mar.", "The dolphin jumps in the sea.", "dehl-FEEN"),
  "ballena": ("la ballena", "whale", "La ballena nada en el mar.", "The whale swims in the sea.", "bah-YEH-nah"),
  "tiburón": ("el tiburón", "shark", "El tiburón nada en el mar.", "The shark swims in the sea.", "tee-boo-ROHN"),
- "tortuga": ("la tortuga", "tortoise", "La tortuga tiene un caparazón.", "The tortoise has a shell.", "tohr-TOO-gah"),
+ "tortuga": ("la tortuga", "turtle", "La tortuga tiene un caparazón.", "The turtle has a shell.", "tohr-TOO-gah"),
  "cangrejo": ("el cangrejo", "crab", "El cangrejo tiene dos pinzas.", "The crab has two claws.", "kahn-GREH-hoh"),
  "pingüino": ("el pingüino", "penguin", "El pingüino está en el hielo.", "The penguin is on the ice.", "peen-GWEE-noh"),
  "oso": ("el oso", "bear", "El oso come miel.", "The bear eats honey.", "OH-soh"),
  "zorro": ("el zorro", "fox", "El zorro tiene una cola grande.", "The fox has a big tail.", "SOH-rroh"),
- "ardilla": ("la ardilla", "squirrel", "La ardilla come una nuez.", "The squirrel eats a walnut.", "ar-DEE-yah"),
+ "ardilla": ("la ardilla", "squirrel", "La ardilla come una nuez.", "The squirrel eats a walnut.", "ahr-DEE-yah"),
  "búho": ("el búho", "owl", "El búho está en una rama.", "The owl is on a branch.", "BOO-oh"),
  "panda": ("el panda", "panda", "El panda come bambú.", "The panda eats bamboo.", "PAHN-dah"),
  "abeja": ("la abeja", "bee", "La abeja vuela.", "The bee flies.", "ah-BEH-hah"),
  "araña": ("la araña", "spider", "La araña está en su telaraña.", "The spider is on its web.", "ah-RAH-nyah"),
- "caracol": ("el caracol", "snail", "El caracol tiene una concha.", "The snail has a shell.", "kah-rah-KOHL"),
+ "caracol": ("el caracol", "snail", "El caracol lleva su casa.", "The snail carries its house.", "kah-rah-KOHL"),
  "mariposa": ("la mariposa", "butterfly", "La mariposa vuela.", "The butterfly flies.", "mah-ree-POH-sah"),
  "ratón": ("el ratón", "mouse", "El ratón come queso.", "The mouse eats cheese.", "rah-TOHN"),
 }
@@ -116,8 +116,10 @@ def parents_page(c):
      "This book is designed to help children start getting to know Spanish words in a fun way. Each picture has one word and one very short sentence, with the English meaning.",
      "Cómo ayudar: lean la palabra y la oración en voz alta juntos, dejen que el niño coloree y repitan la palabra mientras colorea. No hace falta hablar español; la guía de pronunciación al final del libro les ayuda a decir cada palabra.",
      "How to help: read the word and sentence aloud together, let your child color, and repeat the word while coloring. You do not need to speak Spanish: the pronunciation guide at the end of the book shows how to say each word.",
-     "Las letras y los sonidos del español son parecidos a los del inglés, con algunas diferencias (por ejemplo, la j suena como una h fuerte y la rr se pronuncia vibrando la lengua). La guía lo explica.",
-     "Pasatiempos: al final de cada capítulo hay sopas de letras, crucigramas con dibujos, letras desordenadas y laberintos. Las respuestas están al final.",
+     "Las letras y los sonidos del español son parecidos a los del inglés, con algunas diferencias (por ejemplo, la j suena como la h de «hat» en inglés y la rr se pronuncia vibrando la lengua). La guía lo explica.",
+     "Spanish letters and sounds are similar to English, with a few differences (for example, j sounds like the h in 'hat', and rr is rolled). The guide explains it.",
+     "Juegos: al final de cada capítulo hay sopas de letras, crucigramas con dibujos, letras desordenadas y laberintos. En los juegos escribimos sin acentos y la ñ se escribe como n. Las respuestas están al final.",
+     "Games: at the end of each chapter there are word searches, picture crosswords, unscrambles and mazes. In the games we write without accents and ñ is written as n. The answers are at the end.",
      "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva!"]
     y = 645
     for i, t in enumerate(paras):
@@ -134,7 +136,7 @@ def howto_page(c):
     ctext(c, "How do we use this book?", W / 2, 700, "DV", 14, GREY)
     steps = [("1. Colorea", "Colorea el dibujo con crayones o lápices de colores.", "Color the picture with crayons or colored pencils."),
              ("2. Dilo", "Di la palabra y la oración en voz alta.", "Say the word and the sentence out loud."),
-             ("3. Juega", "Haz los pasatiempos al final de cada capítulo.", "Do the puzzles at the end of each chapter."),
+             ("3. Juega", "Haz los juegos al final de cada capítulo.", "Do the puzzles at the end of each chapter."),
              ("4. Revisa", "¿No sabes cómo se dice? Mira la guía al final.", "Not sure how to say it? Check the guide at the end.")]
     y = 640
     for t, es, en in steps:
@@ -163,6 +165,10 @@ def color_page(ci, n, k):
     return f
 
 # ---------- puzzles ----------
+def al(k):
+    w = K[k][0]
+    return 'al ' + w[3:] if w.startswith('el ') else 'a ' + w
+
 def head(c, title, sub, ci):
     ctext(c, f"{title} · {CHN(ci)}", W / 2, 745, "DVS", fit(f"{title} · {CHN(ci)}", "DVS", 24, 540), NAVY)
     ctext(c, sub, W / 2, 722, "DV", fit(sub, "DV", 12, 540), GREY)
@@ -295,7 +301,7 @@ def maze_page(ci):
     ks = CH[ci][2]; a, b = ks[0], ks[9]
     walls, path = make_maze(MZ_C, MZ_R, ci + 70); ANS.append(("mz", ci, walls, path))
     def f(c):
-        head(c, "Laberinto", f"Ayuda {K[a][0].replace('el ', 'al ')} a encontrar {K[b][0].replace('el ', 'al ')}.   Help the {K[a][1]} find the {K[b][1]}.", ci)
+        head(c, "Laberinto", f"Ayuda {al(a)} a encontrar {al(b)}.   Help the {K[a][1]} find the {K[b][1]}.", ci)
         cell = 36; x0 = (W - cell * MZ_C) / 2; ytop = 690
         draw_maze(c, walls, x0, ytop, cell)
         ctext(c, "↓ empieza aquí", x0 + 36, 695, "DVB", 10, TEAL)
@@ -335,7 +341,7 @@ def guide_pages():
                 c.setFillColorRGB(0, 0, 0); c.setFont("DVB", 11); c.drawString(50, 235, "Cómo leer la guía · How to read the guide")
                 notes = ["Las letras en MAYÚSCULAS son la sílaba que se dice más fuerte.  CAPITAL letters = the stressed syllable.",
                          "ah = a en \"father\" · eh = e en \"bed\" · ee = i en \"see\" · oh = o en \"go\" · oo = u en \"moon\".",
-                         "h en esta guía = la j española: un sonido de h fuerte (hee-RAH-fah = jirafa).  h here = the Spanish j.",
+                         "h en esta guía = la j española: como la h de «hat» (ah-BEH-hah = abeja).  h here = the Spanish j.",
                          "rr = la r vibrante: toca el paladar con la punta de la lengua varias veces (como un motor).  rr = rolled r.",
                          "En español la h escrita no se pronuncia, y la ll suena parecida a la y.  The written h is silent; ll sounds like y.",
                          "Es una guía aproximada: ¡escucha, repite y practica con alguien que hable español!  It is an approximate guide."]
@@ -440,11 +446,11 @@ def build_cover(n_pages, ppp=0.002252):
     bb.ctext(c, "A N I M A L E S", cx, 632, "DVB", 22, gold)
     bb.ctext(c, "Edición para niños · Edades 6 a 8", cx, 600, "DVB", 15, cream)
     bb.ctext(c, "Color and Learn Spanish: Animals · Kids' Edition", cx, 581, "DV", 11.5, cream)
-    bb.ctext(c, "40 dibujos para colorear · pasatiempos · guía de pronunciación", cx, 564, "DV", 10.5, gold)
+    bb.ctext(c, "40 dibujos para colorear · juegos · guía de pronunciación", cx, 564, "DV", 10.5, gold)
     if n_pages > 79:
         c.saveState(); c.translate(spineX + spine / 2 - 4, th - 40); c.rotate(-90)
         c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales (niños)")
-        c.setFillColorRGB(*cream); c.setFont("DV", 7); c.drawString(350, 0, "RAMP LINGUISTIC SOCIETY PUBLISHING"); c.restoreState()
+        bb.brand_text(c, 350, 0, 7, cream); c.restoreState()
     bx = backX + 306
     bb.ctext(c, "Colorea. Aprende. Juega.", bx, 690, "DVS", 28, gold)
     bb.ctext(c, "Color. Learn. Play.", bx, 668, "DV", 13, cream)

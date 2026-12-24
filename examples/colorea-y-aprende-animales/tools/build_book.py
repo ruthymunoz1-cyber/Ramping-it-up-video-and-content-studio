@@ -81,9 +81,9 @@ CH = [
 ]
 assert sum(len(c[2]) for c in CH) == 50 and set(sum([c[2] for c in CH], [])) == set(A)
 CLUES5 = {
- "pez": "Nada en el agua.", "delfín": "Salta sobre las olas. Es muy inteligente.", "ballena": "Es el animal más grande del mar.",
+ "pez": "Vive en el agua y tiene aletas.", "delfín": "Salta sobre las olas. Es muy inteligente.", "ballena": "Es el animal más grande del mar.",
  "tiburón": "Tiene muchos dientes. Nada rápido.", "pulpo": "Tiene ocho brazos.", "cangrejo": "Camina de lado en la playa.",
- "foca": "Juega con una pelota en la nariz.", "pingüino": "Vive en el hielo. No vuela.", "cocodrilo": "Vive en el río. Tiene muchos dientes.",
+ "foca": "Juega con una pelota en la nariz.", "pingüino": "Vive en el hielo. No vuela.", "cocodrilo": "Vive en el río. Tiene la boca muy grande.",
  "serpiente": "No tiene patas. Se arrastra por el suelo.",
 }
 ODD = [  # (four words, odd one, reason)
@@ -287,7 +287,7 @@ def howto_page(c):
     ctext(c, "Cómo usar este libro", W / 2, 720, "DVS", 30, (.1, .15, .3))
     ctext(c, "How to use this book", W / 2, 695, "DV", 14, (.3, .3, .3))
     steps = [("1. Colorea", "Color the picture. Colored pencils or crayons work best.", "Usa lápices de colores o crayones."),
-             ("2. Dilo en voz alta", "Say the word and the sentence out loud, 3 times.", "Di la palabra y la oración en voz alta."),
+             ("2. Dilo en voz alta", "Say the word and the sentence out loud, 3 times.", "Di la palabra y la oración en voz alta, 3 veces."),
              ("3. Escribe", "Cover the word and write it from memory on the line.", "Tapa la palabra y escríbela."),
              ("4. Juega", "Do the puzzles at the end of each chapter.", "Haz los juegos al final de cada capítulo.")]
     y = 640
@@ -299,8 +299,8 @@ def howto_page(c):
     c.setFont("DV", 12)
     tips = ["Los pasatiempos empiezan fáciles y se vuelven un poco más difíciles. Tómate tu tiempo y disfruta.",
             "The puzzles start easy and get a little harder. Take your time and enjoy.",
-            "Escribe sin acentos en las sopas de letras y los crucigramas.",
-            "Write without accents in the word searches and crosswords.",
+            "Escribe sin acentos en las sopas de letras y los crucigramas; la ñ se escribe como n.",
+            "Write without accents in the word searches and crosswords; ñ is written as n.",
             "Las respuestas están al final del libro."]
     y = 235
     def wrap(t, maxw=470):
@@ -622,6 +622,15 @@ def halo(c, s, x, y, font, size, col, haloc=(1, 1, 1), w=3):
     c.setLineWidth(w); c.setStrokeColorRGB(*haloc); c.setFillColorRGB(*haloc); t.textOut(s); c.drawText(t); c.restoreState()
     ctext(c, s, x, y, font, size, col)
 
+def brand_text(c, x, y, size=7, color=(0.96, 0.93, 0.86), font="DV"):
+    """Draws RAMP LINGUISTIC SOCIETY PUBLISHING with the A in RAMP always teal (#00C4C4)."""
+    from reportlab.pdfbase import pdfmetrics
+    parts = [("R", color), ("A", (0, .769, .769)), ("MP LINGUISTIC SOCIETY PUBLISHING", color)]
+    c.setFont(font, size)
+    for t, col in parts:
+        c.setFillColorRGB(*col); c.drawString(x, y, t); x += pdfmetrics.stringWidth(t, font, size)
+
+
 def build_cover(n_pages, paper_per_page=0.002252):
     spine = n_pages * paper_per_page * 72; bleed = 9
     total_w = 2 * 612 + spine + 2 * bleed; total_h = 792 + 2 * bleed
@@ -636,8 +645,8 @@ def build_cover(n_pages, paper_per_page=0.002252):
     fw = 612 + bleed; fh = fw / 0.75
     c.drawImage(ImageReader(buf), frontX, (total_h - fh) / 2, fw, fh)
     cx = frontX + 306
-    ctext(c, "COLOREA Y APRENDE", cx, 740, "DVS", 32, gold)
-    ctext(c, "ESPAÑOL", cx, 692, "DVS", 52, cream)
+    ctext(c, "COLOREA Y APRENDE", cx, 750, "DVS", 32, gold)
+    ctext(c, "ESPAÑOL", cx, 688, "DVS", 52, cream)
     c.setStrokeColorRGB(*gold); c.setLineWidth(1); c.line(cx - 150, 677, cx + 150, 677)
     ctext(c, "A N I M A L E S", cx, 654, "DVB", 22, gold)
     ctext(c, "Color and Learn Spanish: Animals", cx, 636, "DV", 12, cream)
@@ -648,9 +657,9 @@ def build_cover(n_pages, paper_per_page=0.002252):
     ctext(c, "Dibujos grandes · Español fácil · Para adultos", cx, 58, "DV", 11, gold)
     # spine (reads top to bottom, allowed over 79 pages)
     if n_pages > 79:
-        c.saveState(); c.translate(spineX + spine / 2 + 3.2, total_h - 40); c.rotate(-90)
+        c.saveState(); c.translate(spineX + spine / 2 - 4, total_h - 40); c.rotate(-90)
         c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales")
-        c.setFillColorRGB(*cream); c.setFont("DV", 7); c.drawString(350, 0, "RAMP LINGUISTIC SOCIETY PUBLISHING"); c.restoreState()
+        brand_text(c, 350, 0, 7, cream); c.restoreState()
     # back cover text
     bx = backX + 306
     ctext(c, "Colorea. Aprende. Juega.", bx, 690, "DVS", 28, gold)
@@ -658,8 +667,8 @@ def build_cover(n_pages, paper_per_page=0.002252):
     items = [("50 dibujos de animales para colorear", "50 detailed animal pictures to color"),
              ("Palabras y oraciones sencillas en español, con inglés", "Simple Spanish words and sentences, with English"),
              ("5 sopas de letras y 5 crucigramas", "5 word searches and 5 crosswords that grow in difficulty"),
-             ("Retos para la mente: letras desordenadas, memoria y más", "Brain teasers: unscramble, memory and more"),
-             ("Dibujos grandes en páginas impresas por ambos lados", "Large pictures, printed on both sides")]
+             ("Pasatiempos: letras desordenadas, memoria y más", "Puzzles: unscramble, memory and more"),
+             ("Dibujos grandes y páginas impresas por ambos lados", "Large illustrations, printed on both sides")]
     y = 620
     for es, en in items:
         c.setFillColorRGB(*gold); c.circle(backX + 60, y + 4, 3.5, stroke=0, fill=1)
