@@ -32,8 +32,10 @@ ANS = {}
 
 def col(rgb): c.setFillColorRGB(*rgb)
 def ctext(y, s, font="DV", size=12, rgb=(0, 0, 0), x=W / 2):
+    size = max(size, 11)
     c.setFont(font, size); col(rgb); c.drawCentredString(x, y, s)
 def text(x, y, s, font="DV", size=12, rgb=(0, 0, 0)):
+    size = max(size, 11)
     c.setFont(font, size); col(rgb); c.drawString(x, y, s)
 def wrap(s, font, size, width):
     words, lines, cur = s.split(), [], ""
@@ -44,6 +46,7 @@ def wrap(s, font, size, width):
     if cur: lines.append(cur)
     return lines
 def para(x, y, s, font="DV", size=14, width=480, lead=None, rgb=(0, 0, 0), center=False):
+    size = max(size, 11); lead = max(lead, size * 1.2) if lead else lead
     lead = lead or size * 1.35
     for ln in wrap(s, font, size, width):
         c.setFont(font, size); col(rgb)
@@ -53,7 +56,7 @@ def new():
     if pg[0]: c.showPage()
     pg[0] += 1
 def number():
-    c.setFont("DV", 9); col(GRAY); c.drawCentredString(W / 2, 24, str(pg[0]))
+    c.setFont("DV", 11); col(GRAY); c.drawCentredString(W / 2, 22, str(pg[0]))
 def tag(label, rgb):
     w = pdfmetrics.stringWidth(label, "DVB", 11) + 30
     c.setFillColorRGB(*rgb); c.roundRect(48, H - 62, w, 24, 12, fill=1, stroke=0)
@@ -797,7 +800,7 @@ def key_page(n, items):
     y = H - 168
     for label, key in items:
         text(56, y, label, "DVB", 11, NAVY)
-        for a in ANS[key]: y = para(190, y, "• " + a, "DV", 9.5, 370, lead=11.5)
+        for a in ANS[key]: y = para(190, y, "• " + a, "DV", 11, 370, lead=14)
         y -= 4
     return y
 def draw_small_sudoku(y):
@@ -810,10 +813,11 @@ def draw_small_sudoku(y):
 def keys():
     key_page(1, [("Sports Math", "sportsmath"), ("Sports Riddles", "riddles_sports"), ("Sports Word Search", "ws_sports"), ("Money Math", "finance"), ("Cryptogram", "crypto"), ("Number Patterns", "patterns")])
     number()
-    y = key_page(2, [("Restaurant Match", "match"), ("Dinner Logic", "logic"), ("Word Ladders", "ladders"), ("Lateral Thinking", "lateral"), ("Secret Codes", "caesar"),
-                     ("Sopa de letras", "ws_es"), ("Adivinanzas", "riddles_es"), ("Who Says It?", "dos2"), ("Mission 1", "mission0"), ("Mission 2", "mission1"), ("Mission 3", "mission2"), ("Mission 4", "mission3"), ("Vault", "vault")])
+    y = key_page(2, [("Restaurant Match", "match"), ("Dinner Logic", "logic"), ("Word Ladders", "ladders"), ("Lateral Thinking", "lateral"), ("Secret Codes", "caesar")])
     number()
-    new(); tag("ANSWERS", GRAY); ctext(H - 110, "Answer Key · part 3", "DVB", 24, NAVY); ctext(H - 130, "Sudoku and Tee to Green (the maze path)", "DV", 13, GRAY)
+    y = key_page(3, [("Sopa de letras", "ws_es"), ("Adivinanzas", "riddles_es"), ("Who Says It?", "dos2"), ("Mission 1", "mission0"), ("Mission 2", "mission1"), ("Mission 3", "mission2"), ("Mission 4", "mission3"), ("Vault", "vault")])
+    number()
+    new(); tag("ANSWERS", GRAY); ctext(H - 110, "Answer Key · part 4", "DVB", 24, NAVY); ctext(H - 130, "Sudoku and Tee to Green (the maze path)", "DV", 13, GRAY)
     draw_small_sudoku(H - 150)
     cell = 17; draw_maze(MZ, (W - 16 * cell) / 2, 70, cell, MZ_PATH, lw=1.2); number()
 
@@ -855,8 +859,8 @@ def guide():
             if k % 2 == 0: c.setFillColorRGB(.96, .96, .96); c.rect(40, yy - 8, W - 80, 24, fill=1, stroke=0)
             if t: c.setFillColorRGB(*(PINK if t == "RD" else PURPLE)); c.roundRect(46, yy - 4, 24, 15, 7, fill=1, stroke=0); ctext(yy, t, "DVB", 8.5, (1, 1, 1), x=58)
             text(78, yy, es, "DVB", 12 if len(es) < 22 else 10, NAVY)
-            text(268, yy, rs, "DV", 10.5 if len(rs) < 26 else 9, PINK if t != "ES" else PURPLE)
-            text(470, yy, en, "DV", 9.5, GRAY)
+            text(242, yy, rs, "DV", 11, PINK if t != "ES" else PURPLE)
+            text(466, yy, en, "DV", 11, GRAY)
         number()
 
 # ------------------------------------------------------------------ assemble
