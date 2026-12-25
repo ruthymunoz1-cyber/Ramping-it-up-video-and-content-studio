@@ -25,7 +25,7 @@ GRAY = (.4, .4, .4); PURPLE = (.5, .3, .75); GREEN = (.2, .65, .35); BLUE = (.2,
 SPC = (.35, .2, .55)
 
 c = canvas.Canvas(OUT, pagesize=(W, H))
-c.setTitle("The World Is Yours / El mundo es tuyo")
+c.setTitle("The World Is Yours, Chase / El mundo es tuyo, Chase")
 c.setAuthor("RAMP Linguistic Society Publishing")
 pg = [0]
 ANS = {}
@@ -300,8 +300,9 @@ def cover():
     new()
     sc = W / 768; hh = 1024 * sc
     c.drawImage(picture("portada"), 0, H - hh + (hh - H) / 2, W, hh)
-    c.saveState(); c.setFillColorRGB(*NAVY); c.setFillAlpha(.6); c.roundRect(34, H - 200, W - 68, 164, 22, fill=1, stroke=0); c.restoreState()
-    ctext(H - 96, "THE WORLD IS YOURS", "DVB", 38, (1, 1, 1)); ctext(H - 154, "EL MUNDO ES TUYO", "DVB", 38, GOLD)
+    c.saveState(); c.setFillColorRGB(*NAVY); c.setFillAlpha(.6); c.roundRect(34, H - 262, W - 68, 226, 22, fill=1, stroke=0); c.restoreState()
+    ctext(H - 84, "THE WORLD IS YOURS,", "DVB", 36, (1, 1, 1)); ctext(H - 126, "EL MUNDO ES TUYO,", "DVB", 36, GOLD)
+    ctext(H - 216, NAME.upper(), "DVB", 80, (1, 1, 1))
     c.saveState(); c.setFillColorRGB(*NAVY); c.setFillAlpha(.85); c.roundRect(60, 28, W - 120, 56, 28, fill=1, stroke=0); c.restoreState()
     ctext(63, "Color · Think · Travel", "DVB", 16, (1, 1, 1)); ctext(42, "Colorea · Piensa · Viaja", "DVB", 16, (1, 1, 1))
 
