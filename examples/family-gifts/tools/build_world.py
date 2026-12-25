@@ -22,6 +22,7 @@ for n, f in (("DV", "DejaVuSans"), ("DVB", "DejaVuSans-Bold"), ("DVS", "DejaVuSe
 W, H = 612, 792
 NAVY = (0.043, 0.165, 0.29); TEAL = (0, .77, .77); GOLD = (.96, .73, .13); CORAL = (1, .42, .35)
 GRAY = (.4, .4, .4); PURPLE = (.5, .3, .75); GREEN = (.2, .65, .35); BLUE = (.2, .45, .9); PINK = (.93, .32, .62)
+SPC = (.35, .2, .55)
 
 c = canvas.Canvas(OUT, pagesize=(W, H))
 c.setTitle("The World Is Yours / El mundo es tuyo")
@@ -59,11 +60,11 @@ def tag(label, rgb):
     ctext(H - 54, label, "DVB", 11, (1, 1, 1), x=48 + w / 2)
 def header(tg, rgb, en, es, size=30):
     tag(tg, rgb)
-    ctext(H - 110, en, "DVB", size, NAVY); ctext(H - 134, es, "DV", 15, GRAY)
+    ctext(H - 110, en, "DVB", size, NAVY); ctext(H - 136, es, "DVB", 18, PURPLE)
     return H - 160
 def instr(y, en, es):
     y = para(66, y, en, "DVB", 14, 480, rgb=NAVY, center=True)
-    y = para(66, y - 1, es, "DV", 11, 480, rgb=GRAY, center=True)
+    y = para(66, y - 1, es, "DV", 12.5, 480, rgb=SPC, center=True)
     return y - 8
 def dk(rgb): return (.85, .6, 0) if rgb == GOLD else rgb
 def picture(name): return ImageReader(PIC + name + ".jpg")
@@ -189,6 +190,10 @@ D = {
            [("la raqueta", "racket"), ("la pelota", "ball"), ("la red", "net")], GREEN),
  "pista": ("Track and field", "El atletismo", "One lap of an outdoor track is 400 meters. Four laps is almost a mile.", "Una vuelta a la pista mide 400 metros.",
            [("correr", "to run"), ("la meta", "finish line"), ("la valla", "hurdle")], GREEN),
+ "danza": ("Modern dance", "Baile moderno", "Chase used to be a modern dancer. Dance builds balance, strength and creativity, and the stage lights make it magic.", "Chase bailaba danza moderna. El baile da equilibrio, fuerza y creatividad.",
+           [("el baile", "dance"), ("el escenario", "stage"), ("saltar", "to leap")], GREEN),
+ "a_nino": ("Road trip to St. Augustine", "Viaje en carro a San Agustín", "Chase was only 3 or 4 on our first road trip to St. Augustine. We saw the lighthouse and ate ice cream!", "Chase tenía solo 3 o 4 años en nuestro primer viaje a San Agustín.",
+            [("el viaje", "trip"), ("el helado", "ice cream"), ("el faro", "lighthouse")], PURPLE),
  "baloncesto": ("Basketball memories", "Recuerdos de baloncesto", "Basketball was invented in 1891 by James Naismith, who first used peach baskets.", "El baloncesto se inventó en 1891.",
                 [("el balón", "ball"), ("el aro", "hoop"), ("la canasta", "basket")], GREEN),
  "equipo": ("Game-day gear", "El equipo deportivo", "Good gear helps, but good habits win games.", "El buen equipo ayuda, pero los buenos hábitos ganan.",
@@ -249,15 +254,15 @@ def word_box(x, w, es, en, es2=None):
 def picture_page(name):
     en, es, fen, fes, words, rgb = D[name]
     new()
-    ctext(H - 44, en, "DVB", 22 if len(en) < 28 else 18, NAVY); ctext(H - 63, es, "DV", 12, GRAY)
+    ctext(H - 42, en, "DVB", 22 if len(en) < 28 else 18, NAVY); ctext(H - 64, es, "DVB", 16 if len(es) < 28 else 14, PURPLE)
     c.drawImage(picture(name), 101, 158, 410, 547)
     y = para(0, 142, fen, "DV", 11, 480, center=True, lead=13, rgb=NAVY)
-    para(0, 113, fes, "DV", 9.5, 480, center=True, lead=11.5, rgb=GRAY)
+    para(0, 112, fes, "DV", 11, 480, center=True, lead=13, rgb=SPC)
     for k, wd in enumerate(words): word_box(50 + k * 175, 166, *wd)
     number()
 
-CH = {1: ("Sports", "Deportes", "Golf, tennis, track and basketball: the games that shaped you. Color them, then give your brain a workout.",
-          "Golf, tenis, atletismo y baloncesto: los deportes que te formaron. Coloréalos y ejercita tu mente.",
+CH = {1: ("Sports and Dance", "Deporte y baile", "Golf, tennis, track, basketball and the stage: the moves that shaped you. Color them, then give your brain a workout.",
+          "Golf, tenis, atletismo, baloncesto y el escenario: los movimientos que te formaron. Coloréalos y ejercita tu mente.",
           [("el deporte", "sport"), ("ganar", "to win"), ("el equipo", "team"), ("el reto", "challenge")], GREEN),
       2: ("Money and Mind", "Dinero y mente", "Numbers, markets and smart choices. Color a little, then solve a few puzzles that reward sharp thinking.",
           "Números, mercados y decisiones inteligentes. Colorea un poco y resuelve acertijos.",
@@ -268,6 +273,9 @@ CH = {1: ("Sports", "Deportes", "Golf, tennis, track and basketball: the games t
       4: ("Adventures with Lita", "Aventuras con Lita", "St. Augustine, Paris, the snowy mountains of Spain. Some of the best trips are the ones we take together.",
           "San Agustín, París y las montañas nevadas de España. Los mejores viajes son los que hacemos juntos.",
           [("el viaje", "trip"), ("el recuerdo", "memory"), ("juntos", "together"), ("la abuela", "grandmother")], PURPLE),
+      6: ("Secret Missions", "Misiones secretas", "Agent Chase, your mission is waiting! Crack four clues, open the vault and find what Lita hid for you.",
+          "Agente Chase, ¡tu misión te espera! Descifra cuatro pistas, abre la caja fuerte y encuentra lo que Lita escondió para ti.",
+          [("la misión", "mission"), ("la pista", "clue"), ("el tesoro", "treasure"), ("la clave", "password")], CORAL),
       5: ("The World Is Yours", "El mundo es tuyo", "Santo Domingo, Machu Picchu, Tokyo, Rio, New York. Color the places on your list, then crack the codes.",
           "Santo Domingo, Machu Picchu, Tokio, Río, Nueva York. Colorea los lugares de tu lista y descifra los códigos.",
           [("viajar", "to travel"), ("descubrir", "to discover"), ("el mundo", "world"), ("la aventura", "adventure")], TEAL)}
@@ -278,9 +286,9 @@ def chapter_opener(n):
     c.setFillColorRGB(*rgb); c.rect(0, H - 330, W, 330, fill=1, stroke=0)
     c.setFillColorRGB(1, 1, 1); c.circle(W / 2, H - 110, 52, fill=1, stroke=0)
     ctext(H - 128, str(n), "DVB", 52, rgb)
-    ctext(H - 232, en, "DVB", 40 if len(en) < 14 else 32, (1, 1, 1)); ctext(H - 262, es, "DV", 20, (1, 1, 1))
+    ctext(H - 226, en, "DVB", 36 if len(en) < 14 else 30, (1, 1, 1)); ctext(H - 266, es, "DVB", 36 if len(es) < 14 else 30, (1, 1, 1))
     para(0, H - 390, ien, "DVB", 16, 440, center=True, rgb=NAVY, lead=23)
-    para(0, H - 480, ies, "DV", 12.5, 440, center=True, rgb=GRAY, lead=18)
+    para(0, H - 480, ies, "DV", 14, 440, center=True, rgb=SPC, lead=20)
     for k, (e, w) in enumerate(words):
         x = 78 + (k % 2) * 245; yy = H - 600 - (k // 2) * 80
         c.setFillColorRGB(.96, .96, .96); c.roundRect(x, yy - 20, 228, 62, 12, fill=1, stroke=0)
@@ -292,26 +300,25 @@ def cover():
     new()
     sc = W / 768; hh = 1024 * sc
     c.drawImage(picture("portada"), 0, H - hh + (hh - H) / 2, W, hh)
-    c.saveState(); c.setFillColorRGB(*NAVY); c.setFillAlpha(.6); c.roundRect(34, H - 232, W - 68, 196, 22, fill=1, stroke=0); c.restoreState()
-    ctext(H - 100, "THE WORLD", "DVB", 54, (1, 1, 1)); ctext(H - 160, "IS YOURS", "DVB", 54, GOLD)
-    ctext(H - 204, "El mundo es tuyo", "DV", 24, (1, 1, 1))
+    c.saveState(); c.setFillColorRGB(*NAVY); c.setFillAlpha(.6); c.roundRect(34, H - 200, W - 68, 164, 22, fill=1, stroke=0); c.restoreState()
+    ctext(H - 96, "THE WORLD IS YOURS", "DVB", 38, (1, 1, 1)); ctext(H - 154, "EL MUNDO ES TUYO", "DVB", 38, GOLD)
     c.saveState(); c.setFillColorRGB(*NAVY); c.setFillAlpha(.85); c.roundRect(60, 28, W - 120, 56, 28, fill=1, stroke=0); c.restoreState()
-    ctext(63, "Color · Think · Travel", "DVB", 16, (1, 1, 1)); ctext(42, "Colorea · Piensa · Viaja", "DV", 11, (1, 1, 1))
+    ctext(63, "Color · Think · Travel", "DVB", 16, (1, 1, 1)); ctext(42, "Colorea · Piensa · Viaja", "DVB", 16, (1, 1, 1))
 
 def welcome():
     new()
-    ctext(H - 120, f"Hello, {NAME}!", "DVB", 46, NAVY); ctext(H - 154, f"¡Hola, {NAME}!", "DV", 22, GRAY)
+    ctext(H - 120, f"Hello, {NAME}!", "DVB", 46, NAVY); ctext(H - 160, f"¡Hola, {NAME}!", "DVB", 46, PURPLE)
     y = para(0, H - 225, "This book is just for you. Color when you need a break. Solve a puzzle when you want a challenge. Dream about the next place on your list.",
              "DV", 15.5, 450, center=True, lead=23)
     y = para(0, y - 4, "Este libro es solo para ti. Colorea cuando necesites un descanso, resuelve un acertijo cuando quieras un reto y sueña con tu próximo destino.",
-             "DV", 11.5, 450, center=True, rgb=GRAY, lead=17)
+             "DV", 15.5, 450, center=True, rgb=SPC, lead=23)
     for i, (lab, es, rgb) in enumerate([("COLOR", "colorea", PINK), ("THINK", "piensa", PURPLE), ("TRAVEL", "viaja", GOLD), ("REST", "descansa", TEAL)]):
         x = 90 + i * 144
         c.setFillColorRGB(*rgb); c.circle(x, y - 66, 34, fill=1, stroke=0)
         ctext(y - 76, lab[0], "DVB", 30, (1, 1, 1), x=x); ctext(y - 122, lab, "DVB", 12, NAVY, x=x); ctext(y - 137, es, "DV", 10.5, GRAY, x=x)
     ctext(210, "This book belongs to / Este libro es de:", "DV", 12, GRAY)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(1.5); c.line(150, 170, W - 150, 170)
-    ctext(122, f"With love, {FROM}", "DVB", 20, PINK); ctext(100, "Con cariño, Lita", "DV", 12, GRAY)
+    ctext(122, f"With love, {FROM}", "DVB", 20, PINK); ctext(98, "Con cariño, Lita", "DVB", 20, PURPLE)
     number()
 
 def p_portrait():
@@ -585,10 +592,76 @@ def p_dos2():
         text(130, yy, f"{k + 1}.  {w}", "DVB", 16, NAVY); line_ans(400, yy - 4, 80)
     ANS["dos2"] = [f"{w} = {a}" for w, a in DOSQ]; number()
 
+MIS = [("MISSION 1 · MISIÓN 1", "The Striped Tower", "La torre de rayas",
+        "I stand beside the sea with a light that spins at night. I am painted with black and white spirals, and I guide ships safely home. What am I?",
+        "Estoy junto al mar con una luz que gira de noche. Tengo rayas en espiral y guío a los barcos a casa. ¿Qué soy? (answer in English / responde en inglés)", "LIGHTHOUSE", "L"),
+       ("MISSION 2 · MISIÓN 2", "Surrounded by Water", "Rodeada de agua",
+        "I am surrounded by water on every side. I have beaches and palm trees, and Santo Domingo is on one of me. What am I? (answer in Spanish)",
+        "Estoy rodeada de agua por todas partes. Tengo playas y palmeras, y Santo Domingo está en una de mí. ¿Qué soy? (responde en español)", "ISLA", "I"),
+       ("MISSION 3 · MISIÓN 3", "Scrambled Postcard", "Postal revuelta",
+        "Unscramble the letters to find what Chase loves to do around the world:   R A V E T L",
+        "Ordena las letras para descubrir lo que a Chase le encanta hacer por el mundo (en inglés).", "TRAVEL", "T"),
+       ("MISSION 4 · MISIÓN 4", "The Last Clue", "La última pista",
+        "Unscramble these letters to form a Spanish word (what you live in this book!):   T U N A V E R A",
+        "Ordena las letras para formar una palabra en español (¡lo que vives en este libro!).", "AVENTURA", "A")]
+assert sorted("RAVETL") == sorted("TRAVEL") and sorted("TUNAVERA") == sorted("AVENTURA")
+def p_mission_brief():
+    new(); y = header("SECRET MISSION · MISIÓN SECRETA", CORAL, "The Golden Compass", "La brújula dorada", 30)
+    y = instr(y, "Lita hid the Golden Compass in a vault. The vault opens with a four-letter password. Solve four missions: each gives you one letter.",
+              "Lita escondió la brújula dorada en una caja fuerte. Se abre con una clave de cuatro letras. Cada misión te da una letra.")
+    x0, y0, w, h = 70, 100, 470, y - 20 - 100
+    c.setStrokeColorRGB(*NAVY); c.setLineWidth(3); c.roundRect(x0, y0, w, h, 14, fill=0, stroke=1)
+    pts = [(x0 + 90, y0 + 80), (x0 + 210, y0 + 170), (x0 + 340, y0 + 120), (x0 + 400, y0 + h - 90)]
+    labs = ["Lighthouse / Faro", "Island / Isla", "Travel / Viaje", "Adventure / Aventura"]
+    c.setStrokeColorRGB(*CORAL); c.setLineWidth(3); c.setDash(6, 6)
+    for a, b in zip(pts, pts[1:]): c.line(*a, *b)
+    vx, vy = x0 + 100, y0 + h - 80
+    c.line(*pts[-1], vx, vy); c.setDash()
+    for k, ((px, py), lab) in enumerate(zip(pts, labs)):
+        c.setStrokeColorRGB(*NAVY); c.setLineWidth(2.5); c.circle(px, py, 20, fill=0, stroke=1); ctext(py - 6, str(k + 1), "DVB", 18, NAVY, x=px)
+        ctext(py - 38, lab, "DVB", 10.5, PURPLE, x=px)
+    cx, cy = x0 + w - 70, y0 + 70
+    c.setStrokeColorRGB(*NAVY); c.setLineWidth(2); c.circle(cx, cy, 34, fill=0, stroke=1)
+    for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)): c.line(cx, cy, cx + dx * 34, cy + dy * 34)
+    ctext(cy + 40, "N", "DVB", 11, NAVY, x=cx)
+    c.setStrokeColorRGB(*CORAL); c.setLineWidth(5)
+    c.line(vx - 16, vy - 16, vx + 16, vy + 16); c.line(vx - 16, vy + 16, vx + 16, vy - 16); ctext(vy - 36, "VAULT / CAJA FUERTE", "DVB", 10.5, CORAL, x=vx)
+    ctext(y0 - 20, "Color the map, then follow the dotted trail! / ¡Colorea el mapa y sigue el camino punteado!", "DV", 10.5, GRAY)
+    number()
+def p_mission(k):
+    tg, en, es, q1, q2, ans, letter = MIS[k]
+    new(); y = header(tg, CORAL, en, es, 30)
+    y -= 10
+    c.setFillColorRGB(.97, .95, .9); c.roundRect(60, y - 200, W - 120, 210, 16, fill=1, stroke=0)
+    para(0, y - 28, q1, "DVB", 14.5, 440, center=True, lead=21, rgb=NAVY)
+    para(0, y - 120, q2, "DV", 13, 440, center=True, lead=19, rgb=(.35, .2, .55))
+    y -= 262
+    ctext(y, "Your answer / Tu respuesta:", "DVB", 14, NAVY); line_ans(150, y - 40, W - 300)
+    ctext(y - 100, "The FIRST letter of your answer goes in the vault.", "DV", 13, NAVY)
+    ctext(y - 120, "La PRIMERA letra de tu respuesta va en la caja fuerte.", "DV", 13, PURPLE)
+    c.setStrokeColorRGB(*CORAL); c.setLineWidth(3); c.roundRect(W / 2 - 40, y - 240, 80, 80, 12, fill=0, stroke=1)
+    ctext(y - 270, "Letter %d / Letra %d" % (k + 1, k + 1), "DVB", 12, CORAL)
+    ANS["mission%d" % k] = ["%s -> letter %s" % (ans, letter)]; number()
+def p_vault():
+    new(); y = header("SECRET MISSION · MISIÓN SECRETA", CORAL, "The Vault", "La caja fuerte", 32)
+    y = instr(y, "Write your four letters in order to open the vault.", "Escribe tus cuatro letras en orden para abrir la caja fuerte.")
+    cx, cy = W / 2, y - 190
+    c.setStrokeColorRGB(*NAVY); c.setLineWidth(5); c.roundRect(cx - 190, cy - 160, 380, 330, 24, fill=0, stroke=1)
+    c.setLineWidth(2); c.circle(cx + 120, cy + 100, 26, fill=0, stroke=1); c.circle(cx + 120, cy + 100, 8, fill=0, stroke=1)
+    for k in range(4):
+        bx = cx - 140 + k * 72; c.setStrokeColorRGB(*CORAL); c.setLineWidth(3); c.roundRect(bx, cy - 20, 60, 70, 10, fill=0, stroke=1)
+        ctext(cy - 52, str(k + 1), "DVB", 12, GRAY, x=bx + 30)
+    para(0, cy - 100, "When the vault opens, the Golden Compass points to your next adventure!", "DVB", 12.5, 340, center=True, lead=17, rgb=NAVY)
+    para(0, cy - 140, "¡Cuando se abra, la brújula dorada te señalará tu próxima aventura!", "DV", 12, 340, center=True, lead=16, rgb=(.35, .2, .55))
+    ctext(150, "A note from Lita is waiting inside / Adentro te espera una nota de Lita:", "DV", 11.5, GRAY)
+    c.setStrokeColorRGB(.6, .6, .6); c.setLineWidth(1.2)
+    for k in range(3): c.line(90, 120 - k * 28, W - 90, 120 - k * 28)
+    ANS["vault"] = ["LITA (L: LIGHTHOUSE, I: ISLA, T: TRAVEL, A: AVENTURA)"]; number()
+
 # ------------------------------------------------------------------ calm, goals, mementos
 def p_calm():
     new(); tag("TAKE FIVE", TEAL)
-    ctext(H - 110, "A Little Pause", "DVB", 30, NAVY); ctext(H - 134, "Una pequeña pausa", "DV", 15, GRAY)
+    ctext(H - 110, "A Little Pause", "DVB", 30, NAVY); ctext(H - 136, "Una pequeña pausa", "DVB", 18, PURPLE)
     para(0, H - 178, "Trace the square with your finger. Breathe in for 4, hold for 4, breathe out for 4, hold for 4. Do it a few times, then pick up a pencil and color.", "DV", 13, 440, center=True, lead=19, rgb=NAVY)
     para(0, H - 250, "Traza el cuadrado con el dedo. Inhala 4, sostén 4, exhala 4, sostén 4. Repite y luego colorea.", "DV", 10.5, 440, center=True, lead=15, rgb=GRAY)
     x0, y0, s = 171, 170, 270
@@ -625,18 +698,18 @@ def p_certificate():
     new()
     c.setStrokeColorRGB(*GOLD); c.setLineWidth(8); c.rect(36, 36, W - 72, H - 72, fill=0, stroke=1)
     c.setStrokeColorRGB(*TEAL); c.setLineWidth(2); c.rect(50, 50, W - 100, H - 100, fill=0, stroke=1)
-    ctext(H - 140, "CERTIFICATE", "DVB", 38, TEAL); ctext(H - 176, "OF WORLD EXPLORER", "DVB", 26, NAVY); ctext(H - 204, "Certificado de explorador del mundo", "DV", 15, GRAY)
+    ctext(H - 140, "CERTIFICATE", "DVB", 38, TEAL); ctext(H - 176, "OF WORLD EXPLORER", "DVB", 26, NAVY); ctext(H - 206, "CERTIFICADO DE EXPLORADOR DEL MUNDO", "DVB", 17, PURPLE)
     ctext(H - 300, "This certificate is awarded to / Este certificado es para", "DV", 13, GRAY)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(2); c.line(130, H - 384, W - 130, H - 384)
     ctext(H - 376, NAME, "DVB", 58, TEAL)
     para(0, H - 440, "for competing, working hard, thinking big, traveling far and solving challenges in two languages.", "DV", 15, 410, center=True, lead=22, rgb=NAVY)
-    para(0, H - 500, "por competir, esforzarse, pensar en grande, viajar lejos y resolver retos en dos idiomas.", "DV", 11.5, 410, center=True, lead=16, rgb=GRAY)
-    ctext(200, f"With love, {FROM}", "DVB", 17, NAVY); c.setStrokeColorRGB(*NAVY); c.line(190, 192, W - 190, 192); ctext(172, "Con cariño, Lita", "DV", 11, GRAY)
+    para(0, H - 505, "por competir, esforzarse, pensar en grande, viajar lejos y resolver retos en dos idiomas.", "DV", 15, 410, center=True, lead=22, rgb=SPC)
+    ctext(200, f"With love, {FROM}", "DVB", 17, NAVY); c.setStrokeColorRGB(*NAVY); c.line(190, 192, W - 190, 192); ctext(170, "Con cariño, Lita", "DVB", 15, PURPLE)
     simple_logo(W / 2, 80, 150)
 
 def p_passport():
     new(); tag("TRAVEL", GOLD)
-    ctext(H - 110, "Explorer Passport", "DVB", 26, NAVY); ctext(H - 132, "Pasaporte de explorador", "DV", 14, GRAY)
+    ctext(H - 110, "Explorer Passport", "DVB", 26, NAVY); ctext(H - 136, "Pasaporte de explorador", "DVB", 18, PURPLE)
     c.setStrokeColorRGB(*NAVY); c.setLineWidth(3); c.rect(66, H - 380, 150, 176, fill=0, stroke=1)
     c.saveState(); p = c.beginPath(); p.rect(68, H - 378, 146, 172); c.clipPath(p, stroke=0, fill=0); c.drawImage(picture("retrato"), 68, H - 378, 146, 195); c.restoreState()
     for k, (es, v) in enumerate([("Name / Nombre", NAME), ("Favorite country / País favorito", ""), ("My dream trip / Mi viaje soñado", "")]):
@@ -651,7 +724,7 @@ def p_passport():
     number()
 
 def notes():
-    new(); tag("MY IDEAS", TEAL); ctext(H - 110, "Notes", "DVB", 30, NAVY); ctext(H - 134, "Notas", "DV", 15, GRAY)
+    new(); tag("MY IDEAS", TEAL); ctext(H - 110, "Notes", "DVB", 30, NAVY); ctext(H - 136, "Notas", "DVB", 18, PURPLE)
     for k in range(14): c.setStrokeColorRGB(.75, .75, .75); c.setLineWidth(1.2); c.line(70, H - 190 - k * 38, W - 70, H - 190 - k * 38)
     number()
 
@@ -671,8 +744,8 @@ def key_page(n, items):
     y = H - 168
     for label, key in items:
         text(56, y, label, "DVB", 11, NAVY)
-        for a in ANS[key]: y = para(190, y, "• " + a, "DV", 10, 370, lead=13)
-        y -= 8
+        for a in ANS[key]: y = para(190, y, "• " + a, "DV", 9.5, 370, lead=11.5)
+        y -= 4
     return y
 def draw_small_sudoku(y):
     cell = 22; x0 = (W - 9 * cell) / 2; ytop = y - 10
@@ -685,7 +758,7 @@ def keys():
     key_page(1, [("Sports Math", "sportsmath"), ("Sports Riddles", "riddles_sports"), ("Sports Word Search", "ws_sports"), ("Money Math", "finance"), ("Cryptogram", "crypto"), ("Number Patterns", "patterns")])
     number()
     y = key_page(2, [("Restaurant Match", "match"), ("Dinner Logic", "logic"), ("Word Ladders", "ladders"), ("Lateral Thinking", "lateral"), ("Secret Codes", "caesar"),
-                     ("Sopa de letras", "ws_es"), ("Adivinanzas", "riddles_es"), ("Who Says It?", "dos2")])
+                     ("Sopa de letras", "ws_es"), ("Adivinanzas", "riddles_es"), ("Who Says It?", "dos2"), ("Mission 1", "mission0"), ("Mission 2", "mission1"), ("Mission 3", "mission2"), ("Mission 4", "mission3"), ("Vault", "vault")])
     number()
     new(); tag("ANSWERS", GRAY); ctext(H - 110, "Answer Key · part 3", "DVB", 24, NAVY); ctext(H - 130, "Sudoku and Tee to Green (the maze path)", "DV", 13, GRAY)
     draw_small_sudoku(H - 150)
@@ -735,7 +808,7 @@ def guide():
 # ------------------------------------------------------------------ assemble
 cover(); welcome(); p_portrait(); p_quote(); picture_page("ostra")
 chapter_opener(1)
-for n in ("golf", "tenis", "pista", "baloncesto", "equipo"): picture_page(n)
+for n in ("golf", "tenis", "pista", "danza", "baloncesto", "equipo"): picture_page(n)
 p_sportsmath(); p_riddles_sports(); p_ws_sports()
 chapter_opener(2)
 for n in ("finanzas", "toro", "inversion"): picture_page(n)
@@ -744,11 +817,14 @@ chapter_opener(3)
 for n in ("mesero", "mesa", "postre"): picture_page(n)
 p_match(); p_logic()
 chapter_opener(4)
-for n in ("a_augustine", "augustine", "a_paris", "paris", "a_esqui"): picture_page(n)
+for n in ("a_nino", "a_augustine", "augustine", "a_paris", "paris", "a_esqui"): picture_page(n)
 p_ladders(); p_postcard()
 chapter_opener(5)
 for n in ("zona_colonial", "playa_rd", "machu", "tokio", "santorini", "cristo", "pasaporte", "nueva_york", "barcelona", "globo"): picture_page(n)
 p_sudoku(); p_maze(); p_caesar(); p_lateral(); p_ws_es(); p_riddles_es(); p_dos1(); p_dos2()
+chapter_opener(6); p_mission_brief()
+for _k in range(4): p_mission(_k)
+p_vault()
 p_calm(); p_bucket(); p_mydraw()
 p_certificate(); p_passport()
 keys(); guide()
