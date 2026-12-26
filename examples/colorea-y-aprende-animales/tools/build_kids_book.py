@@ -114,7 +114,7 @@ def parents_page(c):
     paras = [
      "Este libro está diseñado para ayudar a los niños a empezar a conocer palabras en español de forma divertida. Cada dibujo tiene una palabra y una oración muy corta, con su significado en inglés.",
      "This book is designed to help children start getting to know Spanish words in a fun way. Each picture has one word and one very short sentence, with the English meaning.",
-     "Cómo ayudar: lean la palabra y la oración en voz alta juntos, dejen que los niños coloreen y repitan la palabra mientras colorea. No hace falta hablar español; la guía de pronunciación al final del libro les ayuda a decir cada palabra.",
+     "Cómo ayudar: lean la palabra y la oración en voz alta juntos, dejen que los niños coloreen y repitan la palabra mientras colorean. No hace falta hablar español; la guía de pronunciación al final del libro les ayuda a decir cada palabra.",
      "How to help: read the word and sentence aloud together, let your child color, and repeat the word while coloring. You do not need to speak Spanish: the pronunciation guide at the end of the book shows how to say each word.",
      "Las letras y los sonidos del español son parecidos a los del inglés, con algunas diferencias (por ejemplo, la j suena como la h de «hat» en inglés y la rr se pronuncia vibrando la lengua). La guía lo explica.",
      "Spanish letters and sounds are similar to English, with a few differences (for example, j sounds like the h in 'hat', and rr is rolled). The guide explains it.",
