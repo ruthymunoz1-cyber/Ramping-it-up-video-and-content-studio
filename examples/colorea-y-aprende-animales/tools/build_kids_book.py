@@ -120,7 +120,7 @@ def parents_page(c):
      "Spanish letters and sounds are similar to English, with a few differences (for example, j sounds like the h in 'hat', and rr is rolled). The guide explains it.",
      "Juegos: al final de cada capítulo hay sopas de letras, crucigramas con dibujos, letras desordenadas y laberintos. En los juegos no usamos acentos; la Ñ sí se usa. Las respuestas están al final.",
      "Games: at the end of each chapter there are word searches, picture crosswords, unscrambles and mazes. In the games we leave out accents; Ñ is used. The answers are at the end.",
-     "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva! Children learn at their own pace. What matters is having fun and celebrating each new word!"]
+     "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva!", "Children learn at their own pace. What matters is having fun and celebrating each new word!"]
     y = 645
     for i, t in enumerate(paras):
         font, col = ("DV", (0, 0, 0)) if i % 2 == 0 or i >= 4 else ("DV", GREY)
@@ -171,7 +171,7 @@ def al(k):
 
 def head(c, title, sub, ci):
     ctext(c, f"{title} · {CHN(ci)}", W / 2, 745, "DVS", fit(f"{title} · {CHN(ci)}", "DVS", 24, 540), NAVY)
-    ctext(c, sub, W / 2, 722, "DV", fit(sub, "DV", 12, 540), GREY)
+    bb.subline(c, sub, 722)
 
 def ws_page(ci):
     ks = CH[ci][2][:6]; n = 8
@@ -397,7 +397,7 @@ def diploma_page(c):
 
 def thanks_page(c):
     ctext(c, "¡Gracias!", W / 2, 640, "DVS", 40, NAVY)
-    ctext(c, "Thank you for choosing this book.", W / 2, 600, "DV", 14, (.3, .3, .3))
+    ctext(c, "Gracias por elegir este libro.", W / 2, 610, "DV", 14, (.15, .15, .15)); ctext(c, "Thank you for choosing this book.", W / 2, 590, "DV", 12, (.4, .4, .4))
     y = 520
     for l in ["¿Ideas para el próximo libro? Escríbenos:", "Ideas for the next book? Email us:", "info@ramplinguistic.com", "", "RAMP Linguistic Society"]:
         ctext(c, l, W / 2, y, "DVB" if "@" in l or l.startswith("RAMP") else "DV", fit(l, "DV", 12, 540)); y -= 24
@@ -449,10 +449,9 @@ def build_cover(n_pages, ppp=0.002252):
     sx, sy = frontX + 612 - 80, 96
     c.setFillColorRGB(*gold); c.circle(sx, sy, 62, stroke=0, fill=1)
     c.setStrokeColorRGB(*navy); c.setLineWidth(1.6); c.circle(sx, sy, 56, stroke=1, fill=0)
-    bb.ctext(c, "MARKER-SAFE", sx, sy + 14, "DVB", 11, navy)
-    bb.ctext(c, "Seguro para", sx, sy - 2, "DV", 11, navy)
-    bb.ctext(c, "marcadores", sx, sy - 12, "DV", 11, navy)
-    bb.ctext(c, "back page blank", sx, sy - 28, "DV", 11, navy)
+    bb.ctext(c, "Página de atrás", sx, sy + 12, "DVB", 11, navy)
+    bb.ctext(c, "en blanco", sx, sy - 3, "DVB", 11, navy)
+    bb.ctext(c, "Back page blank", sx, sy - 24, "DV", 11, navy)
     if n_pages > 79:
         c.saveState(); c.translate(spineX + spine / 2 - 4, th - 40); c.rotate(-90)
         c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales (niños)")

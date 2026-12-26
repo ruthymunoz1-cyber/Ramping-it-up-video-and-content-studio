@@ -4,7 +4,7 @@
 
 - **Title:** Colorea y aprende español: Animales
 - **Subtitle:** Kids' Edition, Ages 6-8: Coloring, Word Searches and Mazes to Learn Spanish Animal Words
-- **Series:** Colorea y aprende español, Edición para niños (Book B ages 6–8; the 3–5 and 9–12 books are next). Enter the series in KDP once at least two books are ready to publish.
+- **Series:** Colorea y aprende español: Niños. Enter it in KDP once at least two kids' books are ready to publish (ages 3–5 and 9–12 are next).
 - **Author / imprint:** RAMP Linguistic Society Publishing
 - **Trim / paper:** 8.5 × 11 in, black ink on white paper, matte cover, 116 pages
 - **Files:** `kids-interior.pdf`, `kids-cover.pdf` (cover spec in `kids-cover-specs.json`: 17.511 × 11.25 in, spine 0.2612 in)

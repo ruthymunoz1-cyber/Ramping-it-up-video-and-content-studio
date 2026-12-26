@@ -6,7 +6,7 @@
 - **Language:** English (buyers and description are English; the pages themselves are Spanish-led)
 - **Title:** Colorea y aprende español: Animales
 - **Subtitle:** Color and Learn Spanish: Animals. Coloring Book with Word Searches and Crosswords for Adults
-- **Series (optional):** Colorea y aprende español, Volumen 1
+- **Series (optional):** Colorea y aprende español: Adultos, Volumen 1
 - **Author / imprint:** RAMP Linguistic Society Publishing (a general adult coloring and activity book, so no MEMOIVA name on it; MEMOIVA is reserved for books made for its adult enrichment line)
 - **Description (paste into KDP):**
 
@@ -52,9 +52,6 @@
 
 ## Health wording
 - No health or brain-health claims anywhere in the book or listing. "Relaxing hobby" and "practice Spanish" are fine.
-
-## English-language version note
-If you would rather list the book for English speakers learning Spanish, set the language to English and use the English half of the subtitle first. The interior is already bilingual.
 
 ## Before you press Publish
 Keep it a KDP **draft** until the files pass KDP's previewer and a physical proof copy has been checked (dense areas such as the panda page, fine lines on the selected paper, and show-through with your coloring tools).

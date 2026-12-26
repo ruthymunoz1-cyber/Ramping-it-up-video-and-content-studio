@@ -126,13 +126,10 @@ def ctext(c, s, x, y, font="DV", size=12, color=(0, 0, 0)):
     c.setFont(font, size); c.setFillColorRGB(*color); c.drawCentredString(x, y, s)
 
 def subline(c, sub, y):
-    parts = [sub]
-    if pdfmetrics.stringWidth(sub, "DV", 11.5) > 540:
-        for sep in (".   ", ". ", " · "):
-            if sep in sub:
-                a, b = sub.split(sep, 1); parts = [a.strip() + ("." if sep.startswith(".") else ""), b.strip()]; break
+    parts = [p.strip() for p in sub.split("   ", 1)]
     for i, t in enumerate(parts):
-        ctext(c, t, W / 2, y - i * 15, "DV", 11.5, (.35, .35, .35))
+        if i == 0: ctext(c, t, W / 2, y, "DV", 12, (.15, .15, .15))
+        else: ctext(c, t, W / 2, y - 15, "DV", 11, (.4, .4, .4))
 
 def fit(s, font, size, maxw):
     while pdfmetrics.stringWidth(s, font, size) > maxw and size > 8: size -= 1
@@ -288,7 +285,7 @@ def title_page(c):
     ctext(c, "Color and Learn Spanish: Animals", W / 2, 495, "DV", 18, (.25, .25, .25))
     for i, k in enumerate(["elefante", "loro", "tortuga"]):
         draw_art(c, k, 70 + i * 165, 250, 150, 200, scale=1)
-    ctext(c, "50 dibujos para colorear · sopas de letras · crucigramas fáciles · retos de palabras", W / 2, 200, "DV", 12, (.2, .2, .2))
+    ctext(c, "50 dibujos para colorear · sopas de letras · crucigramas · retos de palabras", W / 2, 200, "DV", 12, (.2, .2, .2))
     ctext(c, "Dibujos grandes · Español fácil · Para adultos", W / 2, 178, "DVB", 14, (.1, .15, .3))
     logo(c, W / 2, 55, 270)
     c.setFillColorRGB(0, 0, 0)
@@ -395,7 +392,7 @@ def wordsearch_page(ci):
     ANS.append(("ws", ci, g, place))
     def f(c):
         ctext(c, f"Sopa de letras · Capítulo {ci + 1}", W / 2, 745, "DVS", 24, (.1, .15, .3))
-        ctext(c, f"Busca las palabras. Direcciones: {WS_TITLE[ci]}.   Find the words.", W / 2, 722, "DV", 12, (.35, .35, .35))
+        subline(c, f"Busca las palabras. Direcciones: {WS_TITLE[ci]}.   Find the words.", 722)
         cell = min(36, 500 / n); x0 = (W - cell * n) / 2
         draw_ws(c, g, place, x0, 700, cell, font=int(cell * 0.6))
         y = 700 - cell * n - 28
@@ -601,8 +598,8 @@ def tracker_page(c):
 
 def thanks_page(c):
     ctext(c, "¡Gracias!", W / 2, 640, "DVS", 40, (.1, .15, .3))
-    ctext(c, "Thank you for choosing this book.", W / 2, 600, "DV", 14, (.3, .3, .3))
-    lines = ["¿Tienes ideas para el próximo volumen? Escríbenos:", "Ideas for the next volume? Email us:", "info@ramplinguistic.com", "",
+    ctext(c, "Gracias por elegir este libro.", W / 2, 610, "DV", 14, (.15, .15, .15)); ctext(c, "Thank you for choosing this book.", W / 2, 590, "DV", 12, (.4, .4, .4))
+    lines = ["¿Tienes ideas para el próximo libro? Escríbenos:", "Ideas for the next book? Email us:", "info@ramplinguistic.com", "",
              "RAMP Linguistic Society"]
     y = 520
     for l in lines:
