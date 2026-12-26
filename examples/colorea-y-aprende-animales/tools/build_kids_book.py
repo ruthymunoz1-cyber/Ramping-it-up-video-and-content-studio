@@ -114,13 +114,13 @@ def parents_page(c):
     paras = [
      "Este libro está diseñado para ayudar a los niños a empezar a conocer palabras en español de forma divertida. Cada dibujo tiene una palabra y una oración muy corta, con su significado en inglés.",
      "This book is designed to help children start getting to know Spanish words in a fun way. Each picture has one word and one very short sentence, with the English meaning.",
-     "Cómo ayudar: lean la palabra y la oración en voz alta juntos, dejen que el niño coloree y repitan la palabra mientras colorea. No hace falta hablar español; la guía de pronunciación al final del libro les ayuda a decir cada palabra.",
+     "Cómo ayudar: lean la palabra y la oración en voz alta juntos, dejen que los niños coloreen y repitan la palabra mientras colorea. No hace falta hablar español; la guía de pronunciación al final del libro les ayuda a decir cada palabra.",
      "How to help: read the word and sentence aloud together, let your child color, and repeat the word while coloring. You do not need to speak Spanish: the pronunciation guide at the end of the book shows how to say each word.",
      "Las letras y los sonidos del español son parecidos a los del inglés, con algunas diferencias (por ejemplo, la j suena como la h de «hat» en inglés y la rr se pronuncia vibrando la lengua). La guía lo explica.",
      "Spanish letters and sounds are similar to English, with a few differences (for example, j sounds like the h in 'hat', and rr is rolled). The guide explains it.",
-     "Juegos: al final de cada capítulo hay sopas de letras, crucigramas con dibujos, letras desordenadas y laberintos. En los juegos escribimos sin acentos y la ñ se escribe como n. Las respuestas están al final.",
-     "Games: at the end of each chapter there are word searches, picture crosswords, unscrambles and mazes. In the games we write without accents and ñ is written as n. The answers are at the end.",
-     "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva!"]
+     "Juegos: al final de cada capítulo hay sopas de letras, crucigramas con dibujos, letras desordenadas y laberintos. En los juegos no usamos acentos; la Ñ sí se usa. Las respuestas están al final.",
+     "Games: at the end of each chapter there are word searches, picture crosswords, unscrambles and mazes. In the games we leave out accents; Ñ is used. The answers are at the end.",
+     "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva! Children learn at their own pace. What matters is having fun and celebrating each new word!"]
     y = 645
     for i, t in enumerate(paras):
         font, col = ("DV", (0, 0, 0)) if i % 2 == 0 or i >= 4 else ("DV", GREY)
@@ -252,7 +252,7 @@ def letters_page(ci):
         for i, (k, s) in enumerate(scr):
             x = 50 + (i % 2) * 280; y = 670 - (i // 2) * 150
             thumb(c, k, x, y - 120, 120)
-            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", 22); c.drawString(x + 100, y - 40, " ".join(s))
+            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(" ".join(s), "DVB", 22, 170)); c.drawString(x + 100, y - 40, " ".join(s))
             c.setLineWidth(1); c.line(x + 100, y - 95, x + 250, y - 95)
         ctext(c, "Letras que faltan · Missing letters", W / 2, 350, "DVB", 14, TEAL)
         for i, (k, w, idx) in enumerate(mis):
@@ -389,8 +389,8 @@ def diploma_page(c):
     ctext(c, "Congratulations!", W / 2, 575, "DV", 16, GREY)
     ctext(c, "Este diploma es para", W / 2, 505, "DV", 16)
     c.setLineWidth(1); c.setStrokeColorRGB(0, 0, 0); c.line(130, 450, W - 130, 450)
-    ctext(c, "porque coloreó 40 animales y aprendió palabras nuevas en español.", W / 2, 400, "DV", 13)
-    ctext(c, "for coloring 40 animals and learning new Spanish words.", W / 2, 380, "DV", 11, GREY)
+    ctext(c, "por colorear 40 animales y practicar palabras nuevas en español.", W / 2, 400, "DV", 13)
+    ctext(c, "for coloring 40 animals and practicing new Spanish words.", W / 2, 380, "DV", 11, GREY)
     c.line(110, 250, 270, 250); c.line(W - 270, 250, W - 110, 250)
     ctext(c, "Fecha · Date", 190, 234, "DV", 10, GREY); ctext(c, "Firma · Signature", W - 190, 234, "DV", 10, GREY)
     logo(c, W / 2, 90, 220)
@@ -399,9 +399,7 @@ def thanks_page(c):
     ctext(c, "¡Gracias!", W / 2, 640, "DVS", 40, NAVY)
     ctext(c, "Thank you for choosing this book.", W / 2, 600, "DV", 14, (.3, .3, .3))
     y = 520
-    for l in ["Si a tu familia le gustó este libro, una reseña honesta en Amazon ayuda a otras familias a encontrarlo.",
-              "If your family enjoyed this book, an honest review on Amazon helps other families find it.", "",
-              "¿Ideas para el próximo libro? Escríbenos:", "Ideas for the next book? Email us:", "info@ramplinguistic.com", "", "RAMP Linguistic Society"]:
+    for l in ["¿Ideas para el próximo libro? Escríbenos:", "Ideas for the next book? Email us:", "info@ramplinguistic.com", "", "RAMP Linguistic Society"]:
         ctext(c, l, W / 2, y, "DVB" if "@" in l or l.startswith("RAMP") else "DV", fit(l, "DV", 12, 540)); y -= 24
 
 # ---------- assemble ----------

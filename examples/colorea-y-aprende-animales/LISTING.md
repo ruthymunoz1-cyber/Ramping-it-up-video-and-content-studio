@@ -3,9 +3,9 @@
 *Draft only. Read every line, change what you like, and check KDP's current rules before you publish.*
 
 ## Book details (KDP screen 1)
-- **Language:** Spanish (or English — see note below)
+- **Language:** English (buyers and description are English; the pages themselves are Spanish-led)
 - **Title:** Colorea y aprende español: Animales
-- **Subtitle:** Color and Learn Spanish: Animals. Coloring Book with Word Searches and Easy Crosswords for Adults
+- **Subtitle:** Color and Learn Spanish: Animals. Coloring Book with Word Searches and Crosswords for Adults
 - **Series (optional):** Colorea y aprende español, Volumen 1
 - **Author / imprint:** RAMP Linguistic Society Publishing (a general adult coloring and activity book, so no MEMOIVA name on it; MEMOIVA is reserved for books made for its adult enrichment line)
 - **Description (paste into KDP):**
@@ -16,12 +16,12 @@
 <ul>
 <li>50 large animal pictures to color, each with the Spanish word, a short sentence and the English meaning</li>
 <li>5 word searches that start simple and get a little harder</li>
-<li>5 easy crosswords: picture clues, English clues, and finally Spanish clues</li>
-<li>Brain-teaser pages: unscramble letters, fill in missing letters, match pictures to words, a memory page, and odd-one-out</li>
-<li>Large pictures. Pages printed on both sides, so use colored pencils or crayons</li>
+<li>5 crosswords that start easy: picture clues, English clues, and finally Spanish clues</li>
+<li>Puzzle pages: unscramble letters, fill in missing letters, match pictures to words, a memory page, and odd-one-out</li>
+<li>Large pictures. Printed on both sides, so colored pencils or crayons work best (markers may show through)</li>
 <li>Answer key and a progress tracker in the back</li>
 </ul>
-<p>Great for adult beginners, returning students, travelers, grandparents learning with grandchildren, and anyone who enjoys a quiet, creative hobby.</p>
+<p>Great for adult beginners, returning students, travelers, families who like learning together, and anyone who enjoys a quiet, creative hobby.</p>
 <p>Published by RAMP Linguistic Society Publishing, West Palm Beach, Florida.</p>
 ```
 
@@ -31,8 +31,8 @@
 3. bilingual spanish english coloring and puzzles
 4. animal coloring book with word search crossword
 5. spanish word search for beginners
-6. easy spanish crossword puzzle book
-7. libro para colorear español adultos
+6. spanish crossword puzzle book for beginners
+7. spanish vocabulary coloring book animals
 
 ## Categories (pick two)
 - Books › Crafts, Hobbies & Home › Coloring Books for Grown-Ups › Animals (or similar)
@@ -48,7 +48,7 @@
 - **AI-generated content:** when KDP asks, answer **Yes**: the pictures were AI-generated (words, puzzles and layout were made by us).
 
 ## Price
-- Suggested starting price **$8.99**. Check KDP's "minimum list price" for 82 pages and the printing cost; look at similar books before you decide.
+- **Recommended list price: $8.99** (launch at $7.99 for the first weeks if you like). Estimated KDP printing cost for 82 black-and-white pages is about $2.00, so you keep roughly $3.40 per sale at $8.99. Always confirm with KDP's price calculator.
 
 ## Health wording
 - No health or brain-health claims anywhere in the book or listing. "Relaxing hobby" and "practice Spanish" are fine.

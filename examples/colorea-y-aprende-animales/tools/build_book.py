@@ -96,7 +96,8 @@ ODD = [  # (four words, odd one, reason)
 ]
 
 def plain(w):
-    return unicodedata.normalize("NFD", w).encode("ascii", "ignore").decode().upper()
+    w = w.replace("ñ", "\x01").replace("Ñ", "\x01")
+    return unicodedata.normalize("NFD", w).encode("ascii", "ignore").decode().upper().replace("\x01", "Ñ")
 
 # ---------- picture helpers ----------
 _cache = {}
@@ -147,7 +148,7 @@ def logo(c, x, y, w):
 
 page_no = [0]
 def footer(c, label=""):
-    c.setFont("DV", 8); c.setFillColorRGB(.35, .35, .35)
+    c.setFont("DV", 9); c.setFillColorRGB(.35, .35, .35)
     c.drawCentredString(W / 2, 20, f"{page_no[0]}")
     if label: c.drawString(36, 20, label)
     c.setFillColorRGB(0, 0, 0)
@@ -157,6 +158,18 @@ def page(fn): pages.append(fn); return fn
 
 # ---------- puzzle generators ----------
 DIRS = {"R": (0, 1), "D": (1, 0), "DR": (1, 1), "L": (0, -1), "U": (-1, 0), "DL": (1, -1), "UR": (-1, 1), "UL": (-1, -1)}
+def _dup_words(g, words, n):
+    D8 = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]
+    for w in words:
+        cnt = 0
+        for r in range(n):
+            for c0 in range(n):
+                for dr, dc in D8:
+                    er, ec = r + dr * (len(w) - 1), c0 + dc * (len(w) - 1)
+                    if 0 <= er < n and 0 <= ec < n and all(g[r + dr * i][c0 + dc * i] == w[i] for i in range(len(w))): cnt += 1
+        if cnt > (2 if w == w[::-1] else 1): return True
+    return False
+
 def wordsearch(words, n, dirs, seed):
     rnd = random.Random(seed)
     for attempt in range(500):
@@ -178,6 +191,7 @@ def wordsearch(words, n, dirs, seed):
             for r in range(n):
                 for cc in range(n):
                     if not g[r][cc]: g[r][cc] = rnd.choice(fill)
+            if _dup_words(g, words, n): continue
             return g, place
     raise RuntimeError("wordsearch failed")
 
@@ -265,7 +279,7 @@ def title_page(c):
     ctext(c, "Color and Learn Spanish: Animals", W / 2, 495, "DV", 18, (.25, .25, .25))
     for i, k in enumerate(["elefante", "loro", "tortuga"]):
         draw_art(c, k, 70 + i * 165, 250, 150, 200, scale=1)
-    ctext(c, "50 dibujos para colorear · sopas de letras · crucigramas fáciles · retos para la mente", W / 2, 200, "DV", 12, (.2, .2, .2))
+    ctext(c, "50 dibujos para colorear · sopas de letras · crucigramas fáciles · retos de palabras", W / 2, 200, "DV", 12, (.2, .2, .2))
     ctext(c, "Dibujos grandes · Español fácil · Para adultos", W / 2, 178, "DVB", 14, (.1, .15, .3))
     logo(c, W / 2, 55, 270)
     c.setFillColorRGB(0, 0, 0)
@@ -299,8 +313,8 @@ def howto_page(c):
     c.setFont("DV", 12)
     tips = ["Los pasatiempos empiezan fáciles y se vuelven un poco más difíciles. Tómate tu tiempo y disfruta.",
             "The puzzles start easy and get a little harder. Take your time and enjoy.",
-            "Escribe sin acentos en las sopas de letras y los crucigramas; la ñ se escribe como n.",
-            "Write without accents in the word searches and crosswords; ñ is written as n.",
+            "En las sopas de letras y los crucigramas no usamos acentos; la Ñ sí se usa.",
+            "We leave out accents in the word searches and crosswords; Ñ is used.",
             "Recomendamos lápices de colores o crayones: las páginas se imprimen por ambos lados y los marcadores pueden traspasar el papel.",
             "We recommend colored pencils or crayons: pages are printed on both sides, and markers can show through.",
             "Las respuestas están al final del libro."]
@@ -342,7 +356,7 @@ def color_page(ci, k):
         draw_art(c, k, 87, 108, 438, 584)
         ctext(c, ses, W / 2, 80, "DVB", fit(ses, "DVB", 18, 540), (0, 0, 0))
         ctext(c, sen, W / 2, 56, "DV", 13, (.35, .35, .35))
-        c.setFont("DV", 8); c.setFillColorRGB(.5, .5, .5); c.drawString(36, 20, CH[ci][0]); c.setFillColorRGB(0, 0, 0)
+        c.setFont("DV", 9); c.setFillColorRGB(.5, .5, .5); c.drawString(36, 20, CH[ci][0]); c.setFillColorRGB(0, 0, 0)
         c.drawCentredString(W / 2, 20, str(page_no[0]))
         TRACK.append(k)
     return f
@@ -579,9 +593,7 @@ def tracker_page(c):
 def thanks_page(c):
     ctext(c, "¡Gracias!", W / 2, 640, "DVS", 40, (.1, .15, .3))
     ctext(c, "Thank you for choosing this book.", W / 2, 600, "DV", 14, (.3, .3, .3))
-    lines = ["Si te gustó este libro, una reseña honesta en Amazon ayuda a otros estudiantes a encontrarlo.",
-             "If this book helped you, an honest review on Amazon helps other learners find it.", "",
-             "¿Tienes ideas para el próximo volumen? Escríbenos:", "Ideas for the next volume? Email us:", "info@ramplinguistic.com", "",
+    lines = ["¿Tienes ideas para el próximo volumen? Escríbenos:", "Ideas for the next volume? Email us:", "info@ramplinguistic.com", "",
              "RAMP Linguistic Society"]
     y = 520
     for l in lines:
