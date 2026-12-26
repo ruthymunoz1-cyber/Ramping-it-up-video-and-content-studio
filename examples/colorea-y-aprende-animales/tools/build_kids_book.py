@@ -160,7 +160,7 @@ def color_page(ci, n, k):
         draw_art(c, k, 87, 108, 438, 584)
         ctext(c, ses, W / 2, 80, "DVB", fit(ses, "DVB", 19, 540))
         ctext(c, sen, W / 2, 56, "DV", 13, GREY)
-        c.setFont("DV", 8); c.setFillColorRGB(.5, .5, .5); c.drawString(36, 20, f"{CHN(ci)} · {n}/10")
+        c.setFont("DV", 11); c.setFillColorRGB(.5, .5, .5); c.drawString(36, 20, f"{CHN(ci)} · {n}/10")
         c.drawCentredString(W / 2, 20, str(page_no[0])); c.setFillColorRGB(0, 0, 0)
     return f
 
@@ -186,7 +186,7 @@ def ws_page(ci):
             col, row = i % 3, i // 3; x = 55 + col * 180; yy = y - row * 82
             thumb(c, k, x, yy - 60, 64)
             c.setFont("DVB", 14); c.setFillColorRGB(0, 0, 0); c.drawString(x + 56, yy - 24, plain(k))
-            c.setFont("DV", 10); c.setFillColorRGB(.4, .4, .4); c.drawString(x + 56, yy - 40, K[k][1])
+            c.setFont("DV", 11); c.setFillColorRGB(.4, .4, .4); c.drawString(x + 56, yy - 40, K[k][1])
         footer(c, CHN(ci))
     return f
 
@@ -208,14 +208,14 @@ def cw_page(ci):
         for (r, cc), ch in grid.items():
             x = x0 + cc * cell; y = ytop - (r + 1) * cell
             c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(1.2); c.rect(x, y, cell, cell, stroke=1, fill=0)
-            if (r, cc) in starts: c.setFont("DVB", 9); c.setFillColorRGB(0, 0, 0); c.drawString(x + 2, y + cell - 10, str(starts[(r, cc)]))
+            if (r, cc) in starts: c.setFont("DVB", 11); c.setFillColorRGB(0, 0, 0); c.drawString(x + 2, y + cell - 10, str(starts[(r, cc)]))
         ytop2 = ytop - rows * cell - 26
         per = (len(ordered) + 1) // 2; rowh = min(100, (ytop2 - 40) / per)
         for i, (num, w, r, cc, horiz) in enumerate(ordered):
             col, row = i // per, i % per; x = 50 + col * 280; y = ytop2 - row * rowh
             c.setFont("DVB", 15); c.setFillColorRGB(0, 0, 0); c.drawString(x, y - 18, f"{num}{'→' if horiz else '↓'}")
             th = min(rowh - 8, 84); thumb(c, words[w], x + 44, y - th, th)
-            c.setFont("DV", 10); c.setFillColorRGB(.4, .4, .4); c.drawString(x + 44 + th * .75 + 10, y - 30, f"{len(w)} letras")
+            c.setFont("DV", 11); c.setFillColorRGB(.4, .4, .4); c.drawString(x + 44 + th * .75 + 10, y - 30, f"{len(w)} letras")
         footer(c, CHN(ci))
     return f
 
@@ -252,7 +252,7 @@ def letters_page(ci):
         for i, (k, s) in enumerate(scr):
             x = 50 + (i % 2) * 280; y = 670 - (i // 2) * 150
             thumb(c, k, x, y - 120, 120)
-            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(" ".join(s), "DVB", 22, 170)); c.drawString(x + 100, y - 40, " ".join(s))
+            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(" ".join(s), "DVB", 22, 150)); c.drawString(x + 100, y - 40, " ".join(s))
             c.setLineWidth(1); c.line(x + 100, y - 95, x + 250, y - 95)
         ctext(c, "Letras que faltan · Missing letters", W / 2, 350, "DVB", 14, TEAL)
         for i, (k, w, idx) in enumerate(mis):
@@ -304,7 +304,7 @@ def maze_page(ci):
         head(c, "Laberinto", f"Ayuda {al(a)} a encontrar {al(b)}.   Help the {K[a][1]} find the {K[b][1]}.", ci)
         cell = 36; x0 = (W - cell * MZ_C) / 2; ytop = 690
         draw_maze(c, walls, x0, ytop, cell)
-        ctext(c, "↓ empieza aquí", x0 + 36, 695, "DVB", 10, TEAL)
+        ctext(c, "↓ empieza aquí", x0 + 36, 695, "DVB", 11, TEAL)
         thumb(c, a, 60, 60, 120); thumb(c, b, W - 60 - 90, 60, 120)
         c.setFont("DVB", 13); c.setFillColorRGB(0, 0, 0)
         c.drawString(60, 44, K[a][0]); c.drawRightString(W - 60, 44, K[b][0])
@@ -333,7 +333,7 @@ def guide_pages():
             for i, k in enumerate(part):
                 col, row = i % 2, i // 2; x = 50 + col * 280; yy = y - row * 40
                 c.setFont("DVB", 15); c.setFillColorRGB(0, 0, 0); c.drawString(x, yy, K[k][0].split()[1])
-                c.setFont("DV", 10); c.setFillColorRGB(.4, .4, .4); c.drawString(x, yy - 14, K[k][1])
+                c.setFont("DV", 11); c.setFillColorRGB(.4, .4, .4); c.drawString(x, yy - 14, K[k][1])
                 c.setFont("DVB", 12); c.setFillColorRGB(0, .45, .45); c.drawString(x + 105, yy, f"[{K[k][4]}]")
             if p == 0:
                 c.setFillColorRGB(.4, .4, .4)
@@ -347,10 +347,10 @@ def guide_pages():
                          "Es una guía aproximada: ¡escucha, repite y practica con alguien que hable español!  It is an approximate guide."]
                 yy = 215
                 for t in notes:
-                    c.setFont("DV", 10); c.setFillColorRGB(.15, .15, .15)
-                    for ln in wrap(t, "DV", 10, 505): c.drawString(50, yy, ln); yy -= 13.5
+                    c.setFont("DV", 11); c.setFillColorRGB(.15, .15, .15)
+                    for ln in wrap(t, "DV", 11, 505): c.drawString(50, yy, ln); yy -= 13.5
                     yy -= 4
-            c.setFillColorRGB(0, 0, 0); c.setFont("DV", 8); c.drawCentredString(W / 2, 20, str(page_no[0]))
+            c.setFillColorRGB(0, 0, 0); c.setFont("DV", 11); c.drawCentredString(W / 2, 20, str(page_no[0]))
         res.append(f)
     return res
 
@@ -359,15 +359,15 @@ def answer_pages():
     for ci in range(4):
         def f(c, ci=ci):
             ctext(c, f"Respuestas · {CHN(ci)}", W / 2, 750, "DVS", 22, NAVY)
-            a_ws = [a for a in ANS if a[0] == "ws" and a[1] == ci][0]; g, place = a_ws[2], a_ws[3]; n = len(g); cell = 17
-            ctext(c, "Sopa de letras", 110, 722, "DVB", 11, TEAL); draw_ws(c, g, place, 110 - cell * n / 2, 712, cell, hilite=True, font=10)
+            a_ws = [a for a in ANS if a[0] == "ws" and a[1] == ci][0]; g, place = a_ws[2], a_ws[3]; n = len(g); cell = 18
+            ctext(c, "Sopa de letras", 110, 722, "DVB", 11, TEAL); draw_ws(c, g, place, 110 - cell * n / 2, 712, cell, hilite=True, font=11)
             b = [a for a in ANS if a[0] == "cw" and a[1] == ci][0]; grid = b[2]
-            rows = max(p[0] for p in grid) + 1; cols = max(p[1] for p in grid) + 1; cell2 = min(18, 190 / max(rows, cols))
+            rows = max(p[0] for p in grid) + 1; cols = max(p[1] for p in grid) + 1; cell2 = min(20, 190 / max(rows, cols))
             ctext(c, "Crucigrama", 300, 722, "DVB", 11, TEAL); x0 = 300 - cols * cell2 / 2
             for (r, cc), ch in grid.items():
                 x = x0 + cc * cell2; y = 712 - (r + 1) * cell2
                 c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(.7); c.rect(x, y, cell2, cell2, stroke=1, fill=0)
-                c.setFont("DVB", cell2 * .6); c.setFillColorRGB(0, 0, 0); c.drawCentredString(x + cell2 / 2, y + cell2 * .25, ch)
+                c.setFont("DVB", max(11, cell2 * .6)); c.setFillColorRGB(0, 0, 0); c.drawCentredString(x + cell2 / 2, y + cell2 * .25, ch)
             m = [a for a in ANS if a[0] == "mz" and a[1] == ci][0]; mc = 11
             ctext(c, "Laberinto", 495, 722, "DVB", 11, TEAL)
             draw_maze(c, m[2], 495 - mc * MZ_C / 2, 712, mc, path=m[3], lw=1)
@@ -378,7 +378,7 @@ def answer_pages():
                 for i, ln in enumerate(a[3]):
                     c.drawString(70 + (i % 2) * 260, y - (i // 2) * 17, ln)
                 y -= ((len(a[3]) + 1) // 2) * 17 + 22
-            c.setFont("DV", 8); c.setFillColorRGB(.4, .4, .4); c.drawCentredString(W / 2, 20, str(page_no[0]))
+            c.setFont("DV", 11); c.setFillColorRGB(.4, .4, .4); c.drawCentredString(W / 2, 20, str(page_no[0]))
         res.append(f)
     return res
 
@@ -392,7 +392,7 @@ def diploma_page(c):
     ctext(c, "por colorear 40 animales y practicar palabras nuevas en español.", W / 2, 400, "DV", 13)
     ctext(c, "for coloring 40 animals and practicing new Spanish words.", W / 2, 380, "DV", 11, GREY)
     c.line(110, 250, 270, 250); c.line(W - 270, 250, W - 110, 250)
-    ctext(c, "Fecha · Date", 190, 234, "DV", 10, GREY); ctext(c, "Firma · Signature", W - 190, 234, "DV", 10, GREY)
+    ctext(c, "Fecha · Date", 190, 234, "DV", 11, GREY); ctext(c, "Firma · Signature", W - 190, 234, "DV", 11, GREY)
     logo(c, W / 2, 90, 220)
 
 def thanks_page(c):
@@ -444,19 +444,19 @@ def build_cover(n_pages, ppp=0.002252):
     bb.ctext(c, "A N I M A L E S", cx, 632, "DVB", 22, gold)
     bb.ctext(c, "Edición para niños · Edades 6 a 8", cx, 600, "DVB", 15, cream)
     bb.ctext(c, "Color and Learn Spanish: Animals · Kids' Edition", cx, 581, "DV", 11.5, cream)
-    bb.ctext(c, "40 dibujos para colorear · juegos · guía de pronunciación", cx, 564, "DV", 10.5, gold)
+    bb.ctext(c, "40 dibujos para colorear · juegos · guía de pronunciación", cx, 564, "DV", 11, gold)
     # marker-safe seal (pictures on one side, blank back)
     sx, sy = frontX + 612 - 80, 96
     c.setFillColorRGB(*gold); c.circle(sx, sy, 62, stroke=0, fill=1)
     c.setStrokeColorRGB(*navy); c.setLineWidth(1.6); c.circle(sx, sy, 56, stroke=1, fill=0)
-    bb.ctext(c, "MARKER-SAFE", sx, sy + 14, "DVB", 10.5, navy)
-    bb.ctext(c, "Seguro para", sx, sy - 2, "DV", 8.5, navy)
-    bb.ctext(c, "marcadores", sx, sy - 12, "DV", 8.5, navy)
-    bb.ctext(c, "back page blank", sx, sy - 28, "DV", 7.5, navy)
+    bb.ctext(c, "MARKER-SAFE", sx, sy + 14, "DVB", 11, navy)
+    bb.ctext(c, "Seguro para", sx, sy - 2, "DV", 11, navy)
+    bb.ctext(c, "marcadores", sx, sy - 12, "DV", 11, navy)
+    bb.ctext(c, "back page blank", sx, sy - 28, "DV", 11, navy)
     if n_pages > 79:
         c.saveState(); c.translate(spineX + spine / 2 - 4, th - 40); c.rotate(-90)
         c.setFillColorRGB(*gold); c.setFont("DVB", min(11, spine * .62)); c.drawString(0, 0, "Colorea y aprende español: Animales (niños)")
-        bb.brand_text(c, 350, 0, 7, cream); c.restoreState()
+        c.restoreState()
     bx = backX + 306
     bb.ctext(c, "Colorea. Aprende. Juega.", bx, 690, "DVS", 28, gold)
     bb.ctext(c, "Color. Learn. Play.", bx, 668, "DV", 13, cream)
@@ -469,9 +469,9 @@ def build_cover(n_pages, ppp=0.002252):
     for es, en in items:
         c.setFillColorRGB(*gold); c.circle(backX + 60, y + 4, 3.5, stroke=0, fill=1)
         c.setFillColorRGB(*cream); c.setFont("DVB", fit(es, "DVB", 13, 460)); c.drawString(backX + 74, y, es)
-        c.setFont("DV", fit(en, "DV", 10, 460)); c.setFillColorRGB(.7, .75, .85); c.drawString(backX + 74, y - 15, en); y -= 48
+        c.setFont("DV", fit(en, "DV", 11, 460)); c.setFillColorRGB(.7, .75, .85); c.drawString(backX + 74, y - 15, en); y -= 48
     bb.ctext(c, "Diseñado para ayudar a los niños a empezar a conocer el español, a su ritmo.", bx, 372, "DV", 11, cream)
-    bb.ctext(c, "Designed to help children start getting to know Spanish, at their own pace.", bx, 355, "DV", 10, (.7, .75, .85))
+    bb.ctext(c, "Designed to help children start getting to know Spanish, at their own pace.", bx, 355, "DV", 11, (.7, .75, .85))
     for i, k in enumerate(["elefante", "mariposa", "gato", "ballena", "loro"]):
         c.setFillColorRGB(*gold); c.rect(backX + 50 + i * 106 - 2, 198, 96 * .75 + 4, 100, stroke=0, fill=1)
         draw_art(c, k, backX + 50 + i * 106, 200, 96 * .75, 96, scale=1)
