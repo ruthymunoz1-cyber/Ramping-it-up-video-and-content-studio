@@ -75,3 +75,26 @@ Rules for every book: parent or grandparent is the only customer; no photos of c
 ## Part 4: process gates
 
 Intake form -> book spec -> **face proof (character sheet) approved by customer** -> full book -> **one revision round** -> final PDF proof -> print -> ship.
+
+---
+
+## Part 5 — Content policy: what we will and will not make (Ruthy, Dec 26, 2026)
+
+RAMP Linguistic Society Publishing makes wholesome, family-friendly books true to the owner's Christian beliefs. Because every book is personalized, **customers choose from a curated menu; they never type in a free-form theme.**
+
+**How the order form works**
+- Interests, places and scenes are picked from our approved lists (Part 1). "Other" is allowed only as a short text note that Ruthy reviews before any picture is made.
+- Every order is reviewed by Ruthy before acceptance. No picture is generated until the order is accepted and the deposit is paid.
+- Customers must tick: "I understand that RAMP Linguistic Society Publishing may decline any request."
+
+**We do not make**
+- Fairies, witches, wizards, magic spells, zodiac/astrology, tarot, ghosts, demons, vampires, zombies, monsters meant to frighten, or any occult or New Age imagery (this includes mandalas used as spiritual symbols; we use "medallion" for decorative circles).
+- Anything scary, violent, sexualized, or revealing; alcohol, tobacco, drugs, gambling imagery.
+- Characters from other companies' brands (also an IP reason), real photos, or likenesses of real children from photos.
+- Anything mocking religion or any group of people.
+
+**Always allowed:** animals, sports, nature, food, travel, family, school, science, music, art, building, money, faith-friendly themes (churches, Bible-story scenes only if approved by Ruthy).
+
+**If a request is outside the policy:** reply kindly, offer two approved alternatives, and decline the rest. No hard feelings, no argument. If an order was paid and then declined, refund the deposit in full.
+
+**Quick check before every picture batch:** read each prompt once for anything from the "do not make" list; the three editors also check finished pages.

@@ -10,6 +10,20 @@ from reportlab.pdfbase import pdfmetrics
 
 OUTDIR = L.HERE + "/samples/"
 
+CUR = {"t": "es"}
+def bi(en, es): return (es, en) if CUR["t"] == "es" else (en, es)
+PAIRS = [("title1","title2"),("tag1","tag2"),("hello1","hello2"),("wel1","wel2"),("with1","with2"),("ws_en","ws_es"),("ws_ie","ws_is"),("q_en","q_es"),("q_ie","q_is"),
+         ("mz_en","mz_es"),("mz_ie","mz_is"),("dr_en","dr_es"),("gl_en","gl_es"),("gl_ie","gl_is"),("cert_en","cert_es"),("cert_t1","cert_t2"),("mt_ie","mt_is"),("hu_ie","hu_is"),("note_en","note_es")]
+def target_first(S):
+    S = dict(S)
+    if S["id"] == "carmen": CUR["t"] = "en"; return S
+    CUR["t"] = "es"
+    for a, b in PAIRS:
+        if a in S and b in S: S[a], S[b] = S[b], S[a]
+    S["pics"] = [(es, en, fes, fen, w) for (en, es, fen, fes, w) in S["pics"]]
+    S["qs"] = [(esq, a, q) for (q, a, esq) in S["qs"]]
+    return S
+
 def fit(s, font, size, width):
     while pdfmetrics.stringWidth(s, font, size) > width and size > 12: size -= 1
     return size
@@ -23,7 +37,7 @@ def wm():
     c = L.c
     c.saveState(); c.setFillColorRGB(.5, .5, .5); c.setFillAlpha(.13)
     c.translate(W / 2, H / 2); c.rotate(52); c.setFont("DVB", 90)
-    c.drawCentredString(0, 20, "SAMPLE"); c.setFont("DVB", 90); c.drawCentredString(0, -80, "MUESTRA")
+    c.drawCentredString(0, 20, bi("SAMPLE", "MUESTRA")[0]); c.setFont("DVB", 52); c.drawCentredString(0, -40, bi("SAMPLE", "MUESTRA")[1])
     c.restoreState()
 
 def end():
@@ -53,7 +67,7 @@ def welcome(S):
 def pic(S, k, name=None):
     en, es, fen, fes, words = S["pics"][k]
     new()
-    sz = 20 if max(len(en), len(es)) < 28 else 17; ctext(H - 42, en, "DVB", sz, NAVY); ctext(H - 64, es, "DVB", sz, PURPLE)
+    ctext(H - 42, en, "DVB", 22 if len(en) < 28 else 18, NAVY); ctext(H - 64, es, "DVB", 16 if len(es) < 28 else 14, PURPLE)
     L.c.drawImage(L.ImageReader(L.PIC + S["pic_files"][k] + ".jpg"), 101, 158, 410, 547)
     para(0, 142, fen, "DV", 11, 480, center=True, lead=13, rgb=NAVY)
     para(0, 112, fes, "DV", 11, 480, center=True, lead=13, rgb=SPC)
@@ -79,7 +93,7 @@ def qpage(tg, rgb, en, es, ien, ies, qs, key):
         L.c.setFillColorRGB(*rgb); L.c.circle(78, y + 4, 12, fill=1, stroke=0); ctext(y, str(k + 1), "DVB", 13, (1, 1, 1), x=78)
         y = para(102, y, q, "DV", 12.5, 450, lead=17.5, rgb=NAVY)
         y = para(102, y - 3, esq, "DV", 11.5, 450, lead=15.5, rgb=SPC)
-        text(102, y - 8, "Answer / Respuesta:", "DVB", 11, GRAY); line_ans(230, y - 10, 200); y -= 34
+        text(102, y - 8, "Respuesta / Answer:" if CUR["t"] == "es" else "Answer / Respuesta:", "DVB", 11, GRAY); line_ans(230, y - 10, 200); y -= 34
     L.ANS[key] = [i[1] for i in qs]
 
 def quiz(S):
@@ -91,13 +105,13 @@ def maze(S):
     y = instr(y, S["mz_ie"], S["mz_is"])
     walls, path = make_maze(13, 15, S["seed"]); cell = 30; x0 = (W - 13 * cell) / 2; y0 = 62
     draw_maze(walls, x0, y0, cell)
-    ctext(y0 + 15 * cell + 6, "START · SALIDA", "DVB", 11, GREEN, x=x0 + 1.5 * cell); ctext(y0 - 16, "FINISH · META", "DVB", 11, CORAL, x=x0 + 11.5 * cell)
+    ctext(y0 + 15 * cell + 6, bi("START · SALIDA", "SALIDA · START")[0] if False else ("SALIDA · START" if CUR["t"] == "es" else "START · SALIDA"), "DVB", 11, GREEN, x=x0 + 1.5 * cell); ctext(y0 - 16, ("META · FINISH" if CUR["t"] == "es" else "FINISH · META"), "DVB", 11, CORAL, x=x0 + 11.5 * cell)
     end()
 
 def sudoku(S):
     puz, sol = sudoku9(S["seed"])
-    new(); y = header("BRAIN GAME · NUMBERS", TEAL, "Sudoku", "Sudoku", 30)
-    y = instr(y, "Every row, column and 3×3 box holds 1 to 9 exactly once.", "Cada fila, columna y cuadro de 3×3 lleva del 1 al 9, sin repetir.")
+    new(); y = header("JUEGO MENTAL · NÚMEROS", TEAL, "Sudoku", "Sudoku", 30)
+    y = instr(y, "Cada fila, columna y cuadro de 3×3 lleva del 1 al 9, sin repetir.", "Every row, column and 3×3 box holds 1 to 9 exactly once.")
     cell = 46; x0 = (W - 9 * cell) / 2; ytop = y - 10
     for r in range(9):
         for k in range(9):
@@ -120,13 +134,13 @@ def goal_page(S):
     end()
 
 def calm(S):
-    new(); tag("TAKE FIVE · UNA PAUSA", TEAL)
-    ctext(H - 110, "A Little Break", "DVB", 30, NAVY); ctext(H - 136, "Una pequeña pausa", "DVB", 18, PURPLE)
-    para(0, H - 178, "Trace the square with your finger. Breathe in for 4, hold for 4, breathe out for 4, hold for 4. Do it a few times, then pick up a pencil and color.", "DV", 13, 440, center=True, lead=19, rgb=NAVY)
-    para(0, H - 250, "Traza el cuadrado con el dedo. Inhala 4, sostén 4, exhala 4, sostén 4. Repítelo varias veces y luego toma un lápiz y colorea.", "DV", 12, 440, center=True, lead=16, rgb=SPC)
+    new(); tag("UNA PAUSA · TAKE FIVE", TEAL)
+    ctext(H - 110, "Una pequeña pausa", "DVB", 30, NAVY); ctext(H - 136, "A Little Break", "DVB", 18, PURPLE)
+    para(0, H - 178, "Traza el cuadrado con el dedo. Inhala 4, sostén 4, exhala 4, sostén 4. Repítelo varias veces y luego toma un lápiz y colorea.", "DV", 13, 440, center=True, lead=19, rgb=NAVY)
+    para(0, H - 250, "Trace the square with your finger. Breathe in for 4, hold for 4, breathe out for 4, hold for 4. Do it a few times, then pick up a pencil and color.", "DV", 12, 440, center=True, lead=16, rgb=SPC)
     x0, y0, s = 171, 170, 270
     L.c.setStrokeColorRGB(*TEAL); L.c.setLineWidth(5); L.c.roundRect(x0, y0, s, s, 18, fill=0, stroke=1)
-    for t, (lab, es, px, py) in enumerate([("BREATHE IN", "inhala", x0 + s / 2, y0 + s + 14), ("HOLD", "sostén", x0 + s + 14, y0 + s / 2), ("BREATHE OUT", "exhala", x0 + s / 2, y0 - 22), ("HOLD", "sostén", x0 - 14, y0 + s / 2)]):
+    for t, (lab, es, px, py) in enumerate([("INHALA", "breathe in", x0 + s / 2, y0 + s + 14), ("SOSTÉN", "hold", x0 + s + 14, y0 + s / 2), ("EXHALA", "breathe out", x0 + s / 2, y0 - 22), ("SOSTÉN", "hold", x0 - 14, y0 + s / 2)]):
         if t in (1, 3):
             L.c.saveState(); L.c.translate(px, py); L.c.rotate(-90 if t == 1 else 90); ctext(0, f"{lab} · {es}", "DVB", 11, TEAL, x=0); L.c.restoreState()
         else: ctext(py, f"{lab} · {es}", "DVB", 11, TEAL, x=px)
@@ -136,8 +150,8 @@ def cert(S):
     new()
     L.c.setStrokeColorRGB(*GOLD); L.c.setLineWidth(8); L.c.rect(36, 36, W - 72, H - 72, fill=0, stroke=1)
     L.c.setStrokeColorRGB(*TEAL); L.c.setLineWidth(2); L.c.rect(50, 50, W - 100, H - 100, fill=0, stroke=1)
-    ctext(H - 140, "CERTIFICATE", "DVB", 38, TEAL); ctext(H - 176, S["cert_en"], "DVB", 24, NAVY); ctext(H - 206, S["cert_es"], "DVB", 17, PURPLE)
-    ctext(H - 300, "This certificate is awarded to / Este certificado es para", "DV", 13, GRAY)
+    ctext(H - 140, "CERTIFICADO" if CUR["t"] == "es" else "CERTIFICATE", "DVB", 38, TEAL); ctext(H - 176, S["cert_en"], "DVB", fit(S["cert_en"], "DVB", 24, W - 140), NAVY); ctext(H - 206, S["cert_es"], "DVB", fit(S["cert_es"], "DVB", 17, W - 140), PURPLE)
+    ctext(H - 300, "Este certificado es para / This certificate is awarded to" if CUR["t"] == "es" else "This certificate is awarded to / Este certificado es para", "DV", 13, GRAY)
     L.c.setStrokeColorRGB(*NAVY); L.c.setLineWidth(2); L.c.line(130, H - 384, W - 130, H - 384)
     ctext(H - 376, S["name"], "DVB", 58, TEAL)
     para(0, H - 440, S["cert_t1"], "DV", 15, 410, center=True, lead=22, rgb=NAVY)
@@ -146,28 +160,144 @@ def cert(S):
     simple_logo(W / 2, 80, 150); end()
 
 def last(S):
-    new(); tag("ANSWERS · RESPUESTAS", GRAY)
+    new(); tag(("RESPUESTAS · ANSWERS" if CUR["t"] == "es" else "ANSWERS · RESPUESTAS"), GRAY)
     ctext(H - 100, S["ans_title"], "DVB", 18, NAVY)
     ans = L.ANS[S["id"]]
     y = H - 135
     for k, a in enumerate(ans):
         y = para(66, y, f"{k + 1}. {a}", "DV", 12, 480, lead=17, rgb=NAVY)
+    if S.get("_ans_match"): y = para(66, y - 2, "Match It: " + S["_ans_match"], "DV", 11, 480, lead=15, rgb=NAVY)
+    if S.get("_ans_cipher"): y = para(66, y - 2, "Secret message: " + S["_ans_cipher"], "DV", 11, 480, lead=15, rgb=NAVY)
     y = para(66, y - 4, S["note_en"], "DV", 11, 480, lead=15, rgb=GRAY)
     y = para(66, y - 2, S["note_es"], "DV", 11, 480, lead=15, rgb=GRAY)
     yy = min(y - 30, 380)
     L.c.setFillColorRGB(.96, .96, .96); L.c.roundRect(40, 60, W - 80, yy - 50, 16, fill=1, stroke=0)
-    ctext(yy - 22, "Want a book like this for someone you love?", "DVB", 17, NAVY); ctext(yy - 44, "¿Quieres un libro como este para alguien que amas?", "DVB", 15, PURPLE)
+    a1, a2 = bi("Want a book like this for someone you love?", "¿Quieres un libro como este para alguien que amas?")
+    b1, b2 = bi("This is a SAMPLE with a fictional family. Your book is made around the person you choose: their name, their interests and their level.", "Esta es una MUESTRA con una familia ficticia. Tu libro se crea alrededor de la persona que elijas: su nombre, sus intereses y su nivel.")
+    ctext(yy - 22, a1, "DVB", 17, NAVY); ctext(yy - 44, a2, "DVB", 15, PURPLE)
     t = yy - 72
-    t = para(70, t, "This is a SAMPLE with a fictional family. Your book is made around the person you choose: their name, their interests and their level.", "DV", 11, 470, lead=15, rgb=NAVY)
-    t = para(70, t - 2, "Esta es una MUESTRA con una familia ficticia. Tu libro se crea alrededor de la persona que elijas: su nombre, sus intereses y su nivel.", "DV", 11, 470, lead=15, rgb=SPC)
+    t = para(70, t, b1, "DV", 11, 470, lead=15, rgb=NAVY)
+    t = para(70, t - 2, b2, "DV", 11, 470, lead=15, rgb=SPC)
     ctext(t - 22, "info@ramplinguistic.com  ·  (561) 408-5694", "DVB", 13, NAVY)
     ctext(t - 42, "RAMP Linguistic Society Publishing", "DVB", 12, PURPLE)
     end()
 
+import pronounce, random as _r
+VCOL = [TEAL, CORAL, GOLD, NAVY, GREEN]
+def pron_page(S):
+    new(); tag(("DILO EN VOZ ALTA · SAY IT OUT LOUD" if CUR["t"] == "es" else "SAY IT OUT LOUD · DILO EN VOZ ALTA"), S["rgb"])
+    if S["id"] == "carmen":
+        ctext(H - 110, "Say It Out Loud", "DVB", 30, NAVY); ctext(H - 136, "Dilo en voz alta", "DVB", 18, PURPLE)
+        y = para(0, H - 172, "English spelling can surprise you. Say each word slowly. CAPITALS show the strong syllable.", "DV", 13, 450, center=True, lead=19, rgb=NAVY)
+        y = para(0, y - 2, "La ortografía del inglés puede sorprenderte. Di cada palabra despacio. Las MAYÚSCULAS marcan la sílaba fuerte.", "DV", 13, 450, center=True, lead=19, rgb=SPC)
+        rows = [("garden", "GAR-den", "el jardín"), ("tomato", "tuh-MEY-toh", "el tomate"), ("flower", "FLAU-er", "la flor"), ("kitchen", "KI-chen", "la cocina"),
+                ("basket", "BAS-ket", "la canasta"), ("fresh", "fresh (como “sh” en “shhh”)", "fresco")]
+        for k, (a, b, d) in enumerate(rows):
+            yy = y - 36 - k * 52; L.c.setFillColorRGB(.96, .96, .96); L.c.roundRect(60, yy - 14, W - 120, 44, 10, fill=1, stroke=0)
+            text(76, yy + 6, a, "DVB", 16, NAVY); text(220, yy + 6, b, "DVB", 13, VCOL[k % 5] if k % 5 != 2 else NAVY); text(76, yy - 8, d, "DV", 11, GRAY)
+        end(); return
+    ctext(H - 110, "Dilo en voz alta", "DVB", 30, NAVY); ctext(H - 136, "Say It Out Loud", "DVB", 18, PURPLE)
+    y = para(0, H - 168, "Las vocales del español siempre suenan igual. Las MAYÚSCULAS marcan la sílaba fuerte.", "DV", 13, 450, center=True, lead=19, rgb=NAVY)
+    y = para(0, y - 2, "Spanish vowels always sound the same. CAPITALS show the strong syllable.", "DV", 13, 450, center=True, lead=19, rgb=SPC)
+    for k, (Lt, snd, ex) in enumerate([("A", "ah", "mamá"), ("E", "eh", "peso"), ("I", "ee", "sí"), ("O", "oh", "sol"), ("U", "oo", "luna")]):
+        x = 60 + k * 100; L.c.setFillColorRGB(*VCOL[k]); L.c.roundRect(x, y - 110, 88, 96, 14, stroke=0, fill=1)
+        ctext(y - 62, Lt, "DVB", 48, (1, 1, 1), x=x + 44); ctext(y - 86, snd, "DVB", 14, (1, 1, 1), x=x + 44); ctext(y - 128, ex, "DV", 12, NAVY, x=x + 44)
+    y0 = y - 170
+    for k, (es, en) in enumerate(S["pics_words"]):
+        yy = y0 - k * 44; L.c.setFillColorRGB(.96, .96, .96); L.c.roundRect(60, yy - 10, W - 120, 36, 10, fill=1, stroke=0)
+        text(76, yy + 6, es, "DVB", 14, NAVY); text(250, yy + 6, pronounce.respell(es), "DV", 13, PINK); text(430, yy + 6, en, "DV", 11, GRAY)
+    ctext(46, "El libro completo trae una guía para cada palabra en español.", "DV", 11, GRAY)
+    end()
+
+def match_page(S):
+    new(); y = header(*(("UNE · MATCH", S["rgb"], "Une las parejas", "Match It", 28) if CUR["t"] == "es" else ("MATCH · UNE", S["rgb"], "Match It", "Une las parejas", 28)))
+    y = instr(y, S["mt_ie"], S["mt_is"])
+    pairs = S["match"]; rnd = _r.Random(S["seed"]); right = [p[1] for p in pairs]; rnd.shuffle(right)
+    for k, (a, _) in enumerate(pairs):
+        yy = y - 50 - k * 74
+        L.c.setFillColorRGB(.96, .96, .96); L.c.roundRect(60, yy - 14, 210, 46, 10, fill=1, stroke=0); L.c.roundRect(W - 270, yy - 14, 210, 46, 10, fill=1, stroke=0)
+        ctext(yy + 4, a, "DVB", 15, NAVY, x=165); ctext(yy + 4, right[k], "DV", 14, SPC, x=W - 165)
+        for cx in (282, W - 282): L.c.setFillColorRGB(*S["rgb"]); L.c.circle(cx, yy + 9, 6, fill=1, stroke=0)
+    S["_ans_match"] = ", ".join(f"{a} = {b}" for a, b in pairs)
+    end()
+
+def count_page(S):
+    new(); y = header("CUENTA · COUNT", S["rgb"], "Cuenta y escribe", "Count and Write", 28)
+    y = instr(y, "Cuenta los balones. Escribe el número y dilo en español.", "Count the balls. Write the number, then say it in Spanish.")
+    names = ["uno", "dos", "tres", "cuatro", "cinco"]
+    for k in range(5):
+        yy = y - 60 - k * 96
+        L.c.setFillColorRGB(.96, .96, .96); L.c.roundRect(54, yy - 24, W - 108, 84, 14, fill=1, stroke=0)
+        for j in range(k + 1):
+            cx = 90 + j * 44; L.c.setStrokeColorRGB(*NAVY); L.c.setLineWidth(2); L.c.setFillColorRGB(1, 1, 1); L.c.circle(cx, yy + 18, 17, fill=1, stroke=1)
+            L.c.setFillColorRGB(*NAVY); L.c.circle(cx, yy + 18, 6, fill=1, stroke=0)
+        L.c.setStrokeColorRGB(.6, .6, .6); L.c.setLineWidth(1.5); L.c.roundRect(W - 190, yy - 6, 50, 50, 8, fill=0, stroke=1)
+        text(W - 125, yy + 8, "= ?", "DVB", 18, NAVY); text(W - 125, yy - 12, names[k], "DV", 11, GRAY)
+    end()
+
+def colors_page(S):
+    new(); y = header("COLORES · COLORS", S["rgb"], "Mezcla los colores", "Mix the Colors", 28)
+    y = instr(y, "Pinta los círculos. ¿Qué color forman dos colores?", "Paint the circles. What color do two colors make?")
+    mixes = [((.2, .45, .9), (.98, .85, .1), (.2, .7, .3), "azul + amarillo = verde", "blue + yellow = green"),
+             ((.9, .2, .2), (.98, .85, .1), (1, .55, .1), "rojo + amarillo = naranja", "red + yellow = orange"),
+             ((.9, .2, .2), (.2, .45, .9), (.55, .3, .75), "rojo + azul = morado", "red + blue = purple"),
+             ((.9, .2, .2), (1, 1, 1), (1, .7, .78), "rojo + blanco = rosado", "red + white = pink")]
+    for k, (a, b, m, es, en) in enumerate(mixes):
+        yy = y - 80 - k * 128
+        for cx, col in ((120, a), (230, b), (440, m)):
+            L.c.setFillColorRGB(*col); L.c.setStrokeColorRGB(*NAVY); L.c.setLineWidth(2); L.c.circle(cx, yy + 20, 36, fill=1, stroke=1)
+        ctext(yy + 12, "+", "DVB", 34, NAVY, x=175); ctext(yy + 12, "=", "DVB", 34, NAVY, x=335)
+        ctext(yy - 36, es, "DVB", 13, NAVY, x=W / 2); ctext(yy - 52, en, "DV", 11, GRAY, x=W / 2)
+    end()
+
+def cipher_page(S):
+    msg = "EL DINERO CRECE CON EL TIEMPO"
+    new(); y = header("CÓDIGO · CODE", S["rgb"], "Mensaje secreto", "Secret Message", 28)
+    y = instr(y, "Cada letra avanzó 3 pasos (la A pasó a ser D). Retrocede 3 para leerla.", "Each letter moved 3 steps forward (A became D). Shift back 3 to read it.")
+    enc = caesar(msg, 3)
+    ctext(y - 50, enc, "DVB", 20, NAVY)
+    ctext(y - 90, "Alphabet / Alfabeto", "DVB", 12, GRAY)
+    al = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for k, ch in enumerate(al):
+        x = 56 + (k % 13) * 38; yy = y - 125 - (k // 13) * 40
+        L.c.setStrokeColorRGB(.7, .7, .7); L.c.rect(x, yy - 8, 36, 32, fill=0, stroke=1); ctext(yy + 2, ch, "DVB", 14, NAVY, x=x + 18)
+    for k in range(3):
+        L.c.setStrokeColorRGB(.6, .6, .6); L.c.setLineWidth(1.4); L.c.line(70, y - 250 - k * 50, W - 70, y - 250 - k * 50)
+    para(70, y - 400, "Ahora escribe tu propio mensaje secreto en español y dáselo a un amigo.", "DV", 12, 470, lead=17, rgb=NAVY)
+    para(70, y - 440, "Now write your own secret message in Spanish and give it to a friend.", "DV", 12, 470, lead=17, rgb=SPC)
+    S["_ans_cipher"] = msg + " (el dinero crece con el tiempo)"
+    end()
+
+def postcard_page(S):
+    new(); tag("WRITE · ESCRIBE", S["rgb"]); ctext(H - 110, "A Postcard in English", "DVB", 28, NAVY); ctext(H - 138, "Una postal en inglés", "DVB", 18, PURPLE)
+    y = para(0, H - 172, "Write to someone you love. Use the starters if you like.", "DV", 13, 440, center=True, lead=19, rgb=NAVY)
+    y = para(0, y - 2, "Escríbele a alguien que quieras. Usa las frases de apoyo si quieres.", "DV", 13, 440, center=True, lead=19, rgb=SPC)
+    L.c.setStrokeColorRGB(*PURPLE); L.c.setLineWidth(3); L.c.roundRect(60, 120, W - 120, 380, 16, fill=0, stroke=1)
+    L.c.setLineWidth(1.2); L.c.line(W / 2 + 40, 140, W / 2 + 40, 480)
+    text(80, 470, "Dear ______,", "DVB", 14, NAVY)
+    for k, t in enumerate(["Today I am in my garden.", "The tomatoes are ______.", "I am learning English because ______."]):
+        text(80, 430 - k * 60, t, "DV", 12, GRAY); L.c.setStrokeColorRGB(.7, .7, .7); L.c.setLineWidth(1); L.c.line(80, 412 - k * 60, W / 2 + 20, 412 - k * 60)
+    text(80, 200, "With love, ______", "DVB", 14, NAVY)
+    text(W / 2 + 60, 470, "Stamp / Sello", "DV", 11, GRAY); L.c.setDash(3, 4); L.c.rect(W - 150, 420, 70, 55, fill=0, stroke=1); L.c.setDash()
+    for k in range(3): L.c.setStrokeColorRGB(.7, .7, .7); L.c.line(W / 2 + 60, 380 - k * 40, W - 80, 380 - k * 40)
+    end()
+
+def hunt_page(S):
+    new(); y = header(*(("BÚSQUEDA · TREASURE HUNT", S["rgb"], "Búsqueda del tesoro", "Treasure Hunt", 28) if CUR["t"] == "es" else ("TREASURE HUNT · BÚSQUEDA", S["rgb"], "Treasure Hunt", "Búsqueda del tesoro", 28)))
+    y = instr(y, S["hu_ie"], S["hu_is"])
+    for k, (a, b) in enumerate(S["hunt"]):
+        yy = y - 56 - k * 80
+        L.c.setFillColorRGB(.96, .96, .96); L.c.roundRect(60, yy - 22, W - 120, 62, 12, fill=1, stroke=0)
+        L.c.setStrokeColorRGB(*S["rgb"]); L.c.setLineWidth(2.5); L.c.roundRect(76, yy - 4, 28, 28, 5, fill=0, stroke=1)
+        text(124, yy + 14, a, "DVB", 16, NAVY); text(124, yy - 6, b, "DV", 12, GRAY)
+    end()
+
 def build(S):
+    S = target_first(S)
     L.ANS.clear()
     L.start(OUTDIR + S["id"] + "-sample.pdf", S["doc_title"])
     cover(S); welcome(S); pic(S, 0); wsearch(S); pic(S, 1); quiz(S); pic(S, 2)
+    pron_page(S); match_page(S); S["special"](S); hunt_page(S)
     S["p8"](S); S["p9"](S); S["p10"](S); cert(S); last(S)
     L.c.save(); print(S["id"], "pages", L.pg[0])
 
@@ -199,7 +329,12 @@ MATEO = dict(
     dr_tag="MY IDEAS · MIS IDEAS", dr_en="Draw Your Dinosaur", dr_es="Dibuja tu dinosaurio",
     cert_en="OF SOCCER STAR AND EXPLORER", cert_es="DE ESTRELLA DEL FÚTBOL Y EXPLORADOR",
     cert_t1="for coloring, playing, counting and learning new Spanish words.", cert_t2="por colorear, jugar, contar y aprender palabras nuevas en español.")
-MATEO.update(ans_title="For the grown-up / Para el adulto", note_en="Word search and maze: every word and the path can be found. Full books include complete answer keys.", note_es="Sopa de letras y laberinto: se pueden encontrar todas las palabras y el camino. Los libros completos incluyen todas las respuestas.")
+MATEO.update(ans_title="Para el adulto / For the grown-up", note_en="Word search and maze: every word and the path can be found. Full books include complete answer keys.", note_es="Sopa de letras y laberinto: se pueden encontrar todas las palabras y el camino. Los libros completos incluyen todas las respuestas.")
+MATEO.update(pics_words=[("el balón", "ball"), ("el gol", "goal"), ("el equipo", "team"), ("el dinosaurio", "dinosaur"), ("el museo", "museum"), ("la lupa", "magnifying glass")],
+    mt_ie="Draw a line from each Spanish word to its English word.", mt_is="Une con una línea cada palabra en español con su palabra en inglés.",
+    match=[("el balón", "ball"), ("el gol", "goal"), ("el equipo", "team"), ("el hueso", "bone"), ("la cola", "tail")],
+    hu_ie="Find these things at home. Check the box and say the word out loud.", hu_is="Busca estas cosas en casa. Marca la casilla y di la palabra en voz alta.",
+    hunt=[("un balón", "a ball"), ("un dinosaurio de juguete", "a toy dinosaur"), ("una camiseta roja", "a red shirt"), ("un zapato", "a shoe"), ("un libro", "a book"), ("una taza", "a cup")], special=count_page)
 MATEO["p8"] = maze; MATEO["p9"] = draw_page; MATEO["p10"] = calm
 
 SOFIA = dict(
@@ -228,7 +363,12 @@ SOFIA = dict(
     dr_tag="MY IDEAS · MIS IDEAS", dr_en="Draw Your Dream Horse", dr_es="Dibuja tu caballo soñado",
     cert_en="OF ARTIST AND HORSE LOVER", cert_es="DE ARTISTA Y AMANTE DE LOS CABALLOS",
     cert_t1="for coloring, creating, solving puzzles and learning new Spanish words.", cert_t2="por colorear, crear, resolver acertijos y aprender palabras nuevas en español.")
-SOFIA.update(ans_title="For the grown-up / Para el adulto", note_en="Word search and maze: every word and the path can be found. Full books include complete answer keys.", note_es="Sopa de letras y laberinto: se pueden encontrar todas las palabras y el camino. Los libros completos incluyen todas las respuestas.")
+SOFIA.update(ans_title="Para el adulto / For the grown-up", note_en="Word search and maze: every word and the path can be found. Full books include complete answer keys.", note_es="Sopa de letras y laberinto: se pueden encontrar todas las palabras y el camino. Los libros completos incluyen todas las respuestas.")
+SOFIA.update(pics_words=[("el caballo", "horse"), ("el prado", "meadow"), ("el pincel", "paintbrush"), ("el lienzo", "canvas"), ("la crin", "mane"), ("el diseño", "design")],
+    mt_ie="Draw a line from each Spanish word to its English word.", mt_is="Une con una línea cada palabra en español con su palabra en inglés.",
+    match=[("el caballo", "horse"), ("el pincel", "paintbrush"), ("el lienzo", "canvas"), ("la crin", "mane"), ("el prado", "meadow")],
+    hu_ie="Find these things at home. Check the box and say the word out loud.", hu_is="Busca estas cosas en casa. Marca la casilla y di la palabra en voz alta.",
+    hunt=[("un pincel", "a paintbrush"), ("algo rojo", "something red"), ("una flor", "a flower"), ("un lápiz", "a pencil"), ("una foto de un caballo", "a photo of a horse"), ("un papel blanco", "a white paper")], special=colors_page)
 SOFIA["p8"] = maze; SOFIA["p9"] = draw_page; SOFIA["p10"] = calm
 
 DANIEL = dict(
@@ -258,7 +398,12 @@ DANIEL = dict(
     gl_ie="What do you want to save for? How much, and by when? Write your plan.", gl_is="¿Para qué quieres ahorrar? ¿Cuánto y para cuándo? Escribe tu plan.",
     cert_en="OF MATH AND MONEY CHAMPION", cert_es="DE CAMPEÓN DE MATEMÁTICAS Y DINERO",
     cert_t1="for solving hard puzzles, thinking big and learning Spanish along the way.", cert_t2="por resolver acertijos difíciles, pensar en grande y aprender español en el camino.")
-DANIEL.update(ans_title="Answer key / Respuestas", note_en="Word search and sudoku: the sudoku solution and word positions are in the full book's answer key.", note_es="Sopa de letras y sudoku: la solución del sudoku y la posición de las palabras están en las respuestas del libro completo.")
+DANIEL.update(ans_title="Respuestas / Answer key", note_en="Word search and sudoku: the sudoku solution and word positions are in the full book's answer key.", note_es="Sopa de letras y sudoku: la solución del sudoku y la posición de las palabras están en las respuestas del libro completo.")
+DANIEL.update(pics_words=[("el ahorro", "savings"), ("la bolsa", "stock market"), ("el patrón", "pattern"), ("el número", "number"), ("la calculadora", "calculator"), ("la espiral", "spiral")],
+    mt_ie="Draw a line from each Spanish word to its English word.", mt_is="Une con una línea cada palabra en español con su palabra en inglés.",
+    match=[("el ahorro", "savings"), ("el precio", "price"), ("la deuda", "debt"), ("el banco", "bank"), ("el sueldo", "salary")],
+    hu_ie="Find these things at home. Check the box and say the word out loud.", hu_is="Busca estas cosas en casa. Marca la casilla y di la palabra en voz alta.",
+    hunt=[("una moneda", "a coin"), ("un billete", "a bill"), ("una calculadora", "a calculator"), ("un recibo", "a receipt"), ("un reloj", "a clock"), ("una tarjeta", "a card")], special=cipher_page)
 DANIEL["p8"] = sudoku; DANIEL["p9"] = goal_page; DANIEL["p10"] = calm
 
 def mand_page(S, idx): pic(S, idx)
@@ -293,6 +438,10 @@ def c_p8(S): pic(S, 3)
 def c_p9(S): pic(S, 4)
 def c_p10(S): pic(S, 5)
 CARMEN.update(ans_title="Answer key / Respuestas", note_en="Word search: the word positions are in the full book's answer key.", note_es="Sopa de letras: la posición de las palabras está en las respuestas del libro completo.")
+CARMEN.update(pics_words=[], mt_ie="Draw a line from each English word to its Spanish word.", mt_is="Une con una línea cada palabra en inglés con su palabra en español.",
+    match=[("garden", "el jardín"), ("tomato", "el tomate"), ("basket", "la canasta"), ("window", "la ventana"), ("spoon", "la cuchara")],
+    hu_ie="Find these things at home. Check the box and say the word in English.", hu_is="Busca estas cosas en casa. Marca la casilla y di la palabra en inglés.",
+    hunt=[("a tomato", "un tomate"), ("a spoon", "una cuchara"), ("a plant", "una planta"), ("a cup", "una taza"), ("a window", "una ventana"), ("a book", "un libro")], special=postcard_page)
 CARMEN["p8"] = c_p8; CARMEN["p9"] = c_p9; CARMEN["p10"] = c_p10
 
 if __name__ == "__main__":
