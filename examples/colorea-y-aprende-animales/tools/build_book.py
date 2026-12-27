@@ -538,13 +538,13 @@ def brain_page(ci):
         def f(c):
             head(c, "Encierra en un círculo la palabra que no pertenece.   Circle the one that doesn't belong.")
             for i, (ws, o, why) in enumerate(ODD):
-                y = 680 - i * 92
+                y = 686 - i * 100
                 c.setFont("DVB", 15); c.setFillColorRGB(0, .5, .5); c.drawString(54, y, f"{i+1}.")
                 c.setFillColorRGB(0, 0, 0);
                 for j, w in enumerate(ws):
                     x = 90 + j * 118
                     c.setFont("DV", 14); c.drawString(x, y, A[w][0])
-                    thumb(c, w, x, y - 66, 58)
+                    thumb(c, w, x, y - 94, 86)
             footer(c, CH[ci][0])
     return [("one", f)]
 

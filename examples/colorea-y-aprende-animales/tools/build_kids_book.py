@@ -118,8 +118,8 @@ def parents_page(c):
      "How to help: read the word and sentence aloud together, let your child color, and repeat the word while coloring. You do not need to speak Spanish: the pronunciation guide at the end of the book shows how to say each word.",
      "Las letras y los sonidos del español son parecidos a los del inglés, con algunas diferencias (por ejemplo, la j suena como la h de «hat» en inglés y la rr se pronuncia vibrando la lengua). La guía lo explica.",
      "Spanish letters and sounds are similar to English, with a few differences (for example, j sounds like the h in 'hat', and rr is rolled). The guide explains it.",
-     "Juegos: al final de cada capítulo hay una sopa de letras, unir dibujos con palabras, trazar y escribir palabras, contar animales (con los números en español), letras que faltan y un laberinto. En la sopa de letras y en las letras que faltan no usamos acentos; la Ñ sí se usa. Las respuestas están al final.",
-     "Games: at the end of each chapter there is a word search, picture-to-word matching, word tracing, counting with Spanish number words, missing letters and a maze. We leave out accents in the word search and missing-letter games; Ñ is used. The answers are at the end.",
+     "Juegos: al final de cada capítulo hay una sopa de letras, unir dibujos con palabras, dibujar, trazar y escribir palabras, contar animales (con los números en español), letras que faltan y un laberinto. En la sopa de letras y en las letras que faltan no usamos acentos; la Ñ sí se usa. Las respuestas están al final.",
+     "Games: at the end of each chapter there is a word search, picture-to-word matching, drawing, word tracing, counting with Spanish number words, missing letters and a maze. We leave out accents in the word search and missing-letter games; Ñ is used. The answers are at the end.",
      "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva!", "Children learn at their own pace. What matters is having fun and celebrating each new word!"]
     y = 645
     for i, t in enumerate(paras):
@@ -147,10 +147,12 @@ def howto_page(c):
     c.setFillColorRGB(0, 0, 0); c.setFont("DVB", 13); c.drawString(78, 212, "Un consejo · A tip")
     c.setFont("DV", 11.5)
     tip = ("Los dibujos están impresos en una sola cara, con la página de atrás en blanco. Si usas marcadores, "
-           "pon una hoja detrás del dibujo por si la tinta traspasa el papel. Con crayones y lápices no hace falta. "
-           "Coloring pages are printed on one side only. If you use markers, place a sheet of paper behind the page in case ink shows through.")
+           "pon una hoja detrás del dibujo por si la tinta traspasa el papel. Con crayones y lápices no hace falta.")
+    tip2 = "Coloring pages are printed on one side only. If you use markers, place a sheet of paper behind the page in case ink shows through."
     yy = 192
     for ln in wrap(tip, "DV", 11.5, 456): c.drawString(78, yy, ln); yy -= 15.5
+    c.setFillColorRGB(.35, .35, .35); yy -= 3
+    for ln in wrap(tip2, "DV", 11.5, 456): c.drawString(78, yy, ln); yy -= 15.5
 
 def color_page(ci, n, k):
     def f(c):
@@ -222,24 +224,24 @@ def cw_page(ci):
 def match_page(ci):
     ks = CH[ci][2][4:10]; rnd = random.Random(ci + 50)
     words = ks[:]; rnd.shuffle(words)
-    ANS.append(("txt", ci, "Une con una línea", [f"dibujo {i + 1} → {chr(65 + words.index(k))} ({K[k][0].split()[1]})" for i, k in enumerate(ks)]))
+    ANS.append(("txt", ci, "Une con una línea · Matching", [f"dibujo {i + 1} → {chr(65 + words.index(k))} ({K[k][0].split()[1]})" for i, k in enumerate(ks)]))
     def f(c):
         head(c, "Une con una línea", "Une cada dibujo con su palabra.   Draw a line from each picture to its word.", ci)
         for i, k in enumerate(ks):
             y = 700 - i * 104
             thumb(c, k, 70, y - 90, 90); c.setFillColorRGB(0, 0, 0)
             c.setFont("DVB", 14); c.drawString(50, y - 14, str(i + 1))
-            c.circle(180, y - 45, 5, stroke=1, fill=0)
+            c.setLineWidth(1.5); c.circle(190, y - 45, 11, stroke=1, fill=0)
         for i, k in enumerate(words):
             y = 700 - i * 104
-            c.circle(400, y - 45, 5, stroke=1, fill=0)
-            c.setFont("DVB", 22); c.setFillColorRGB(0, 0, 0); c.drawString(420, y - 52, K[k][0].split()[1])
-            c.setFont("DVB", 14); c.setFillColorRGB(0, .5, .5); c.drawString(372, y - 50, chr(65 + i))
+            c.setLineWidth(1.5); c.circle(330, y - 45, 11, stroke=1, fill=0)
+            c.setFont("DVB", 22); c.setFillColorRGB(0, 0, 0); c.drawString(380, y - 52, K[k][0].split()[1])
+            c.setFont("DVB", 14); c.setFillColorRGB(0, .5, .5); c.drawString(350, y - 50, chr(65 + i))
         footer(c, CHN(ci))
     return f
 
-NUM = [("1", "uno", "OO-noh"), ("2", "dos", "dohs"), ("3", "tres", "trehs"), ("4", "cuatro", "KWAH-troh"), ("5", "cinco", "SEEN-koh"),
-       ("6", "seis", "sayss"), ("7", "siete", "SYEH-teh"), ("8", "ocho", "OH-choh"), ("9", "nueve", "NWEH-veh"), ("10", "diez", "dyehs")]
+NUM = [("1", "uno", "OO-noh"), ("2", "dos", "DOHS"), ("3", "tres", "TREHS"), ("4", "cuatro", "KWAH-troh"), ("5", "cinco", "SEEN-koh"),
+       ("6", "seis", "SAYSS"), ("7", "siete", "SYEH-teh"), ("8", "ocho", "OH-choh"), ("9", "nueve", "NWEH-veh"), ("10", "diez", "DYEHS")]
 COUNTS = [[2, 4, 1, 5, 3], [3, 6, 2, 7, 4], [5, 8, 3, 6, 9], [7, 10, 4, 8, 9]]
 
 def trace_page(ci):
@@ -249,14 +251,14 @@ def trace_page(ci):
         for i, k in enumerate(ks):
             y = 705 - i * 108; w = K[k][0].split()[1]
             thumb(c, k, 48, y - 90, 90)
-            c.setFont("DVB", 44); c.setFillColorRGB(.72, .72, .72); c.drawString(150, y - 40, w)
+            c.setFont("DVB", 44); c.setFillColorRGB(.55, .55, .55); c.drawString(150, y - 40, w)
             c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(1.2); c.line(150, y - 82, 560, y - 82)
             c.setStrokeColorRGB(.75, .75, .75); c.setLineWidth(.6); c.setDash(3, 3); c.line(150, y - 62, 560, y - 62); c.setDash()
         footer(c, CHN(ci))
     return f
 
 def count_page(ci):
-    ks = CH[ci][2]; cnt = COUNTS[ci]; items = [(ks[i * 2], n) for i, n in enumerate(cnt)]
+    ks = CH[ci][2]; cnt = COUNTS[ci]; items = [(('caballo' if ks[i * 2] == 'gallina' else ks[i * 2]), n) for i, n in enumerate(cnt)]
     ANS.append(("txt", ci, "Cuenta · Count", [f"{i + 1}. {K[k][0]}: {n} ({NUM[n - 1][1]})" for i, (k, n) in enumerate(items)]))
     def f(c):
         head(c, "Cuenta", "Cuenta los animales y escribe el número.   Count the animals and write the number.", ci)
@@ -271,7 +273,7 @@ def count_page(ci):
             for j in range(n): thumb(c, k, 50 + j * 52, y - 62, 62)
             c.setFont("DVB", 15); c.setFillColorRGB(0, 0, 0); c.drawString(50, y - 78, "Hay")
             c.setLineWidth(1.2); c.line(92, y - 80, 150, y - 80)
-            c.setFont("DV", 11); c.setFillColorRGB(.35, .35, .35); c.drawString(160, y - 78, "There are ___")
+            c.setFont("DV", 11); c.setFillColorRGB(.35, .35, .35); c.drawString(160, y - 78, "How many?")
         footer(c, CHN(ci))
     return f
 
@@ -280,7 +282,7 @@ def letters_page(ci):
     rnd = random.Random(ci + 60); mis = []
     for k in ks:
         w = plain(k); opts = [i for i in range(1, len(w)) if w[i] != "Ñ"]; mis.append((k, w, rnd.choice(opts)))
-    ANS.append(("txt", ci, "Letras que faltan · Missing letters", [f"{i + 1}. {w}" for i, (k, w, ix) in enumerate(mis)]))
+    ANS.append(("txt", ci, "Letras que faltan · Missing letters (sin acentos · no accents)", [f"{i + 1}. {w}" for i, (k, w, ix) in enumerate(mis)]))
     def f(c):
         head(c, "Letras que faltan", "Escribe la letra que falta.   Write the missing letter.", ci)
         for i, (k, w, ix) in enumerate(mis):
@@ -367,17 +369,17 @@ def guide_pages():
                 c.setFillColorRGB(.4, .4, .4)
             else:
                 c.setFillColorRGB(0, 0, 0); c.setFont("DVB", 11); c.drawString(50, 235, "Cómo leer la guía · How to read the guide")
-                notes = ["Las letras en MAYÚSCULAS son la sílaba que se dice más fuerte.  CAPITAL letters = the stressed syllable.",
+                notes = ["Las letras en MAYÚSCULAS son la sílaba que se dice más fuerte.", "CAPITAL letters = the stressed syllable.",
                          "ah = a en \"father\" · eh = e en \"bed\" · ee = i en \"see\" · oh = o en \"go\" · oo = u en \"moon\".",
-                         "h en esta guía = la j española: como la h de «hat» (ah-BEH-hah = abeja).  h here = the Spanish j.",
-                         "rr = la r vibrante: toca el paladar con la punta de la lengua varias veces (como un motor).  rr = rolled r.",
-                         "En español la h escrita no se pronuncia, y la ll suena parecida a la y.  The written h is silent; ll sounds like y.",
-                         "Es una guía aproximada: ¡escucha, repite y practica con alguien que hable español!  It is an approximate guide."]
-                yy = 215
+                         "h en esta guía = la j española: como la h de «hat» (ah-BEH-hah = abeja).", "h here = the Spanish j.",
+                         "rr = la r vibrante: toca el paladar con la punta de la lengua varias veces (como un motor).", "rr = rolled r.",
+                         "En español la h escrita no se pronuncia, y la ll suena parecida a la y.", "The written h is silent; ll sounds like y.",
+                         "Es una guía aproximada: ¡escucha, repite y practica con alguien que hable español!", "It is an approximate guide: listen, repeat and practice with someone who speaks Spanish."]
+                yy = 222
                 for t in notes:
                     c.setFont("DV", 11); c.setFillColorRGB(.15, .15, .15)
-                    for ln in wrap(t, "DV", 11, 505): c.drawString(50, yy, ln); yy -= 13.5
-                    yy -= 4
+                    for ln in wrap(t, "DV", 11, 505): c.drawString(50, yy, ln); yy -= 13
+                    yy -= 2
             c.setFillColorRGB(0, 0, 0); c.setFont("DV", 11); c.drawCentredString(W / 2, 20, str(page_no[0]))
         res.append(f)
     return res
@@ -388,9 +390,9 @@ def answer_pages():
         def f(c, ci=ci):
             ctext(c, f"Respuestas · {CHN(ci)}", W / 2, 750, "DVS", 22, NAVY)
             a_ws = [a for a in ANS if a[0] == "ws" and a[1] == ci][0]; g, place = a_ws[2], a_ws[3]; n = len(g); cell = 18
-            ctext(c, "Sopa de letras", 150, 722, "DVB", 11, TEAL); draw_ws(c, g, place, 150 - cell * n / 2, 712, cell, hilite=True, font=11)
+            ctext(c, "Sopa de letras · Word search", 150, 722, "DVB", 11, TEAL); draw_ws(c, g, place, 150 - cell * n / 2, 712, cell, hilite=True, font=11)
             m = [a for a in ANS if a[0] == "mz" and a[1] == ci][0]; mc = 17
-            ctext(c, "Laberinto", 440, 722, "DVB", 11, TEAL)
+            ctext(c, "Laberinto · Maze", 440, 722, "DVB", 11, TEAL)
             draw_maze(c, m[2], 440 - mc * MZ_C / 2, 712, mc, path=m[3], lw=1)
             y = 500
             for a in [a for a in ANS if a[0] == "txt" and a[1] == ci]:
@@ -482,7 +484,7 @@ def build_cover(n_pages, ppp=0.002252):
     bb.ctext(c, "Color. Learn. Play.", bx, 668, "DV", 13, cream)
     items = [("40 dibujos de animales para colorear", "40 animal pictures to color"),
              ("Una palabra y una oración corta en cada página, con inglés", "One word and one short sentence on every page, with English"),
-             ("Sopas de letras, contar, trazar palabras y laberintos", "Word searches, counting, word tracing and mazes"),
+             ("Sopas de letras, contar, trazar, unir y laberintos", "Word searches, counting, tracing, matching and mazes"),
              ("Guía de pronunciación al final del libro", "Pronunciation guide at the end"),
              ("Dibujos en una sola cara; la página de atrás queda en blanco", "Pictures on one side; the back stays blank for markers")]
     y = 620
