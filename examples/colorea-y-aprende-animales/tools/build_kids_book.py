@@ -58,7 +58,7 @@ K = {
  "mariposa": ("la mariposa", "butterfly", "La mariposa vuela.", "The butterfly flies.", "mah-ree-POH-sah"),
  "ratón": ("el ratón", "mouse", "El ratón come queso.", "The mouse eats cheese.", "rah-TOHN"),
 }
-# chapters: (name, English, animals) -- first 6 = word search, 4..9 = matching, 6..9 = unscramble, 2..5 = missing letters
+# chapters: (name, English, animals) -- first 6 = word search, 4..9 = matching, shortest 6 = trace, every 2nd = count, shortest 6 (4+ letters) = missing letter
 CH = [
  ("La granja", "The farm", ["vaca", "cerdo", "oveja", "gato", "pato", "perro", "gallina", "caballo", "burro", "conejo"]),
  ("La selva y la sabana", "Jungle and savanna", ["león", "tigre", "cebra", "mono", "loro", "jirafa", "elefante", "serpiente", "cocodrilo", "flamenco"]),
@@ -87,7 +87,7 @@ def title_page(c):
     ctext(c, "Color and Learn Spanish: Animals · Kids' Edition, ages 6–8", W / 2, 485, "DV", 13, (.25, .25, .25))
     for i, k in enumerate(["elefante", "loro", "tortuga"]):
         draw_art(c, k, 70 + i * 165, 250, 150, 200, scale=1)
-    ctext(c, "40 dibujos para colorear · sopas de letras · crucigramas · laberintos", W / 2, 205, "DV", 12, (.2, .2, .2))
+    ctext(c, "40 dibujos para colorear · sopas de letras · números · laberintos", W / 2, 205, "DV", 12, (.2, .2, .2))
     logo(c, W / 2, 55, 270)
 
 def copyright_page(c):
@@ -118,8 +118,8 @@ def parents_page(c):
      "How to help: read the word and sentence aloud together, let your child color, and repeat the word while coloring. You do not need to speak Spanish: the pronunciation guide at the end of the book shows how to say each word.",
      "Las letras y los sonidos del español son parecidos a los del inglés, con algunas diferencias (por ejemplo, la j suena como la h de «hat» en inglés y la rr se pronuncia vibrando la lengua). La guía lo explica.",
      "Spanish letters and sounds are similar to English, with a few differences (for example, j sounds like the h in 'hat', and rr is rolled). The guide explains it.",
-     "Juegos: al final de cada capítulo hay sopas de letras, crucigramas con dibujos, letras desordenadas y laberintos. En los juegos no usamos acentos; la Ñ sí se usa. Las respuestas están al final.",
-     "Games: at the end of each chapter there are word searches, picture crosswords, unscrambles and mazes. In the games we leave out accents; Ñ is used. The answers are at the end.",
+     "Juegos: al final de cada capítulo hay una sopa de letras, unir dibujos con palabras, trazar y escribir palabras, contar animales (con los números en español), letras que faltan y un laberinto. En la sopa de letras y en las letras que faltan no usamos acentos; la Ñ sí se usa. Las respuestas están al final.",
+     "Games: at the end of each chapter there is a word search, picture-to-word matching, word tracing, counting with Spanish number words, missing letters and a maze. We leave out accents in the word search and missing-letter games; Ñ is used. The answers are at the end.",
      "Los niños aprenden a su propio ritmo. ¡Lo importante es divertirse y celebrar cada palabra nueva!", "Children learn at their own pace. What matters is having fun and celebrating each new word!"]
     y = 645
     for i, t in enumerate(paras):
@@ -238,28 +238,56 @@ def match_page(ci):
         footer(c, CHN(ci))
     return f
 
-def letters_page(ci):
-    ks = CH[ci][2]; rnd = random.Random(ci + 60)
-    scr = [(k, scramble(plain(k), rnd)) for k in ks[6:10]]
-    mis = []
-    for k in ks[2:6]:
-        w = plain(k); idx = sorted(rnd.sample(range(1, len(w)), 2 if len(w) > 4 else 1)); mis.append((k, w, idx))
-    ANS.append(("txt", ci, "Letras desordenadas / Letras que faltan",
-                [f"{i + 1}. {plain(k)}" for i, (k, s) in enumerate(scr)] + [f"{chr(65 + i)}. {w}" for i, (k, w, ix) in enumerate(mis)]))
+NUM = [("1", "uno", "OO-noh"), ("2", "dos", "dohs"), ("3", "tres", "trehs"), ("4", "cuatro", "KWAH-troh"), ("5", "cinco", "SEEN-koh"),
+       ("6", "seis", "sayss"), ("7", "siete", "SYEH-teh"), ("8", "ocho", "OH-choh"), ("9", "nueve", "NWEH-veh"), ("10", "diez", "dyehs")]
+COUNTS = [[2, 4, 1, 5, 3], [3, 6, 2, 7, 4], [5, 8, 3, 6, 9], [7, 10, 4, 8, 9]]
+
+def trace_page(ci):
+    ks = sorted(CH[ci][2], key=lambda k: (len(plain(k)), k))[:6]
     def f(c):
-        head(c, "Letras", "Ordena las letras y completa las palabras.   Unscramble and fill in the missing letters.", ci)
-        ctext(c, "Letras desordenadas · Unscramble", W / 2, 690, "DVB", 14, TEAL)
-        for i, (k, s) in enumerate(scr):
-            x = 50 + (i % 2) * 280; y = 670 - (i // 2) * 150
-            thumb(c, k, x, y - 120, 120)
-            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(" ".join(s), "DVB", 22, 150)); c.drawString(x + 100, y - 40, " ".join(s))
-            c.setLineWidth(1); c.line(x + 100, y - 95, x + 250, y - 95)
-        ctext(c, "Letras que faltan · Missing letters", W / 2, 350, "DVB", 14, TEAL)
-        for i, (k, w, idx) in enumerate(mis):
-            x = 50 + (i % 2) * 280; y = 330 - (i // 2) * 150
-            thumb(c, k, x, y - 120, 120)
-            shown = " ".join("_" if j in idx else ch for j, ch in enumerate(w))
-            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(shown, "DVB", 22, 170)); c.drawString(x + 100, y - 60, shown)
+        head(c, "Traza y escribe", "Traza la palabra y luego escríbela tú.   Trace the word, then write it yourself.", ci)
+        for i, k in enumerate(ks):
+            y = 705 - i * 108; w = K[k][0].split()[1]
+            thumb(c, k, 48, y - 90, 90)
+            c.setFont("DVB", 44); c.setFillColorRGB(.72, .72, .72); c.drawString(150, y - 40, w)
+            c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(1.2); c.line(150, y - 82, 560, y - 82)
+            c.setStrokeColorRGB(.75, .75, .75); c.setLineWidth(.6); c.setDash(3, 3); c.line(150, y - 62, 560, y - 62); c.setDash()
+        footer(c, CHN(ci))
+    return f
+
+def count_page(ci):
+    ks = CH[ci][2]; cnt = COUNTS[ci]; items = [(ks[i * 2], n) for i, n in enumerate(cnt)]
+    ANS.append(("txt", ci, "Cuenta · Count", [f"{i + 1}. {K[k][0]}: {n} ({NUM[n - 1][1]})" for i, (k, n) in enumerate(items)]))
+    def f(c):
+        head(c, "Cuenta", "Cuenta los animales y escribe el número.   Count the animals and write the number.", ci)
+        for i, (d, w, pr) in enumerate(NUM):
+            x = 56 + (i % 5) * 100; y = 700 - (i // 5) * 62
+            c.setFillColorRGB(.93, .96, .96); c.roundRect(x - 6, y - 52, 92, 56, 8, stroke=0, fill=1)
+            c.setFillColorRGB(0, .5, .5); c.setFont("DVB", 24); c.drawString(x, y - 26, d)
+            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", 14); c.drawString(x + 36 if len(d) == 1 else x + 48, y - 22, w)
+            c.setFont("DV", 11); c.setFillColorRGB(.35, .35, .35); c.drawString(x, y - 44, pr)
+        for i, (k, n) in enumerate(items):
+            y = 548 - i * 92
+            for j in range(n): thumb(c, k, 50 + j * 52, y - 62, 62)
+            c.setFont("DVB", 15); c.setFillColorRGB(0, 0, 0); c.drawString(50, y - 78, "Hay")
+            c.setLineWidth(1.2); c.line(92, y - 80, 150, y - 80)
+            c.setFont("DV", 11); c.setFillColorRGB(.35, .35, .35); c.drawString(160, y - 78, "There are ___")
+        footer(c, CHN(ci))
+    return f
+
+def letters_page(ci):
+    ks = [k for k in sorted(CH[ci][2], key=lambda k: (len(plain(k)), k)) if len(plain(k)) >= 4][:6]
+    rnd = random.Random(ci + 60); mis = []
+    for k in ks:
+        w = plain(k); opts = [i for i in range(1, len(w)) if w[i] != "Ñ"]; mis.append((k, w, rnd.choice(opts)))
+    ANS.append(("txt", ci, "Letras que faltan · Missing letters", [f"{i + 1}. {w}" for i, (k, w, ix) in enumerate(mis)]))
+    def f(c):
+        head(c, "Letras que faltan", "Escribe la letra que falta.   Write the missing letter.", ci)
+        for i, (k, w, ix) in enumerate(mis):
+            x = 50 + (i % 2) * 280; y = 700 - (i // 2) * 215
+            thumb(c, k, x, y - 160, 160)
+            shown = " ".join("_" if j == ix else ch for j, ch in enumerate(w))
+            c.setFillColorRGB(0, 0, 0); c.setFont("DVB", fit(shown, "DVB", 30, 140)); c.drawString(x + 125, y - 85, shown)
         footer(c, CHN(ci))
     return f
 
@@ -283,7 +311,7 @@ def make_maze(cols, rows, seed):
     while cur: path.append(cur); cur = prev[cur]
     return walls, path[::-1]
 
-MZ_C, MZ_R = 11, 12
+MZ_C, MZ_R = 10, 11
 def draw_maze(c, walls, x0, ytop, cell, path=None, lw=2.2):
     if path:
         c.setStrokeColorRGB(0, .6, .6); c.setLineWidth(max(2, cell * .3))
@@ -302,9 +330,9 @@ def maze_page(ci):
     walls, path = make_maze(MZ_C, MZ_R, ci + 70); ANS.append(("mz", ci, walls, path))
     def f(c):
         head(c, "Laberinto", f"Ayuda {al(a)} a encontrar {al(b)}.   Help the {K[a][1]} find the {K[b][1]}.", ci)
-        cell = 36; x0 = (W - cell * MZ_C) / 2; ytop = 690
+        cell = 44; x0 = (W - cell * MZ_C) / 2; ytop = 690
         draw_maze(c, walls, x0, ytop, cell)
-        ctext(c, "↓ empieza aquí", x0 + 36, 695, "DVB", 11, TEAL)
+        ctext(c, "↓ empieza aquí", x0 + 40, 695, "DVB", 11, TEAL)
         thumb(c, a, 60, 60, 120); thumb(c, b, W - 60 - 90, 60, 120)
         c.setFont("DVB", 13); c.setFillColorRGB(0, 0, 0)
         c.drawString(60, 44, K[a][0]); c.drawRightString(W - 60, 44, K[b][0])
@@ -360,18 +388,11 @@ def answer_pages():
         def f(c, ci=ci):
             ctext(c, f"Respuestas · {CHN(ci)}", W / 2, 750, "DVS", 22, NAVY)
             a_ws = [a for a in ANS if a[0] == "ws" and a[1] == ci][0]; g, place = a_ws[2], a_ws[3]; n = len(g); cell = 18
-            ctext(c, "Sopa de letras", 110, 722, "DVB", 11, TEAL); draw_ws(c, g, place, 110 - cell * n / 2, 712, cell, hilite=True, font=11)
-            b = [a for a in ANS if a[0] == "cw" and a[1] == ci][0]; grid = b[2]
-            rows = max(p[0] for p in grid) + 1; cols = max(p[1] for p in grid) + 1; cell2 = min(20, 190 / max(rows, cols))
-            ctext(c, "Crucigrama", 300, 722, "DVB", 11, TEAL); x0 = 300 - cols * cell2 / 2
-            for (r, cc), ch in grid.items():
-                x = x0 + cc * cell2; y = 712 - (r + 1) * cell2
-                c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(.7); c.rect(x, y, cell2, cell2, stroke=1, fill=0)
-                c.setFont("DVB", max(11, cell2 * .6)); c.setFillColorRGB(0, 0, 0); c.drawCentredString(x + cell2 / 2, y + cell2 * .25, ch)
-            m = [a for a in ANS if a[0] == "mz" and a[1] == ci][0]; mc = 11
-            ctext(c, "Laberinto", 495, 722, "DVB", 11, TEAL)
-            draw_maze(c, m[2], 495 - mc * MZ_C / 2, 712, mc, path=m[3], lw=1)
-            y = 520
+            ctext(c, "Sopa de letras", 150, 722, "DVB", 11, TEAL); draw_ws(c, g, place, 150 - cell * n / 2, 712, cell, hilite=True, font=11)
+            m = [a for a in ANS if a[0] == "mz" and a[1] == ci][0]; mc = 17
+            ctext(c, "Laberinto", 440, 722, "DVB", 11, TEAL)
+            draw_maze(c, m[2], 440 - mc * MZ_C / 2, 712, mc, path=m[3], lw=1)
+            y = 500
             for a in [a for a in ANS if a[0] == "txt" and a[1] == ci]:
                 ctext(c, a[2], W / 2, y, "DVB", 12, TEAL); y -= 20
                 c.setFont("DV", 11); c.setFillColorRGB(0, 0, 0)
@@ -407,7 +428,7 @@ def build():
     seq = [title_page, copyright_page, parents_page, howto_page]
     for ci in range(4):
         for n, k in enumerate(CH[ci][2], 1): seq += [color_page(ci, n, k), blank]
-        seq += [ws_page(ci), cw_page(ci), match_page(ci), letters_page(ci), maze_page(ci), draw_page(ci)]
+        seq += [ws_page(ci), match_page(ci), trace_page(ci), count_page(ci), letters_page(ci), maze_page(ci), draw_page(ci)]
     seq += guide_pages(); seq += answer_pages(); seq += [diploma_page, thanks_page]
     assert len(seq) % 2 == 0, len(seq)
     first_color = 5
@@ -461,7 +482,7 @@ def build_cover(n_pages, ppp=0.002252):
     bb.ctext(c, "Color. Learn. Play.", bx, 668, "DV", 13, cream)
     items = [("40 dibujos de animales para colorear", "40 animal pictures to color"),
              ("Una palabra y una oración corta en cada página, con inglés", "One word and one short sentence on every page, with English"),
-             ("Sopas de letras, crucigramas con dibujos y laberintos", "Word searches, picture crosswords and mazes"),
+             ("Sopas de letras, contar, trazar palabras y laberintos", "Word searches, counting, word tracing and mazes"),
              ("Guía de pronunciación al final del libro", "Pronunciation guide at the end"),
              ("Dibujos en una sola cara; la página de atrás queda en blanco", "Pictures on one side; the back stays blank for markers")]
     y = 620
